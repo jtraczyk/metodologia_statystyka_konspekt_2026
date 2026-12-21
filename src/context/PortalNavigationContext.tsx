@@ -14,6 +14,7 @@ export interface ActiveLabTutorialState {
 export interface PortalNavigationContextValue {
   openKonspektChapter: (slug: string) => void;
   openGlossary: (initialQuery?: string) => void;
+  selectPortalTab: (tab: PortalTabNumber) => void;
   activeTutorial: ActiveLabTutorialState | null;
   launchLabTutorial: (tab: PortalTabNumber, tutorialId: string, stepIndex?: number) => void;
   setTutorialStep: (stepIndex: number) => void;
@@ -23,6 +24,7 @@ export interface PortalNavigationContextValue {
 export const PortalNavigationContext = createContext<PortalNavigationContextValue>({
   openKonspektChapter: () => {},
   openGlossary: () => {},
+  selectPortalTab: () => {},
   activeTutorial: null,
   launchLabTutorial: () => {},
   setTutorialStep: () => {},

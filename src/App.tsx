@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { BookMarked, Database } from 'lucide-react';
+import { Download, Github } from 'lucide-react';
 import { APPS_DATA } from './data/defaultTabs';
 import { COURSE_CHAPTERS } from './data/courseChapters';
 import { PortalTabNumber } from './types/appTab';
@@ -12,7 +12,7 @@ import {
   PortalNavigationContext,
   ActiveLabTutorialState,
 } from './context/PortalNavigationContext';
-import { TabBar } from './components/TabBar';
+import { TabBar, PrimaryPortalSection } from './components/TabBar';
 import { CourseMaterialsReader, ReaderSubView } from './components/CourseMaterialsReader';
 import { GlossaryModal } from './components/GlossaryModal';
 import Lab01 from './laboratoria/01-statystyki-opisowe/App';
@@ -22,6 +22,8 @@ import Lab04 from './laboratoria/04-przedzialy-ufnosci/App';
 import Lab05 from './laboratoria/05-porownanie-dwoch-srednich/App';
 import Lab06 from './laboratoria/06-korelacja/App';
 import Lab07 from './laboratoria/07-regresja-liniowa/App';
+
+const LAST_MODULE_STORAGE_KEY = 'ms2026_last_core_module_v1';
 
 interface ParsedRouteState {
   tab: PortalTabNumber;
@@ -84,15 +86,55 @@ export default function App() {
     initialRoute.datasetFile
   );
 
+  const [lastLabNumber, setLastLabNumber] = useState<PortalTabNumber>(
+    initialRoute.tab >= 1 ? initialRoute.tab : 1
+  );
+  const [lastCoreModuleSlug, setLastCoreModuleSlug] = useState<string>(() => {
+    try {
+      const saved = window.localStorage.getItem(LAST_MODULE_STORAGE_KEY);
+      if (saved && COURSE_CHAPTERS.some((c) => c.slug === saved && c.category === 'module')) {
+        return saved;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return 'index';
+  });
+  const [lastPracticeSlug, setLastPracticeSlug] = useState<string>(() => {
+    const ch = COURSE_CHAPTERS.find((c) => c.slug === initialRoute.slug);
+    return ch && ch.category !== 'module' ? ch.slug : 'apa7-sciagawka';
+  });
+
   const [isGlossaryOpen, setIsGlossaryOpen] = useState<boolean>(false);
   const [glossaryInitialQuery, setGlossaryInitialQuery] = useState<string>('');
   const [activeTutorial, setActiveTutorial] = useState<ActiveLabTutorialState | null>(null);
+
+  // Persist last visited core module (01..12) so Welcome Dashboard can resume study
+  useEffect(() => {
+    const ch = COURSE_CHAPTERS.find((c) => c.slug === activeChapterSlug);
+    if (!ch) return;
+    if (ch.category === 'module') {
+      if (ch.number >= 1) {
+        setLastCoreModuleSlug(ch.slug);
+        try {
+          window.localStorage.setItem(LAST_MODULE_STORAGE_KEY, ch.slug);
+        } catch {
+          // ignore storage errors
+        }
+      }
+    } else {
+      setLastPracticeSlug(ch.slug);
+    }
+  }, [activeChapterSlug]);
 
   // Sync browser Back / Forward hash changes
   useEffect(() => {
     const onHashChange = () => {
       const parsed = parseLocationHash(window.location.hash);
       setActiveTabNumber(parsed.tab);
+      if (parsed.tab >= 1) {
+        setLastLabNumber(parsed.tab);
+      }
       setReaderSubView(parsed.subView);
       if (parsed.tab === 0 && parsed.subView === 'chapter') {
         setActiveChapterSlug(parsed.slug);
@@ -131,6 +173,7 @@ export default function App() {
           updateUrlHash(`#konspekt/${activeChapterSlug}`);
         }
       } else {
+        setLastLabNumber(num);
         updateUrlHash(`#lab-${num}`);
       }
     },
@@ -155,6 +198,7 @@ export default function App() {
       setReaderSubView('datasets');
       setHighlightedDatasetFile(datasetFile);
       updateUrlHash(datasetFile ? `#dane/${datasetFile}` : '#dane');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     },
     [updateUrlHash]
   );
@@ -168,6 +212,7 @@ export default function App() {
     (tab: PortalTabNumber, tutorialId: string, stepIndex = 0) => {
       setActiveTutorial({ tutorialId, stepIndex });
       setActiveTabNumber(tab);
+      if (tab >= 1) setLastLabNumber(tab);
       updateUrlHash(`#lab-${tab}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     },
@@ -182,10 +227,48 @@ export default function App() {
     setActiveTutorial(null);
   }, []);
 
+  const activeChapterObj = useMemo(
+    () => COURSE_CHAPTERS.find((c) => c.slug === activeChapterSlug) || COURSE_CHAPTERS[0],
+    [activeChapterSlug]
+  );
+
+  const activePrimarySection: PrimaryPortalSection = useMemo(() => {
+    if (activeTabNumber >= 1) return 'labs';
+    if (readerSubView === 'datasets') return 'datasets';
+    return activeChapterObj.category === 'module' ? 'konspekt' : 'practice';
+  }, [activeTabNumber, readerSubView, activeChapterObj.category]);
+
+  const handleNavKonspekt = useCallback(() => {
+    // If user is outside Konspekt, return to current/last core module; if already reading a module, go to Course Map ('index')
+    if (activePrimarySection !== 'konspekt') {
+      const target =
+        activeChapterObj.category === 'module' ? activeChapterObj.slug : lastCoreModuleSlug;
+      handleOpenKonspektChapter(target);
+    } else {
+      handleOpenKonspektChapter('index');
+    }
+  }, [activePrimarySection, activeChapterObj, lastCoreModuleSlug, handleOpenKonspektChapter]);
+
+  const handleNavLabs = useCallback(
+    (labNum?: PortalTabNumber) => {
+      const targetLab = labNum && labNum >= 1 ? labNum : lastLabNumber;
+      handleSelectTab(targetLab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [lastLabNumber, handleSelectTab]
+  );
+
+  const handleNavPractice = useCallback(() => {
+    const targetSlug =
+      activeChapterObj.category !== 'module' ? activeChapterObj.slug : lastPracticeSlug;
+    handleOpenKonspektChapter(targetSlug);
+  }, [activeChapterObj, lastPracticeSlug, handleOpenKonspektChapter]);
+
   const navContextValue = useMemo(
     () => ({
       openKonspektChapter: handleOpenKonspektChapter,
       openGlossary: handleOpenGlossary,
+      selectPortalTab: handleSelectTab,
       activeTutorial,
       launchLabTutorial: handleLaunchLabTutorial,
       setTutorialStep: handleSetTutorialStep,
@@ -194,6 +277,7 @@ export default function App() {
     [
       handleOpenKonspektChapter,
       handleOpenGlossary,
+      handleSelectTab,
       activeTutorial,
       handleLaunchLabTutorial,
       handleSetTutorialStep,
@@ -207,18 +291,18 @@ export default function App() {
         {/* Top Header Bar with CRIDM Amber Accent Stripe */}
         <header className="bg-white border-t-2 border-t-[#ef9421] border-b border-[#dfe5e8] sticky top-0 z-40 shadow-2xs">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center justify-between gap-4 h-13">
+            <div className="flex items-center justify-between gap-3 h-12 sm:h-13">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
                   onClick={() => handleOpenKonspektChapter('index')}
                   className="flex items-center justify-center shrink-0 cursor-pointer"
-                  title="Przejdź do wprowadzenia i konspektu kursu"
+                  title="Przejdź do mapy kursu i strony startowej"
                 >
                   <img
                     src="./zasoby/obrazy/logo-cridm.png"
                     alt="Logo CRIDM"
-                    className="h-8 w-auto object-contain"
+                    className="h-7 sm:h-8 w-auto object-contain"
                   />
                 </button>
                 <div className="flex flex-wrap items-baseline gap-x-2.5 min-w-0">
@@ -229,41 +313,50 @@ export default function App() {
                   >
                     Metodologia badań psychologicznych i statystyka
                   </button>
-                  <span className="text-xs text-[#6d7b83] font-medium hidden md:inline whitespace-nowrap">
+                  <span className="text-xs text-[#6d7b83] font-medium hidden lg:inline whitespace-nowrap">
                     dr hab. Jakub Traczyk, prof. USWPS · Uniwersytet SWPS
                   </span>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleOpenDatasets(null)}
-                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] text-[#344b57] border border-[#cfd8dd] text-xs font-semibold transition-colors cursor-pointer"
-                  title="Otwórz katalog zbiorów danych CSV (jamovi / R)"
+                <a
+                  href="./zasoby/konspekt-kursu-2026.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] text-[#344b57] border border-[#cfd8dd] text-xs font-semibold transition-colors cursor-pointer"
+                  title="Pobierz pełną wersję konspektu w formacie PDF"
                 >
-                  <Database className="w-3.5 h-3.5 text-[#2a7b6f]" />
-                  <span>Dane CSV</span>
-                </button>
+                  <Download className="w-3.5 h-3.5 text-[#5a6c77]" />
+                  <span className="hidden sm:inline">Konspekt PDF</span>
+                  <span className="sm:hidden">PDF</span>
+                </a>
 
-                <button
-                  type="button"
-                  onClick={() => handleOpenGlossary('')}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] text-xs font-semibold transition-colors cursor-pointer"
-                  title="Otwórz podręczny słownik terminologiczny PL–EN (skrót: Alt + S)"
+                <a
+                  href="https://github.com/jtraczyk/metodologia_statystyka_2026"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-[#f4f6f7] text-[#344b57] border border-[#cfd8dd] text-xs font-semibold transition-colors cursor-pointer"
+                  title="Otwórz repozytorium materiałów na platformie GitHub"
                 >
-                  <BookMarked className="w-3.5 h-3.5 text-[#e28b1f]" />
-                  <span>Słownik PL–EN</span>
-                </button>
+                  <Github className="w-3.5 h-3.5" />
+                  <span className="hidden xl:inline">GitHub</span>
+                </a>
               </div>
             </div>
           </div>
 
-          {/* Unified Navigation Bar: Konspekt (K) + 7 Laboratories (1..7) */}
+          {/* Simplified 5-Area Navigation + Contextual Lab Selector */}
           <TabBar
             tabs={APPS_DATA}
+            activeSection={activePrimarySection}
             activeTabNumber={activeTabNumber}
-            onSelectTab={handleSelectTab}
+            lastLabNumber={lastLabNumber}
+            onSelectKonspekt={handleNavKonspekt}
+            onSelectLabs={handleNavLabs}
+            onSelectPractice={handleNavPractice}
+            onSelectDatasets={() => handleOpenDatasets(null)}
+            onOpenGlossary={() => handleOpenGlossary('')}
           />
         </header>
 
@@ -274,6 +367,7 @@ export default function App() {
               activeSlug={activeChapterSlug}
               subView={readerSubView}
               highlightedDatasetFile={highlightedDatasetFile}
+              lastCoreModuleSlug={lastCoreModuleSlug}
               onChangeSlug={handleOpenKonspektChapter}
               onOpenDatasets={handleOpenDatasets}
               onSelectTab={handleSelectTab}

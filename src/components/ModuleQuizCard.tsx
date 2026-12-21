@@ -79,8 +79,9 @@ export const ModuleQuizCard: React.FC<ModuleQuizCardProps> = ({
 
   return (
     <section
+      id="module-quiz-section"
       aria-label="Pytania samokontrolne do modułu"
-      className="mt-10 rounded-2xl border-2 border-[#dfe5e8] bg-[#fafbfc] overflow-hidden"
+      className="mt-10 scroll-mt-28 rounded-2xl border-2 border-[#dfe5e8] bg-[#fafbfc] overflow-hidden"
     >
       {/* Header */}
       <div className="px-5 py-4 bg-[#f4f6f7] border-b border-[#dfe5e8] flex flex-wrap items-center justify-between gap-3">

@@ -4,7 +4,16 @@
  */
 
 import React from 'react';
-import { BookOpen, RotateCcw, Sliders, BarChart2, GraduationCap, Gamepad2 } from 'lucide-react';
+import {
+  BookOpen,
+  RotateCcw,
+  Sliders,
+  BarChart2,
+  GraduationCap,
+  Gamepad2,
+  ChevronLeft,
+  ChevronRight,
+} from 'lucide-react';
 import { usePortalNavigation } from '../context/PortalNavigationContext';
 import { PortalTabNumber } from '../types/appTab';
 import { LabTutorialHud } from './LabTutorialHud';
@@ -30,7 +39,13 @@ interface ModuleContextBarProps {
 
 const LAB_TO_KONSPEKT_MAP: Record<
   string,
-  { slug: string; shortLabel: string; fullTitle: string; tabNumber: PortalTabNumber; defaultTutorialId: string }
+  {
+    slug: string;
+    shortLabel: string;
+    fullTitle: string;
+    tabNumber: PortalTabNumber;
+    defaultTutorialId: string;
+  }
 > = {
   'Laboratorium 1': {
     slug: '04-statystyka-opisowa-i-wizualizacja',
@@ -96,9 +111,15 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
   controlsLabel = 'Parametry',
   chartLabel = 'Wykres',
 }) => {
-  const { openKonspektChapter, activeTutorial, launchLabTutorial, closeTutorial } =
-    usePortalNavigation();
+  const {
+    openKonspektChapter,
+    selectPortalTab,
+    activeTutorial,
+    launchLabTutorial,
+    closeTutorial,
+  } = usePortalNavigation();
   const linkedModule = LAB_TO_KONSPEKT_MAP[badge];
+  const currentNum = linkedModule?.tabNumber || 0;
 
   const isTutorialActiveHere =
     linkedModule &&
@@ -119,20 +140,59 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
     <div className="bg-white border-b border-[#dfe5e8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {/* Module Title & Context Label */}
-          <div className="flex items-center gap-2.5 min-w-0">
-            <span className="text-[11px] font-bold text-[#9a5508] shrink-0 whitespace-nowrap">
+          {/* Left: Lab Stepper Arrows + Badge + Title */}
+          <div className="flex items-center gap-2 min-w-0">
+            {currentNum >= 1 && (
+              <div className="hidden sm:inline-flex items-center rounded-lg border border-[#cfd8dd] bg-[#f4f6f7] overflow-hidden shrink-0">
+                <button
+                  type="button"
+                  disabled={currentNum <= 1}
+                  onClick={() =>
+                    currentNum > 1 && selectPortalTab((currentNum - 1) as PortalTabNumber)
+                  }
+                  title="Poprzednie laboratorium"
+                  aria-label="Poprzednie laboratorium"
+                  className={`p-1 transition-colors cursor-pointer ${
+                    currentNum <= 1
+                      ? 'opacity-35 cursor-not-allowed text-[#85868c]'
+                      : 'hover:bg-[#e8edf0] text-[#344b57]'
+                  }`}
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" />
+                </button>
+                <span className="px-2 py-0.5 text-[11px] font-mono font-bold text-[#9a5508] border-x border-[#dfe5e8] bg-white">
+                  Lab {currentNum}/7
+                </span>
+                <button
+                  type="button"
+                  disabled={currentNum >= 7}
+                  onClick={() =>
+                    currentNum < 7 && selectPortalTab((currentNum + 1) as PortalTabNumber)
+                  }
+                  title="Następne laboratorium"
+                  aria-label="Następne laboratorium"
+                  className={`p-1 transition-colors cursor-pointer ${
+                    currentNum >= 7
+                      ? 'opacity-35 cursor-not-allowed text-[#85868c]'
+                      : 'hover:bg-[#e8edf0] text-[#344b57]'
+                  }`}
+                >
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
+            <span className="sm:hidden text-[11px] font-bold text-[#9a5508] shrink-0 whitespace-nowrap">
               {badge}
             </span>
-            <span className="text-[#cfd8dd]" aria-hidden="true">·</span>
             <h2 className="font-bold text-[#344b57] text-sm sm:text-base tracking-tight truncate">
               {title}
             </h2>
           </div>
 
-          {/* Action Toolbar (Tutorial, Scenarios, Konspekt Link, Guide, Reset) */}
+          {/* Right Toolbar: Clearly Separated into (1) Guided Learning & Theory and (2) Simulation Controls */}
           <div className="flex items-center gap-1.5 sm:gap-2 ml-auto flex-wrap">
-            {/* Interactive Step-by-Step Game Tutorial Toggle */}
+            {/* Group 1: Guided Learning & Theory */}
             {linkedModule && (
               <button
                 type="button"
@@ -149,31 +209,17 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
               </button>
             )}
 
-            {/* Presets / Scenarios Dropdown */}
-            {presets && presets.length > 0 && onSelectPreset && (
-              <select
-                onChange={(e) => {
-                  if (e.target.value) {
-                    onSelectPreset(e.target.value);
-                    e.target.value = '';
-                  }
-                }}
-                defaultValue=""
-                aria-label="Wybierz scenariusz dydaktyczny"
-                className="px-2.5 sm:px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] border border-[#cfd8dd] text-[#344b57] focus:outline-none focus:ring-2 focus:ring-[#ef9421] cursor-pointer max-w-[150px] sm:max-w-[210px] truncate transition-colors"
-              >
-                <option value="" disabled>
-                  Scenariusze dydaktyczne...
-                </option>
-                {presets.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.label}
-                  </option>
-                ))}
-              </select>
-            )}
+            <button
+              type="button"
+              onClick={onOpenGuide}
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421]"
+              title="Otwórz przewodnik teoretyczny do tego symulatora"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[#e28b1f]" />
+              <span className="hidden sm:inline">{guideLabel}</span>
+              <span className="sm:hidden">Teoria</span>
+            </button>
 
-            {/* Direct Back-Link to Corresponding Konspekt Chapter */}
             {linkedModule && (
               <button
                 type="button"
@@ -186,24 +232,40 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
               </button>
             )}
 
-            {/* Guide Button */}
-            <button
-              type="button"
-              onClick={onOpenGuide}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421]"
-              title="Otwórz przewodnik dydaktyczny do symulatora"
-            >
-              <BookOpen className="w-3.5 h-3.5 text-[#e28b1f]" />
-              <span className="hidden sm:inline">{guideLabel}</span>
-              <span className="sm:hidden">Teoria</span>
-            </button>
+            <span
+              className="hidden sm:inline-block h-5 w-px bg-[#dfe5e8] mx-0.5"
+              aria-hidden="true"
+            />
 
-            {/* Reset Button */}
+            {/* Group 2: Simulation Presets & Reset */}
+            {presets && presets.length > 0 && onSelectPreset && (
+              <select
+                onChange={(e) => {
+                  if (e.target.value) {
+                    onSelectPreset(e.target.value);
+                    e.target.value = '';
+                  }
+                }}
+                defaultValue=""
+                aria-label="Wybierz scenariusz dydaktyczny"
+                className="px-2.5 sm:px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] border border-[#cfd8dd] text-[#344b57] focus:outline-none focus:ring-2 focus:ring-[#ef9421] cursor-pointer max-w-[155px] sm:max-w-[205px] truncate transition-colors"
+              >
+                <option value="" disabled>
+                  Scenariusze dydaktyczne...
+                </option>
+                {presets.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label}
+                  </option>
+                ))}
+              </select>
+            )}
+
             <button
               type="button"
               onClick={onReset}
               className="flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-lg text-[#344b57] hover:text-[#253640] bg-[#f4f6f7] hover:bg-[#e8edf0] border border-[#cfd8dd] transition-colors cursor-pointer text-xs font-semibold whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421]"
-              title="Przywróć domyślne parametry"
+              title="Przywróć domyślne parametry symulatora"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#5a6c77]" />
               <span className="hidden sm:inline">Reset</span>
@@ -251,7 +313,7 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
           )}
         </div>
 
-        {/* Live Step-by-Step Game Tutorial HUD Banner (when active for this Laboratory) */}
+        {/* Live Step-by-Step Interactive Tutorial Banner (when active for this Laboratory) */}
         <LabTutorialHud
           badge={badge}
           onSelectPreset={onSelectPreset}
