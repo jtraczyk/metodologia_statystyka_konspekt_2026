@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import {
   BookOpen,
   BarChart2,
@@ -39,10 +39,24 @@ export const TabBar: React.FC<TabBarProps> = ({
   activeTabNumber,
   onSelectTab,
 }) => {
+  const activeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  // Keep active tab centered inside horizontal scroll strip on phones/tablets
+  useEffect(() => {
+    if (activeBtnRef.current && window.innerWidth < 1024) {
+      activeBtnRef.current.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+  }, [activeTabNumber]);
+
   return (
-    <div className="bg-white border-t border-[#e2e7ea]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 py-2">
+    <nav aria-label="Główna nawigacja modułów portalu" className="bg-white border-t border-[#e2e7ea]">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        {/* Single horizontal scrollable row on mobile/tablet (< lg) to preserve screen height; 8-col grid on desktop */}
+        <div className="flex lg:grid lg:grid-cols-8 overflow-x-auto no-scrollbar snap-x gap-1.5 py-1.5 sm:py-2">
           {tabs.map((tab) => {
             const isActive = tab.tabNumber === activeTabNumber;
             const Icon = iconMap[tab.iconName] || BarChart2;
@@ -51,10 +65,11 @@ export const TabBar: React.FC<TabBarProps> = ({
             return (
               <button
                 key={tab.id}
+                ref={isActive ? activeBtnRef : undefined}
                 type="button"
                 onClick={() => onSelectTab(tab.tabNumber)}
                 title={`${tab.badge}: ${tab.title} — ${tab.subtitle}`}
-                className={`relative flex items-center gap-2 px-2.5 py-2 rounded-xl text-left transition-colors border min-h-[44px] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421] ${
+                className={`snap-start shrink-0 lg:shrink relative flex items-center gap-2 px-2.5 py-1.5 sm:py-2 rounded-xl text-left transition-colors border min-h-[40px] sm:min-h-[44px] cursor-pointer touch-manipulation focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421] ${
                   isActive
                     ? 'bg-[#344b57] text-white border-[#253640] shadow-xs ring-1 ring-[#ef9421]/60'
                     : isTextbook
@@ -88,7 +103,7 @@ export const TabBar: React.FC<TabBarProps> = ({
                       }`}
                     />
                     <span
-                      className={`text-xs truncate ${
+                      className={`text-xs whitespace-nowrap lg:truncate ${
                         isActive
                           ? 'font-bold text-white'
                           : isTextbook
@@ -105,6 +120,6 @@ export const TabBar: React.FC<TabBarProps> = ({
           })}
         </div>
       </div>
-    </div>
+    </nav>
   );
 };

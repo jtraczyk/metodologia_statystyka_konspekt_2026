@@ -45,20 +45,20 @@ Niniejsze zestawienie stanowi podręczny przewodnik do samodzielnego prowadzenia
 
 ## 3. Gotowe wzorce zdań do raportowania wyników
 
-### Test $t$ Studenta / Welcha dla prób niezależnych
-> Test $t$ Studenta dla prób niezależnych wykazał, że osoby uczestniczące w warsztacie redukcji lęku uzyskały istotnie wyższy wynik w końcowym teście ze statystyki ($M = 28{,}40$; $SD = 5{,}92$) niż osoby z grupy kontrolnej ($M = 24{,}95$; $SD = 6{,}18$), $t(98) = 2{,}85$; $p = 0{,}005$; $d = 0{,}57$; 95% CI $[0{,}17;\; 0{,}97]$. Wielkość efektu była umiarkowana.
+### Test $t$ Welcha / Studenta dla prób niezależnych
+> Test $t$ Welcha dla prób niezależnych (z uwagi na niejednorodność wariancji w teście Levene’a, $p = 0{,}047$) wykazał, że uczestnicy treningu wyobrażeń funkcjonalnych uzyskali istotnie większą redukcję masy ciała ($M = 4{,}50\text{ kg}$; $SD = 5{,}80$) niż osoby z grupy bez interwencji ($M = 0{,}50\text{ kg}$; $SD = 3{,}80$), $t(67{,}27) = 3{,}65$; $p < 0{,}001$; $d = 0{,}82$; 95% CI $[0{,}36;\; 1{,}27]$. Wielkość efektu była duża.
 
 ### Brak podstaw do odrzucenia $H_0$
 > Porównanie grupy poddanej treningowi wyobrażeń funkcjonalnych ($M = 4{,}50\text{ kg}$; $SD = 5{,}80$) z aktywną grupą kontrolną prowadzącą rozmowę motywacyjną ($M = 4{,}00\text{ kg}$; $SD = 6{,}90$) nie wykazało istotnej statystycznie różnicy w redukcji masy ciała po 6 miesiącach, $t(78) = 0{,}35$; $p = 0{,}727$; $d = 0{,}08$; 95% CI $[-0{,}36;\; 0{,}52]$.
 
 ### Korelacja liniowa $r$ Pearsona
-> Analiza korelacji $r$ Pearsona wykazała umiarkowany, ujemny i istotny statystycznie związek między lękiem matematycznym mierzonym skalą AMAS ($M = 22{,}40$; $SD = 7{,}10$) a wynikiem kolokwium ze statystyki ($M = 26{,}68$; $SD = 6{,}28$), $r(98) = -0{,}48$; $p < 0{,}001$; 95% CI $[-0{,}62;\; -0{,}31]$. Lęk matematyczny wyjaśniał około $23\%$ wariancji wyników w teście ($R^2 = 0{,}23$).
+> Analiza korelacji $r$ Pearsona wykazała silny, ujemny i istotny statystycznie związek między lękiem matematycznym mierzonym skalą AMAS ($M = 22{,}47$; $SD = 6{,}99$) a wynikiem kolokwium ze statystyki ($M = 26{,}58$; $SD = 6{,}31$), $r(98) = -0{,}65$; $p < 0{,}001$; 95% CI $[-0{,}75;\; -0{,}52]$. Lęk matematyczny dzielił z wynikiem testu około $42\%$ wspólnej wariancji ($R^2 = 0{,}42$).
 
 ### Test niezależności $\chi^2$
 > Test niezależności $\chi^2$ ujawnił istotny związek między rodzajem bodźca afektywnego (pocałunek vs gotówka) a wyborem opcji przy niskim prawdopodobieństwie ($1\%$ vs $100\%$), $\chi^2(1, N = 40) = 4{,}91$; $p = 0{,}027$; $V = 0{,}35$.
 
 ### Regresja liniowa wielokrotna i hierarchiczna
-> Przeprowadzono hierarchiczną analizę regresji liniowej, w której zmienną wyjaśnianą były intencje zachowań profilaktycznych. W pierwszym kroku wprowadzono ocenę ryzyka, uzyskując model istotny statystycznie, $F(1, 243) = 46{,}38$; $p < 0{,}001$; $R^2 = 0{,}16$. W drugim kroku dołączono obawy przed restrykcjami, co istotnie zwiększyło odsetek wyjaśnionej wariancji o $\Delta R^2 = 0{,}06$, $\Delta F(1, 242) = 18{,}06$; $p < 0{,}001$ (cały model: $F(2, 242) = 33{,}82$; $p < 0{,}001$; $R^2 = 0{,}22$; skorygowane $R^2 = 0{,}21$). Wyższa ocena ryzyka wiązała się z silniejszymi intencjami profilaktycznymi ($b = 0{,}49$; $SE = 0{,}07$; $\beta = 0{,}42$; $t = 7{,}50$; $p < 0{,}001$; $sr^2 = 0{,}18$), natomiast silniejsze obawy przed restrykcjami przewidywały niższy poziom intencji ($b = -0{,}16$; $SE = 0{,}04$; $\beta = -0{,}24$; $t = -4{,}25$; $p < 0{,}001$; $sr^2 = 0{,}06$). Współliniowość predyktorów nie stanowiła zagrożenia ($VIF = 1{,}02$).
+> Przeprowadzono hierarchiczną analizę regresji liniowej, w której zmienną wyjaśnianą były intencje zachowań profilaktycznych. W pierwszym kroku wprowadzono ocenę ryzyka, uzyskując model istotny statystycznie, $F(1, 243) = 44{,}30$; $p < 0{,}001$; $R^2 = 0{,}15$. W drugim kroku dołączono obawy przed restrykcjami, co istotnie zwiększyło odsetek wyjaśnionej wariancji o $\Delta R^2 = 0{,}055$, $\Delta F(1, 242) = 16{,}73$; $p < 0{,}001$ (cały model: $F(2, 242) = 31{,}95$; $p < 0{,}001$; $R^2 = 0{,}21$; skorygowane $R^2 = 0{,}20$). Wyższa ocena ryzyka wiązała się z silniejszymi intencjami profilaktycznymi ($b = 0{,}49$; $SE = 0{,}07$; $\beta = 0{,}43$; $t = 7{,}40$; $p < 0{,}001$; $sr^2 = 0{,}18$), natomiast silniejsze obawy przed restrykcjami przewidywały niższy poziom intencji ($b = -0{,}16$; $SE = 0{,}04$; $\beta = -0{,}24$; $t = -4{,}09$; $p < 0{,}001$; $sr^2 = 0{,}055$). Współliniowość predyktorów nie stanowiła zagrożenia ($VIF = 1{,}02$).
 
 ### Szablony tekstowe do szybkiego skopiowania do edytora tekstu
 

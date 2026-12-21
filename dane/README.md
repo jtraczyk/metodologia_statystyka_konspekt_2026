@@ -20,7 +20,7 @@ Zbiór symulacyjny inspirowany randomizowanym badaniem kontrolowanym Solbrig i i
 | `motywacja_wewnetrzna` | Nasilenie motywacji wewnętrznej po interwencji | Porządkowa / quasi-interwałowa | skala 1–7 |
 
 **Proponowane analizy ćwiczeniowe:**
-- Porównanie warunku `fit_wyobrazenia` z warunkiem pasywnym `brak_interwencji` za pomocą testu $t$ Studenta dla prób niezależnych ($M_{\text{FIT}} = 4{,}50\text{ kg}$ vs $M_{\text{brak}} = 0{,}50\text{ kg}$, $p < 0{,}001$).
+- Porównanie warunku `fit_wyobrazenia` z warunkiem pasywnym `brak_interwencji` za pomocą testu $t$ Welcha / Studenta dla prób niezależnych ($M_{\text{FIT}} = 4{,}50\text{ kg}$ vs $M_{\text{brak}} = 0{,}50\text{ kg}$; w teście Levene’a $p = 0{,}047$, stąd test $t$ Welcha $t(67{,}27) = 3{,}65$; $p < 0{,}001$; $d = 0{,}82$) oraz test $t$ dla prób zależnych *pretest–posttest*.
 - Porównanie warunku `fit_wyobrazenia` z **aktywnym warunkiem kontrolnym** `aktywna_kontrola_mi` (rozmowa motywacyjna bez generowania wyobrażeń: $M_{\text{MI}} = 4{,}00\text{ kg}$, brak istotnej różnicy przy małej próbie: $p > 0{,}70$) — ilustracja roli aktywnej grupy kontrolnej oraz mocy statystycznej.
 
 ---
@@ -76,5 +76,5 @@ Zbiór danych odpowiadający przykładom regresji liniowej prostej, wielokrotnej
 | `intencje_behawioralne` | Deklarowane intencje zachowań profilaktycznych ($Y$) | Quasi-interwałowa | średnia ze skali `1`–`7` |
 
 **Proponowane analizy ćwiczeniowe:**
-- **Model 1 (regresja prosta):** $\hat{Y} = 4{,}24 + 0{,}45 \cdot \text{Ocena ryzyka}$ ($\beta \approx 0{,}40$, $p < 0{,}001$).
-- **Model 2 (regresja wielokrotna / hierarchiczna):** $\hat{Y} = 4{,}76 + 0{,}49 \cdot \text{Ocena ryzyka} - 0{,}16 \cdot \text{Obawy restrykcje}$ — ocena zmiany $\Delta R^2$, współczynników standaryzowanych $\beta$, czynnika rozdęcia wariancji ($VIF$) oraz diagnostyki reszt (test Shapira-Wilka, wykres Q–Q reszt, odległość Cooka $D_i$).
+- **Model 1 (regresja prosta):** $\hat{Y} = 4{,}25 + 0{,}45 \cdot \text{Ocena ryzyka}$ ($\beta = 0{,}39$; $F(1, 243) = 44{,}30$; $p < 0{,}001$; $R^2 = 0{,}15$).
+- **Model 2 (regresja wielokrotna / hierarchiczna):** $\hat{Y} = 4{,}76 + 0{,}49 \cdot \text{Ocena ryzyka} - 0{,}16 \cdot \text{Obawy restrykcje}$ ($F(2, 242) = 31{,}95$; $R^2 = 0{,}21$; $\Delta R^2 = 0{,}055$) — ocena zmiany $\Delta R^2$, współczynników standaryzowanych $\beta$, czynnika rozdęcia wariancji ($VIF = 1{,}02$) oraz diagnostyki reszt (wykres Q–Q reszt, odległość Cooka $\max D_i = 0{,}06$).

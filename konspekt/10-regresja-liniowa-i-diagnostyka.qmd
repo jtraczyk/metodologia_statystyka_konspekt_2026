@@ -194,6 +194,7 @@ $$\hat{Y} = 4{,}76 + 0{,}49 \cdot \text{Ocena ryzyka} - 0{,}16 \cdot \text{Obawy
    - Zaznacz: R, R², Adjusted R², RMSE, Overall model test (F test) oraz Model comparisons (ΔR², ΔF)
 6. Model Coefficients:
    - Zaznacz: Estimate (b) z Confidence interval (95%) oraz Standardized estimate (β)
+   - Uwaga: dla pojedynczego predyktora dodanego w nowym bloku wartość sr² odczytasz wprost jako ΔR² w tabeli Model Comparisons (a dla dowolnej liczby predyktorów współczynnik sr obliczysz w: Regression → Partial Correlation → Semipartial).
 ```
 
 ```r

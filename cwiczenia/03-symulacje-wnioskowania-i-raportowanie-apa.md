@@ -16,7 +16,7 @@ Załóżmy, że w populacji prawdziwa różnica między grupą eksperymentalną 
 <details>
 <summary>Sprawdź rozwiązanie i wniosek metodologiczny</summary>
 
-- Przy $d = 0{,}33$ i $n = 20$ na grupę moc dwustronnego testu $t$ wynosi zaledwie około **$18\%$** ($\beta \approx 82\%$). Oznacza to, że ponad 4 na 5 przeprowadzonych badań zakończy się wynikiem nieistotnym statystycznie ($p \ge 0{,}05$), prowadząc do błędnego wniosku, że interwencja „nie działa” (**błąd II rodzaju**).
+- Przy $d = 0{,}33$ i $n = 20$ na grupę moc dwustronnego testu $t$ wynosi zaledwie około **$17\%$** ($\beta \approx 83\%$). Oznacza to, że ponad 4 na 5 przeprowadzonych badań zakończy się wynikiem nieistotnym statystycznie ($p \ge 0{,}05$), prowadząc do błędnego wniosku, że interwencja „nie działa” (**błąd II rodzaju**).
 - Zwiększenie liczebności do $n = 150$ na grupę redukuje błąd standardowy z $SE_d \approx 0{,}32$ do $SE_d \approx 0{,}12$, podnosząc moc statystyczną powyżej **$81\%$**. Sama wielkość efektu w populacji nie rośnie wraz z $N$ — rośnie wyłącznie nasza **precyzja pomiaru** (węższe przedziały ufności) i zdolność odróżnienia sygnału od szumu!
 </details>
 
@@ -48,13 +48,13 @@ W **Laboratorium 5** ustaw bardzo małą wielkość efektu $d = 0{,}15$ (poniże
 
 ## Część B. Interpretacja i raportowanie tabeli regresji wielokrotnej w standardzie APA 7
 
-Badacz przeanalizował w programie **jamovi** zbiór [`dane/covid-ryzyko-intencje.csv`](../dane/covid-ryzyko-intencje.csv) ($N = 245$), przewidując nasilenie intencji zachowań profilaktycznych ($Y$, skala 1–7) na podstawie subiektywnej oceny ryzyka ($X_1$, skala 1–7) oraz obaw dotyczących restrykcji ($X_2$, skala 1–7). Uzyskał następujące zestawienie parametrów dla pełnego modelu ($F(2, 242) = 33{,}82$; $p < 0{,}001$; $R^2 = 0{,}22$; skorygowane $R^2 = 0{,}21$; $VIF = 1{,}02$):
+Badacz przeanalizował w programie **jamovi** zbiór [`dane/covid-ryzyko-intencje.csv`](../dane/covid-ryzyko-intencje.csv) ($N = 245$), przewidując nasilenie intencji zachowań profilaktycznych ($Y$, skala 1–7) na podstawie subiektywnej oceny ryzyka ($X_1$, skala 1–7) oraz obaw dotyczących restrykcji ($X_2$, skala 1–7). Uzyskał następujące zestawienie parametrów dla pełnego modelu ($F(2, 242) = 31{,}95$; $p < 0{,}001$; $R^2 = 0{,}21$; skorygowane $R^2 = 0{,}20$; $VIF = 1{,}02$):
 
 | Predyktor | $b$ | $SE$ | $\beta$ | $t$ | $p$ |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **(Stała)** | $4{,}76$ | $0{,}27$ | — | $17{,}55$ | $< 0{,}001$ |
-| **Ocena ryzyka ($X_1$)** | $0{,}49$ | $0{,}07$ | $0{,}42$ | $7{,}50$ | $< 0{,}001$ |
-| **Obawy przed restrykcjami ($X_2$)** | $-0{,}16$ | $0{,}04$ | $-0{,}24$ | $-4{,}25$ | $< 0{,}001$ |
+| **(Stała)** | $4{,}76$ | $0{,}28$ | — | $17{,}20$ | $< 0{,}001$ |
+| **Ocena ryzyka ($X_1$)** | $0{,}49$ | $0{,}07$ | $0{,}43$ | $7{,}40$ | $< 0{,}001$ |
+| **Obawy przed restrykcjami ($X_2$)** | $-0{,}16$ | $0{,}04$ | $-0{,}24$ | $-4{,}09$ | $< 0{,}001$ |
 
 **Polecenia:**
 1. Oblicz przewidywaną wartość intencji behawioralnych ($\hat{Y}$) dla osoby, która ocenia ryzyko zakażenia na $5{,}0$, a obawy przed restrykcjami na $2{,}0$.
@@ -66,7 +66,7 @@ Badacz przeanalizował w programie **jamovi** zbiór [`dane/covid-ryzyko-intencj
 
 1. **Predykcja punktowa:**
    $$\hat{Y} = 4{,}76 + 0{,}49 \cdot 5{,}0 + (-0{,}16) \cdot 2{,}0 = 4{,}76 + 2{,}45 - 0{,}32 = \mathbf{6{,}89}$$
-2. **Porównanie siły predyktorów:** silniejszym predyktorem jest **ocena ryzyka** ($|\beta_1| = 0{,}42 > |\beta_2| = 0{,}24$). Porównania dokonujemy na podstawie wartości bezwzględnych **standaryzowanych współczynników regresji ($\beta$)** (a także korelacji semicząstkowych $sr$), ponieważ uniezależniają one ocenę od różnic w odchyleniach standardowych i jednostkach pomiaru obu predyktorów.
+2. **Porównanie siły predyktorów:** silniejszym predyktorem jest **ocena ryzyka** ($|\beta_1| = 0{,}43 > |\beta_2| = 0{,}24$). Porównania dokonujemy na podstawie wartości bezwzględnych **standaryzowanych współczynników regresji ($\beta$)** (a także korelacji semicząstkowych $sr$), ponieważ uniezależniają one ocenę od różnic w odchyleniach standardowych i jednostkach pomiaru obu predyktorów.
 3. **Wzorcowy raport APA 7:**
-   > W celu sprawdzenia, w jakim stopniu subiektywna ocena ryzyka zakażenia oraz obawy przed restrykcjami przewidują intencje zachowań profilaktycznych, przeprowadzono analizę regresji liniowej wielokrotnej metodą jednoczesnego wprowadzania predyktorów. Testowany model okazał się dobrze dopasowany do danych i istotny statystycznie, $F(2, 242) = 33{,}82$; $p < 0{,}001$, wyjaśniając $22\%$ wariancji intencji profilaktycznych ($R^2 = 0{,}22$; skorygowane $R^2 = 0{,}21$). Nie stwierdzono problemu współliniowości predyktorów ($VIF = 1{,}02$). Silniejszym, dodatnim predyktorem intencji zachowań profilaktycznych była ocena ryzyka ($b = 0{,}49$; $SE = 0{,}07$; $\beta = 0{,}42$; $t = 7{,}50$; $p < 0{,}001$) — przy stałym poziomie obaw przed restrykcjami wzrost oceny ryzyka o 1 punkt wiązał się ze wzrostem przewidywanych intencji o $0{,}49$ punktu. Obawy przed restrykcjami stanowiły istotny predyktor ujemny ($b = -0{,}16$; $SE = 0{,}04$; $\beta = -0{,}24$; $t = -4{,}25$; $p < 0{,}001$).
+   > W celu sprawdzenia, w jakim stopniu subiektywna ocena ryzyka zakażenia oraz obawy przed restrykcjami przewidują intencje zachowań profilaktycznych, przeprowadzono analizę regresji liniowej wielokrotnej metodą jednoczesnego wprowadzania predyktorów. Testowany model okazał się dobrze dopasowany do danych i istotny statystycznie, $F(2, 242) = 31{,}95$; $p < 0{,}001$, wyjaśniając około $21\%$ wariancji intencji profilaktycznych ($R^2 = 0{,}21$; skorygowane $R^2 = 0{,}20$). Nie stwierdzono problemu współliniowości predyktorów ($VIF = 1{,}02$). Silniejszym, dodatnim predyktorem intencji zachowań profilaktycznych była ocena ryzyka ($b = 0{,}49$; $SE = 0{,}07$; $\beta = 0{,}43$; $t = 7{,}40$; $p < 0{,}001$) — przy stałym poziomie obaw przed restrykcjami wzrost oceny ryzyka o 1 punkt wiązał się ze wzrostem przewidywanych intencji o $0{,}49$ punktu. Obawy przed restrykcjami stanowiły istotny predyktor ujemny ($b = -0{,}16$; $SE = 0{,}04$; $\beta = -0{,}24$; $t = -4{,}09$; $p < 0{,}001$).
 </details>

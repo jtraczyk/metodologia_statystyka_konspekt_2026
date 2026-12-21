@@ -45,8 +45,8 @@ Rozważ problem badawczy: **lęk przed matematyką a uczenie się statystyki prz
 ### 1. Model korelacyjny
 - **Predyktor ($X$):** nasilenie lęku matematycznego mierzone wynikiem w Skróconej Skali Lęku Matematycznego (AMAS).
 - **Zmienna kryterialna ($Y$):** wynik punktowy w ustandaryzowanym teście wiedzy i umiejętności ze statystyki.
-- **$H_1$ (operacyjna, kierunkowa):** Im wyższy wynik uzyskują studenci w skali AMAS, tym niższy wynik punktowy osiągają w końcowym teście ze statystyki ($r < 0$).
-- **$H_0$:** W populacji studentów nie występuje ujemny związek liniowy między wynikiem w skali AMAS a wynikiem w teście ze statystyki ($r \ge 0$, a w ujęciu dwustronnym $\rho = 0$).
+- **$H_1$ (operacyjna, kierunkowa):** W populacji studentów im wyższy wynik w skali AMAS, tym niższy wynik punktowy w końcowym teście ze statystyki ($\rho < 0$).
+- **$H_0$:** W populacji studentów nie występuje ujemny związek liniowy między wynikiem w skali AMAS a wynikiem w teście ze statystyki ($\rho \ge 0$, a w ujęciu dwustronnym $\rho = 0$). *(Zwróć uwagę na użycie greckiej litery $\rho$ oznaczającej parametr populacji, a nie statystyki z próby $r$!).*
 
 ### 2. Model eksperymentalny
 - **Zmienna niezależna (ZN):** udział w krótkiej interwencji poznawczo-wyobrażeniowej redukującej lęk przed matematyką (2 poziomy: warunek interwencyjny vs aktywny warunek kontrolny obejmujący neutralny wykład o organizacji czasu nauki o identycznym czasie trwania).

@@ -61,7 +61,7 @@ $$\text{Dane uporządkowane:}\quad 380,\; 400,\; 410,\; \mathbf{420},\; 440,\; 4
 
 1. **Średnia i odchylenie standardowe (wrażliwe na wartość skrajną):**
    - Bez obserwacji odstającej ($n = 6$): $M = 416{,}7\text{ ms}$, $SD = 25{,}8\text{ ms}$.
-   - W pełnej próbie ($N = 7$): $M = \frac{4900}{7} = \mathbf{700{,}0\text{ ms}}$, a odchylenie standardowe skacze aż do **$SD = 749{,}8\text{ ms}$**! Zauważ, że średnia $700\text{ ms}$ nie opisuje tu dobrze **ani jednej** osoby w grupie (sześcioro badanych ma wynik poniżej $450\text{ ms}$, a jedna osoba $2400\text{ ms}$).
+   - W pełnej próbie ($N = 7$): $M = \frac{4900}{7} = \mathbf{700{,}0\text{ ms}}$, a odchylenie standardowe skacze aż do **$SD = 750{,}0\text{ ms}$**! Zauważ, że średnia $700\text{ ms}$ nie opisuje tu dobrze **ani jednej** osoby w grupie (sześcioro badanych ma wynik poniżej $450\text{ ms}$, a jedna osoba $2400\text{ ms}$).
 2. **Mediana, kwartyle i wąsy Tukeya (odporne):**
    - **Mediana ($Me = Q_2$):** czwarta obserwacja w szeregu uporządkowanym wynosi **$420\text{ ms}$** (gdyby siódmy badany uzyskał $460\text{ ms}$ zamiast $2400\text{ ms}$, mediana nadal wynosiłaby dokładnie $420\text{ ms}$!).
    - **Kwartyle i rozstęp międzykwartylowy** (metoda zawiasów Tukeya): $Q_1 = 405\text{ ms}$, $Q_3 = 445\text{ ms}$, stąd $IQR = 445 - 405 = \mathbf{40\text{ ms}}$.

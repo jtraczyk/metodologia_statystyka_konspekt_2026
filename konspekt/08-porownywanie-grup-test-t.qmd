@@ -69,7 +69,7 @@ Test $t$ dla grup niezależnych stanowi szczególny przypadek **Ogólnego Modelu
 | :--- | :--- | :--- |
 | **Normalność zachowana + równe wariancje** *(Levene $p \ge 0{,}05$)* | **Test $t$ Studenta** *(lub domyślnie test $t$ Welcha)* | $M$ i $SD$ w każdej grupie + **$d$ Cohena** z $95\%\text{ CI}$ |
 | **Normalność zachowana + NIERÓWNE wariancje** *(Levene $p < 0{,}05$)* | **Test $t$ Welcha** *(koryguje błąd standardowy i ułamkowe $df$; zalecany przez metodologów także domyślnie — Delacre i in., 2017)* | $M$ i $SD$ w każdej grupie + **$d$ Cohena** z $95\%\text{ CI}$ |
-| **Silna skośność w małych próbach**, ostre wartości odstające lub **skala porządkowa** | **Test $U$ Manna-Whitneya** *(dla prób niezależnych)* / **test znaków rangowanych Wilcoxona** *(dla prób zależnych)* | **Mediana ($Me$)** i **rozstęp międzykwartylowy ($IQR$)** w każdej grupie + **korelacja rangowo-dwuseryjna ($r_{rb}$)** |
+| **Silna skośność w małych próbach**, ostre wartości odstające lub **skala porządkowa** | **Test $U$ Manna-Whitneya** *(dla prób niezależnych)* / **test znaków rangowanych Wilcoxona** *(dla prób zależnych)*. *(Uwaga: test $U$ ogólnie weryfikuje dominację stochastyczną — czy wartości w jednej grupie bywają systematycznie wyższe niż w drugiej — a formalnym testem równości median staje się przy zbliżonym kształcie obu rozkładów).* | **Mediana ($Me$)** i **rozstęp międzykwartylowy ($IQR$)** w każdej grupie + **korelacja rangowo-dwuseryjna ($r_{rb}$)** |
 
 ---
 
@@ -149,6 +149,7 @@ Zaznaczenie w pakiecie `jamovi` trzech wariantów testu daje następującą zbio
 
 Sama istotność ($p < 0{,}001$) nie mówi jeszcze, czy efekt jest wart wdrożenia klinicznego. Sprawdzamy więc ustandaryzowaną wielkość efektu:
 $$d = \frac{4{,}50 - 0{,}50}{4{,}90} = \mathbf{0{,}82}, \qquad 95\%\text{ CI }[0{,}36;\; 1{,}27]$$
+*(Wskazówka techniczna: dla testu $t$ Welcha program `jamovi` szacuje mianownik $d$ Cohena jako $\sqrt{(s_1^2 + s_2^2)/2}$ — przy równolicznych grupach $n_1 = n_2$ wartość ta jest identyczna z $s_p$, natomiast przy nierównych liczebnościach grup może się od niej nieznacznie różnić).*
 - Średnia redukcja masy ciała w grupie FIT przewyższa grupę bez interwencji o **$0{,}82$ odchylenia standardowego**, co w konwencji Cohena ($0{,}20$ mały / $0{,}50$ umiarkowany / $0{,}80$ duży) oznacza **duży efekt**.
 - Równie ważna jest ocena granic przedziału ufności dla $d$: nawet dolna granica ($d = 0{,}36$) wskazuje na efekt wyraźnie niezerowy (od małego do umiarkowanego), a w kategoriach medycznych utrata średnio $4{,}5\text{ kg}$ ma realne znaczenie prozdrowotne.
 
@@ -207,10 +208,11 @@ A. Test t dla prób niezależnych (Independent Samples T-Test):
    5. Additional Statistics: zaznacz Mean difference (Confidence Interval 95%), Effect size (Confidence Interval 95%), Descriptives oraz Descriptives plots
    6. Assumption Checks: zaznacz Homogeneity test (Levene's), Normality test (Shapiro-Wilk) oraz Q-Q plot
 
-B. Test t dla prób zależnych (Paired Samples T-Test):
-   1. Analyses → T-Tests → Paired Samples T-Test
-   2. Paired Variables: przeciągnij masa_poczatkowa_kg oraz masa_po_6_mies_kg do jednej pary wiersza
-   3. Zaznacz Student's (ew. Wilcoxon rank), Mean difference (95% CI), Effect size, Descriptives oraz Normality test
+B. Test t dla prób zależnych (Paired Samples T-Test — wewnątrz grupy FIT):
+   1. Ustaw filtr tylko na grupę eksperymentalną: Data → Filters: warunek == 'fit_wyobrazenia' (n = 40)
+   2. Analyses → T-Tests → Paired Samples T-Test
+   3. Paired Variables: przeciągnij masa_poczatkowa_kg oraz masa_po_6_mies_kg do jednej pary wiersza
+   4. Zaznacz Student's (ew. Wilcoxon rank), Mean difference (95% CI), Effect size, Descriptives oraz Normality test
 ```
 
 ```r

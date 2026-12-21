@@ -24,6 +24,7 @@ import {
   Share2,
   Check,
   Type,
+  ArrowUp,
 } from 'lucide-react';
 import { COURSE_CHAPTERS, CourseChapter } from '../data/courseChapters';
 import { MODULE_QUIZZES } from '../data/moduleQuizzes';
@@ -84,6 +85,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
   const [isMobileTocOpen, setIsMobileTocOpen] = useState<boolean>(false);
   const [copiedLink, setCopiedLink] = useState<boolean>(false);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [activeSubId, setActiveSubId] = useState<string>('');
 
   const [completedSlugs, setCompletedSlugs] = useState<string[]>(() => {
     try {
@@ -145,7 +147,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
     }
   }, [isLargeFont]);
 
-  // Track window reading progress bar
+  // Track window reading progress bar AND active subsection (scroll-spy)
   useEffect(() => {
     const onScroll = () => {
       const el = contentRef.current;
@@ -154,11 +156,27 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
       const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight * 0.65);
       const scrolled = Math.min(Math.max(0, -rect.top + 140), totalScrollable);
       setScrollProgress(Math.round((scrolled / totalScrollable) * 100));
+
+      if (subView === 'chapter' && activeChapter.subsections.length > 0) {
+        let currentId = activeChapter.subsections[0].id;
+        for (const sub of activeChapter.subsections) {
+          const headingEl = document.getElementById(sub.id);
+          if (headingEl) {
+            const top = headingEl.getBoundingClientRect().top;
+            if (top <= 170) {
+              currentId = sub.id;
+            } else {
+              break;
+            }
+          }
+        }
+        setActiveSubId(currentId);
+      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
-  }, [activeChapterIndex, subView]);
+  }, [activeChapterIndex, activeChapter.subsections, subView]);
 
   const coreModules = useMemo(
     () => COURSE_CHAPTERS.filter((c) => c.category === 'module'),
@@ -389,18 +407,28 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
           )}
         </button>
 
-        {isSelected && !closeMobile && ch.subsections.length > 0 && (
-          <div className="pl-9 pr-2 py-1.5 space-y-1 bg-[#fafbfc] border-l border-[#dfe5e8] ml-4 my-1">
-            {ch.subsections.map((sub) => (
-              <button
-                key={sub.id}
-                type="button"
-                onClick={() => scrollToSubheading(sub.id)}
-                className="w-full text-left text-[11px] text-[#5a6c77] hover:text-[#1f2d35] truncate block py-0.5 cursor-pointer hover:underline"
-              >
-                • {sub.title}
-              </button>
-            ))}
+        {isSelected && ch.subsections.length > 0 && (
+          <div className="pl-7 pr-2 py-1.5 space-y-0.5 bg-[#fafbfc] border-l-2 border-[#dfe5e8] ml-4 my-1">
+            {ch.subsections.map((sub) => {
+              const isStepSub = sub.title.startsWith('↳');
+              const isSubActive = activeSubId === sub.id;
+              return (
+                <button
+                  key={sub.id}
+                  type="button"
+                  onClick={() => scrollToSubheading(sub.id)}
+                  className={`w-full text-left text-[11px] truncate block py-1 px-1.5 rounded-md cursor-pointer transition-colors ${
+                    isStepSub ? 'pl-3' : ''
+                  } ${
+                    isSubActive
+                      ? 'bg-[#fef5e7] text-[#9a5508] font-bold'
+                      : 'text-[#5a6c77] hover:text-[#1f2d35] hover:bg-[#eef2f4]'
+                  }`}
+                >
+                  {isStepSub ? sub.title : `• ${sub.title}`}
+                </button>
+              );
+            })}
           </div>
         )}
       </div>
@@ -486,6 +514,50 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                 <span>Spis treści</span>
               </button>
             </div>
+          </div>
+
+          {/* Mobile Quick Mode Switcher (Modules | APA 7 & Exercises | CSV Datasets) */}
+          <div className="flex lg:hidden items-center gap-1.5 mt-2 pt-2 border-t border-[#eef2f4] overflow-x-auto no-scrollbar">
+            <button
+              type="button"
+              onClick={() => setIsMobileTocOpen(true)}
+              className="shrink-0 px-2.5 py-1 rounded-lg bg-[#f4f6f7] border border-[#cfd8dd] text-[11px] font-bold text-[#1f2d35]"
+            >
+              {subView === 'datasets' ? 'Katalog CSV' : `Sekcja: ${activeChapter.badge}`} ▾
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSlug('apa7-sciagawka')}
+              className={`shrink-0 px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${
+                subView === 'chapter' && activeChapter.slug === 'apa7-sciagawka'
+                  ? 'bg-[#344b57] text-white border-[#253640]'
+                  : 'bg-[#fef5e7] text-[#9a5508] border-[#f4cc92]'
+              }`}
+            >
+              Ściągawka APA 7
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeSlug('cwiczenie-01')}
+              className={`shrink-0 px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${
+                subView === 'chapter' && activeChapter.category === 'practice'
+                  ? 'bg-[#344b57] text-white border-[#253640]'
+                  : 'bg-white text-[#344b57] border-[#cfd8dd]'
+              }`}
+            >
+              Ćwiczenia (1–4)
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenDatasets(null)}
+              className={`shrink-0 px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${
+                subView === 'datasets'
+                  ? 'bg-[#2a7b6f] text-white border-[#1f5e54]'
+                  : 'bg-[#ecf7f4] text-[#1f5e54] border-[#84c5ba]'
+              }`}
+            >
+              Dane CSV (4)
+            </button>
           </div>
         </div>
       </div>
@@ -807,22 +879,28 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                       </div>
                     )}
 
-                    {/* Subsection Anchor Chips */}
+                    {/* Subsection Anchor Chips (horizontally scrollable on phones, wrapped on desktop) */}
                     {activeChapter.subsections.length > 0 && (
-                      <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-[#f4f6f7]">
-                        <span className="text-[11px] font-semibold text-[#6d7b83] mr-1">
-                          Na tej stronie:
+                      <div className="flex sm:flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-[#f4f6f7] overflow-x-auto no-scrollbar pb-0.5">
+                        <span className="text-[11px] font-semibold text-[#6d7b83] mr-1 shrink-0">
+                          Skocz do:
                         </span>
-                        {activeChapter.subsections.map((sub) => (
-                          <button
-                            key={sub.id}
-                            type="button"
-                            onClick={() => scrollToSubheading(sub.id)}
-                            className="text-[11px] px-2 py-0.5 bg-[#f4f6f7] hover:bg-[#e8edf0] text-[#344b57] rounded-md transition-colors cursor-pointer"
-                          >
-                            {sub.title}
-                          </button>
-                        ))}
+                        {activeChapter.subsections
+                          .filter((s) => !s.title.startsWith('↳'))
+                          .map((sub) => (
+                            <button
+                              key={sub.id}
+                              type="button"
+                              onClick={() => scrollToSubheading(sub.id)}
+                              className={`shrink-0 text-[11px] px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
+                                activeSubId === sub.id
+                                  ? 'bg-[#344b57] text-white font-semibold'
+                                  : 'bg-[#f4f6f7] hover:bg-[#e8edf0] text-[#344b57]'
+                              }`}
+                            >
+                              {sub.title}
+                            </button>
+                          ))}
                       </div>
                     )}
                   </div>
@@ -833,8 +911,9 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                     className={`konspekt-body max-w-none text-[#253640] leading-relaxed space-y-4 ${
                       isLargeFont ? 'text-base sm:text-[17px]' : 'text-sm sm:text-[15px]'
                     }
-                      [&_h2]:text-lg sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#1f2d35] [&_h2]:mt-8 [&_h2]:pb-1.5 [&_h2]:border-b [&_h2]:border-[#e2e7ea] [&_h2]:scroll-mt-36
-                      [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-[#344b57] [&_h3]:mt-6 [&_h3]:scroll-mt-36
+                      [&_p]:max-w-[76ch] [&_li]:max-w-[74ch]
+                      [&_h2]:text-lg sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#1f2d35] [&_h2]:mt-8 [&_h2]:pb-1.5 [&_h2]:border-b [&_h2]:border-[#e2e7ea] [&_h2]:scroll-mt-32
+                      [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-[#344b57] [&_h3]:mt-6 [&_h3]:scroll-mt-32
                       [&_h4]:text-sm [&_h4]:font-bold [&_h4]:text-[#344b57] [&_h4]:mt-4
                       [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
                       [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5
@@ -1012,6 +1091,30 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                   : coreModules.map((ch) => renderChapterListItem(ch, true))}
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Floating Quick-Return & Mobile TOC Pill when scrolled down in long chapters */}
+      {scrollProgress > 22 && !isMobileTocOpen && (
+        <div className="fixed bottom-4 right-4 z-30 flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => setIsMobileTocOpen(true)}
+            className="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#344b57] text-white text-xs font-bold shadow-lg border border-[#253640] active:scale-95 cursor-pointer"
+            aria-label="Otwórz spis treści"
+          >
+            <List className="w-3.5 h-3.5 text-[#f4cc92]" />
+            <span>Spis</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="flex items-center gap-1 px-3 py-2 rounded-full bg-white hover:bg-[#f4f6f7] text-[#344b57] text-xs font-bold shadow-lg border border-[#cfd8dd] active:scale-95 cursor-pointer"
+            title="Przewiń na samą górę modułu"
+          >
+            <ArrowUp className="w-3.5 h-3.5 text-[#e28b1f]" />
+            <span className="hidden sm:inline">Góra</span>
+          </button>
         </div>
       )}
     </div>

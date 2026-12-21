@@ -61,7 +61,7 @@ Załóżmy, że nasza **hipoteza zerowa ($H_0$)** głosi: *„Na jeziorze żyją
 
 - **Sytuacja A ($N = 100$ ptaków, $k = 0$ ciemnych):** nie zaobserwowaliśmy żadnego ciemnego osobnika. Zgodnie z logiką Poppera **nie udowodniliśmy** jednak, że czarne łabędzie nie istnieją — formułujemy jedynie wniosek: **brak podstaw do odrzucenia $H_0$** (nigdy: „udowodniliśmy prawdziwość $H_0$”).
 - **Sytuacja B ($N = 20$ ptaków, $k = 1$ ciemny):** w czystej logice jeden przypadek obaliłby $H_0$. W obecności szumu pytamy jednak: *jakie jest prawdopodobieństwo zaobserwowania co najmniej 1 zabrudzonego ptaka na 20, jeśli na jeziorze są same białe łabędzie?* Wynosi ono około $p = 0{,}64$ (a dokładnie jednego: $0{,}38$). Ponieważ taki wynik bez trudu zdarza się przypadkiem ($p > 0{,}05$), nie odrzucamy $H_0$.
-- **Sytuacja C ($N = 100$ ptaków, $k = 12$ ciemnych):** przy prawdziwości $H_0$ spodziewalibyśmy się średnio 5 zabrudzonych ptaków. Szansa, że czysty przypadek sprawi, iż zaobserwujemy aż 12 lub więcej ciemnych ptaków, wynosi zaledwie $p = P(X \ge 12 \mid N = 100;\; p_0 = 0{,}05) \approx 0{,}0036$ ($0{,}36\%$). Ponieważ wartość $p$ jest mniejsza od przyjętego progu $\alpha = 0{,}05$, uznajemy obserwowany wynik za zbyt mało prawdopodobny przy założeniu $H_0$ i **odrzucamy $H_0$ na rzecz $H_1$**.
+- **Sytuacja C ($N = 100$ ptaków, $k = 12$ ciemnych):** przy prawdziwości $H_0$ spodziewalibyśmy się średnio 5 zabrudzonych ptaków. Szansa, że czysty przypadek sprawi, iż zaobserwujemy aż 12 lub więcej ciemnych ptaków, wynosi w rozkładzie dwumianowym zaledwie $p = P(X \ge 12 \mid N = 100;\; p_0 = 0{,}05) \approx 0{,}0043$ ($0{,}43\%$). Ponieważ wartość $p$ jest mniejsza od przyjętego progu $\alpha = 0{,}05$, uznajemy obserwowany wynik za zbyt mało prawdopodobny przy założeniu $H_0$ i **odrzucamy $H_0$ na rzecz $H_1$**.
 :::
 
 Jak pisał Popper, nauka nie spoczywa na litej skale, lecz wznosi się na palach wbijanych w grzęzawisko — zatrzymujemy się nie dlatego, że dotarliśmy do absolutnej prawdy, lecz dlatego, że pale są wystarczająco stabilne, by unieść konstrukcję na obecnym etapie wiedzy.
@@ -75,8 +75,9 @@ Jak pisał Popper, nauka nie spoczywa na litej skale, lecz wznosi się na palach
 ### Rodzaje hipotez
 
 - **Hipoteza zerowa ($H_0$, ang. *null hypothesis*) a hipoteza alternatywna ($H_1$, ang. *alternative hypothesis*):**
-  - $H_0$ zakłada brak efektu, brak różnic między populacjami lub brak związku (np. *„Nie ma związku między samooceną a satysfakcją z życia”*).
-  - $H_1$ zakłada istnienie efektu (różnicy lub zależności).
+  - $H_0$ zakłada brak efektu, brak różnic między populacjami lub brak związku (np. *„W populacji nie ma związku między samooceną a satysfakcją z życia”*, $\rho = 0$ lub $\mu_1 = \mu_2$).
+  - $H_1$ zakłada istnienie efektu (różnicy lub zależności w populacji, np. $\rho \neq 0$ lub $\mu_1 \neq \mu_2$).
+  - *Zasada formalna:* hipotezy statystyczne formułujemy zawsze o nieznanych **parametrach populacji** ($\mu$, $\rho$, $\beta$), a nigdy o obliczanych z próby statystykach ($M$, $r$, $b$)!
 - **Hipoteza kierunkowa (ang. *directional hypothesis*) a hipoteza bezkierunkowa (ang. *non-directional hypothesis*):**
   - *Kierunkowa:* precyzuje znak zależności lub kierunek różnicy na podstawie teorii (np. *„Im wyższa samoocena, tym wyższa satysfakcja z życia”* — testowana **testem jednostronnym**).
   - *Bezkierunkowa:* przewiduje sam fakt wystąpienia związku lub różnicy bez przesądzania kierunku (np. *„Istnieje związek między samooceną a satysfakcją z życia”* — testowana **testem dwustronnym**).

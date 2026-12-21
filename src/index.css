@@ -79,3 +79,39 @@
   font-size: 1.08em;
 }
 
+/* Konspekt responsive tables, scrollbars & reading ergonomics */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.mobile-table-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.konspekt-body tbody tr:nth-child(even) {
+  background-color: #fafbfc;
+}
+
+.konspekt-body tbody tr:hover {
+  background-color: #f4f7f9;
+}
+
+.konspekt-body td,
+.konspekt-body th {
+  font-variant-numeric: tabular-nums;
+}
+
+.konspekt-body [data-math][data-display="false"] .katex {
+  font-size: 1.01em;
+}
+
+.konspekt-body [data-math][data-display="true"] .katex-display {
+  margin: 0.25rem 0;
+}
+
+

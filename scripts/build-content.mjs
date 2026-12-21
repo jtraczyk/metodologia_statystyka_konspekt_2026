@@ -471,32 +471,30 @@ function renderBlocks(lines, subsectionsOut) {
 
     // Display math $$...$$
     if (trimmed.startsWith('$$')) {
+      let tex = '';
       if (trimmed.endsWith('$$') && trimmed.length > 4) {
-        const tex = trimmed.slice(2, -2).trim();
-        html.push(
-          `<div class="my-3 overflow-x-auto py-1" data-math="${escapeHtml(tex)}" data-display="true"></div>`
-        );
+        tex = trimmed.slice(2, -2).trim();
         i++;
-        continue;
-      }
-      const mathLines = [trimmed.slice(2)];
-      i++;
-      while (i < lines.length && !lines[i].trim().endsWith('$$')) {
-        mathLines.push(lines[i]);
+      } else {
+        const mathLines = [trimmed.slice(2)];
         i++;
+        while (i < lines.length && !lines[i].trim().endsWith('$$')) {
+          mathLines.push(lines[i]);
+          i++;
+        }
+        if (i < lines.length) {
+          mathLines.push(lines[i].trim().slice(0, -2));
+          i++;
+        }
+        tex = mathLines.join('\n').trim();
       }
-      if (i < lines.length) {
-        mathLines.push(lines[i].trim().slice(0, -2));
-        i++;
-      }
-      const tex = mathLines.join('\n').trim();
       html.push(
-        `<div class="my-3 overflow-x-auto py-1" data-math="${escapeHtml(tex)}" data-display="true"></div>`
+        `<div class="my-3.5 rounded-xl bg-[#fafbfc] border border-[#e8edf0] px-3.5 py-2.5 overflow-x-auto" data-math="${escapeHtml(tex)}" data-display="true"></div>`
       );
       continue;
     }
 
-    // Headings H2 / H3 / H4
+    // Headings H2 / H3 / H4 (with special Step badge styling for "Krok X.")
     const hMatch = trimmed.match(/^(#{2,4})\s+(.+?)(?:\s+\{[^}]+\})?$/);
     if (hMatch) {
       const level = hMatch[1].length;
@@ -506,10 +504,24 @@ function renderBlocks(lines, subsectionsOut) {
         .replace(/\*([^*]+)\*/g, '$1')
         .replace(/\$([^$]+)\$/g, '$1');
       const id = slugify(plainTitle);
+      const stepMatch = rawTitle.match(/^Krok\s+(\d+)\.\s+(.+)$/i);
+
       if (level === 2 && subsectionsOut) {
         subsectionsOut.push({ id, title: plainTitle });
+      } else if (level === 3 && stepMatch && subsectionsOut) {
+        subsectionsOut.push({ id, title: `↳ Krok ${stepMatch[1]}: ${plainTitle.replace(/^Krok\s+\d+\.\s+/i, '')}` });
       }
-      html.push(`<h${level} id="${id}">${renderInline(rawTitle)}</h${level}>`);
+
+      if (level === 3 && stepMatch) {
+        html.push(
+          `<h3 id="${id}" class="flex flex-wrap items-center gap-2.5 pt-3 mt-7 border-t border-[#eef2f4]">` +
+            `<span class="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-[#344b57] text-[#f4cc92] font-mono text-xs font-extrabold uppercase tracking-wider shrink-0">Krok ${stepMatch[1]}</span>` +
+            `<span>${renderInline(stepMatch[2])}</span>` +
+          `</h3>`
+        );
+      } else {
+        html.push(`<h${level} id="${id}">${renderInline(rawTitle)}</h${level}>`);
+      }
       i++;
       continue;
     }
@@ -558,19 +570,66 @@ function renderBlocks(lines, subsectionsOut) {
           .map((r) => '<tr>' + r.map((c) => `<td>${renderInline(c)}</td>`).join('') + '</tr>')
           .join('') +
         '</tbody>';
-      html.push(`<div class="overflow-x-auto my-4"><table>${thead}${tbody}</table></div>`);
+      const mobileScrollHint =
+        headers.length >= 5
+          ? `<div class="sm:hidden px-3 py-1 bg-[#f4f6f7] border-b border-[#dfe5e8] text-[10px] font-semibold text-[#6d7b83] flex items-center justify-between"><span>Tabela wielokolumnowa</span><span>Przesuń w bok →</span></div>`
+          : '';
+      html.push(
+        `<div class="my-4 rounded-xl border border-[#dfe5e8] overflow-hidden bg-white shadow-2xs">${mobileScrollHint}<div class="overflow-x-auto mobile-table-scroll"><table class="!my-0">${thead}${tbody}</table></div></div>`
+      );
       continue;
     }
 
-    // Blockquote >
+    // Blockquote > (with automatic 1-click Copy button for APA 7 statistical report templates)
     if (trimmed.startsWith('>')) {
-      const qLines = [];
+      const qParagraphs = [[]];
       while (i < lines.length && lines[i].trim().startsWith('>')) {
-        qLines.push(lines[i].trim().replace(/^>\s?/, ''));
+        const cleanQ = lines[i].trim().replace(/^>\s?/, '');
+        if (cleanQ === '') {
+          if (qParagraphs[qParagraphs.length - 1].length > 0) qParagraphs.push([]);
+        } else {
+          qParagraphs[qParagraphs.length - 1].push(cleanQ);
+        }
         i++;
       }
-      const joined = qLines.join(' ');
-      html.push(`<blockquote>${renderInline(joined)}</blockquote>`);
+      const nonEmptyParas = qParagraphs.filter((p) => p.length > 0).map((p) => p.join(' '));
+      const joinedRaw = nonEmptyParas.join('\n\n');
+      const isApaReport =
+        /\$(?:t\(|r\(|r_s\(|r_\{|\\chi\^2|F\(|U\s*=)/.test(joinedRaw) &&
+        !joinedRaw.startsWith('**Powiązan');
+
+      if (isApaReport) {
+        const plainApa = joinedRaw
+          .replace(/\{,\}/g, ',')
+          .replace(/\\text\{([^}]*)\}/g, '$1')
+          .replace(/\\chi\^2/g, 'χ²')
+          .replace(/\\Delta\s*/g, 'Δ')
+          .replace(/\\beta/g, 'β')
+          .replace(/\\alpha/g, 'α')
+          .replace(/\\rho/g, 'ρ')
+          .replace(/\\;|\\quad|\\,/g, ' ')
+          .replace(/r_\{\\text\{cząstk\.\}\}/g, 'r_cząstk.')
+          .replace(/r_\{rb\}/g, 'r_rb')
+          .replace(/\$([^$]+)\$/g, '$1')
+          .replace(/\*\*(.+?)\*\*/g, '$1')
+          .replace(/\*([^*]+)\*/g, '$1')
+          .replace(/\s+\n/g, '\n')
+          .trim();
+
+        const parasHtml = nonEmptyParas.map((p) => `<p>${renderInline(p)}</p>`).join('');
+        html.push(
+          `<div class="my-4 rounded-xl border border-[#f4cc92] bg-[#fef5e7]/55 overflow-hidden">` +
+            `<div class="flex items-center justify-between gap-2 px-3.5 py-1.5 bg-[#fef5e7] border-b border-[#f4cc92]/80">` +
+              `<span class="text-[11px] font-bold uppercase tracking-wider text-[#9a5508]">Wzorzec opisu wyniku wg APA 7</span>` +
+              `<button type="button" data-copy-code="${escapeHtml(plainApa)}" class="px-2.5 py-0.5 rounded-md bg-white hover:bg-[#fde9cb] border border-[#f4cc92] text-[#9a5508] font-semibold text-[11px] transition-colors cursor-pointer">Kopiuj wzorzec</button>` +
+            `</div>` +
+            `<div class="p-3.5 sm:p-4 text-xs sm:text-sm text-[#253640] leading-relaxed space-y-2 not-italic">${parasHtml}</div>` +
+          `</div>`
+        );
+      } else {
+        const parasHtml = nonEmptyParas.map((p) => renderInline(p)).join('<br /><br />');
+        html.push(`<blockquote>${parasHtml}</blockquote>`);
+      }
       continue;
     }
 
