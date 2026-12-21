@@ -231,8 +231,8 @@ c(sr = sr, sr2_delta_R2 = sr^2)                # sr² = 0,0484 (4,8%)
 </details>
 
 ::: {.callout-tip #lab-callout-6}
-### Laboratorium interaktywne #6: Korelacja $r$ Pearsona, wartości odstające i diagram Venna $R^2$
-Otwórz **Laboratorium 6 (Korelacja)** w portalu kursu. Zmieniaj siłę korelacji i liczebność próby, włącz wizualizację reszt regresji, obserwuj diagram Venna wspólnej wariancji ($R^2$) oraz kliknij puste pole wykresu przy $r = 0$, aby dodać pojedynczą własną obserwację odstającą i sprawdzić, jak silnie potrafi ona zniekształcić $r$ oraz wartość $p$.
+### Laboratorium interaktywne #6: Korelacja $r$ Pearsona, diagram Venna $R^2$ i wartości odstające (z samouczkiem krok po kroku)
+Prześledź w poniższej **interaktywnej prezentacji** przypadek lęku matematycznego AMAS ($r = -0{,}65$), przekładanie $r$ na odsetek wspólnej wariancji $R^2$ oraz sabotaż współczynnika Pearsona przez pojedynczą wartość odstającą — a następnie sprawdź każdy krok na żywo w **Laboratorium 6 (Korelacja)**.
 :::
 
 ---

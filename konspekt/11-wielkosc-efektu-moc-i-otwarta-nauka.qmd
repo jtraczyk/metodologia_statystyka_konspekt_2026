@@ -78,8 +78,8 @@ power.t.test(n = 40, sd = 1, sig.level = 0.05, power = 0.80,
 </details>
 
 ::: {.callout-tip #lab-callout-5-power}
-### Eksperymentuj z analizą mocy w Laboratorium #5
-Wróć do **Laboratorium 5 (Porównanie dwóch średnich)** i wczytaj scenariusz badania o niewystarczającej mocy statystycznej ($n = 14$ na grupę przy $d = 0{,}30$). Zobacz, dlaczego w takim badaniu szansa przeoczenia prawdziwego efektu ($\beta$) przekracza $85\%$, a pojedyncze „istotne” próby wymuszają gigantyczne przeszacowanie wielkości efektu!
+### Eksperymentuj z analizą mocy i klątwą zwycięzcy w Laboratorium #5 (z samouczkiem krok po kroku)
+Prześledź poniższy **4-krokowy samouczek interaktywny**: zobacz na konkretnym przykładzie ($n = 14$ przy prawdziwym efekcie $d = 0{,}30$), dlaczego niedoszacowane próby prowadzą jednocześnie do ponad $85\%$ wyników fałszywie negatywnych oraz do tzw. **klątwy zwycięzcy** (przeszacowania efektu w publikacjach), po czym otwórz **Laboratorium 5** bezpośrednio na tym scenariuszu.
 :::
 
 ---

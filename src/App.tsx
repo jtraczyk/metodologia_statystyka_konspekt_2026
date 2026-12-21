@@ -8,7 +8,10 @@ import { BookMarked, Database } from 'lucide-react';
 import { APPS_DATA } from './data/defaultTabs';
 import { COURSE_CHAPTERS } from './data/courseChapters';
 import { PortalTabNumber } from './types/appTab';
-import { PortalNavigationContext } from './context/PortalNavigationContext';
+import {
+  PortalNavigationContext,
+  ActiveLabTutorialState,
+} from './context/PortalNavigationContext';
 import { TabBar } from './components/TabBar';
 import { CourseMaterialsReader, ReaderSubView } from './components/CourseMaterialsReader';
 import { GlossaryModal } from './components/GlossaryModal';
@@ -83,6 +86,7 @@ export default function App() {
 
   const [isGlossaryOpen, setIsGlossaryOpen] = useState<boolean>(false);
   const [glossaryInitialQuery, setGlossaryInitialQuery] = useState<string>('');
+  const [activeTutorial, setActiveTutorial] = useState<ActiveLabTutorialState | null>(null);
 
   // Sync browser Back / Forward hash changes
   useEffect(() => {
@@ -160,12 +164,41 @@ export default function App() {
     setIsGlossaryOpen(true);
   }, []);
 
+  const handleLaunchLabTutorial = useCallback(
+    (tab: PortalTabNumber, tutorialId: string, stepIndex = 0) => {
+      setActiveTutorial({ tutorialId, stepIndex });
+      setActiveTabNumber(tab);
+      updateUrlHash(`#lab-${tab}`);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [updateUrlHash]
+  );
+
+  const handleSetTutorialStep = useCallback((stepIndex: number) => {
+    setActiveTutorial((prev) => (prev ? { ...prev, stepIndex } : null));
+  }, []);
+
+  const handleCloseTutorial = useCallback(() => {
+    setActiveTutorial(null);
+  }, []);
+
   const navContextValue = useMemo(
     () => ({
       openKonspektChapter: handleOpenKonspektChapter,
       openGlossary: handleOpenGlossary,
+      activeTutorial,
+      launchLabTutorial: handleLaunchLabTutorial,
+      setTutorialStep: handleSetTutorialStep,
+      closeTutorial: handleCloseTutorial,
     }),
-    [handleOpenKonspektChapter, handleOpenGlossary]
+    [
+      handleOpenKonspektChapter,
+      handleOpenGlossary,
+      activeTutorial,
+      handleLaunchLabTutorial,
+      handleSetTutorialStep,
+      handleCloseTutorial,
+    ]
   );
 
   return (
@@ -245,6 +278,7 @@ export default function App() {
               onOpenDatasets={handleOpenDatasets}
               onSelectTab={handleSelectTab}
               onOpenGlossary={handleOpenGlossary}
+              onLaunchLabTutorial={handleLaunchLabTutorial}
             />
           )}
           {activeTabNumber === 1 && <Lab01 />}

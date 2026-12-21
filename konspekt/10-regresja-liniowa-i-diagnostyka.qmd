@@ -225,8 +225,8 @@ coef(lm(scale(intencje_behawioralne) ~ scale(ocena_ryzyka) + scale(obawy_restryk
 </details>
 
 ::: {.callout-tip #lab-callout-7}
-### Laboratorium interaktywne #7: Regresja liniowa prosta (2D) i wielokrotna (3D), tabela APA 7 oraz diagnostyka
-Otwórz **Laboratorium 7 (Regresja liniowa)** w portalu kursu. Obracaj interaktywną płaszczyznę MNK w przestrzeni 3D, sprawdź, jak wzrost korelacji między predyktorami ($r_{X_1, X_2}$) podnosi $VIF$ i destabilizuje nachylenie płaszczyzny, prześledź animację układania się reszt w rozkład normalny, dodaj własną obserwację wpływową o wysokiej odległości Cooka ($D_i$) oraz wygeneruj gotową tabelę wyników w standardzie APA 7!
+### Laboratorium interaktywne #7: Regresja prosta (2D) i wielokrotna (3D), $VIF$, odległość Cooka i tabela APA 7 (z samouczkiem krok po kroku)
+Przejdź przez poniższy **interaktywny samouczek** prowadzący od dopasowania prostej MNK w 2D, przez obracaną płaszczyznę 3D dla snu i stresu, aż po diagnozę współliniowości ($VIF$), obserwacji wpływowych ($D_i$ Cooka) i odczyt tabeli APA 7 — a następnie uruchom symulator na żywo w **Laboratorium 7 (Regresja liniowa)**.
 :::
 
 ---

@@ -160,6 +160,18 @@ const EXERCISE_FILE_TO_SLUG = {
 };
 
 const LAB_BUTTONS_BY_CALLOUT_ID = {
+  'lab-callout-1': [
+    { tab: 1, label: 'Otwórz bezpośrednio Laboratorium 1 (Wykres skrzynkowy) →' },
+  ],
+  'lab-callout-2': [
+    { tab: 2, label: 'Otwórz bezpośrednio Laboratorium 2 (CTG) →' },
+  ],
+  'lab-callout-3': [
+    { tab: 3, label: 'Otwórz bezpośrednio Laboratorium 3 (Rozkłady i Q–Q) →' },
+  ],
+  'lab-callout-4': [
+    { tab: 4, label: 'Otwórz bezpośrednio Laboratorium 4 (Przedziały ufności) →' },
+  ],
   'lab-callout-1-3': [
     { tab: 1, label: 'Otwórz Laboratorium 1 (Wykres skrzynkowy) →' },
     { tab: 3, label: 'Otwórz Laboratorium 3 (Rozkłady i Q–Q) →' },
@@ -169,17 +181,28 @@ const LAB_BUTTONS_BY_CALLOUT_ID = {
     { tab: 4, label: 'Otwórz Laboratorium 4 (Przedziały ufności) →' },
   ],
   'lab-callout-5': [
-    { tab: 5, label: 'Otwórz Laboratorium 5 (Test t i moc testu) →' },
+    { tab: 5, label: 'Otwórz bezpośrednio Laboratorium 5 (Test t i moc testu) →' },
   ],
   'lab-callout-5-power': [
-    { tab: 5, label: 'Otwórz Laboratorium 5 (Analiza mocy) →' },
+    { tab: 5, label: 'Otwórz bezpośrednio Laboratorium 5 (Analiza mocy) →' },
   ],
   'lab-callout-6': [
-    { tab: 6, label: 'Otwórz Laboratorium 6 (Korelacja) →' },
+    { tab: 6, label: 'Otwórz bezpośrednio Laboratorium 6 (Korelacja) →' },
   ],
   'lab-callout-7': [
-    { tab: 7, label: 'Otwórz Laboratorium 7 (Regresja 2D i 3D) →' },
+    { tab: 7, label: 'Otwórz bezpośrednio Laboratorium 7 (Regresja 2D i 3D) →' },
   ],
+};
+
+const TUTORIAL_DECK_BY_CALLOUT_ID = {
+  'lab-callout-1': { id: 'lab-1', tocLabel: '🎮 Samouczek: Lab 1 (Wykres skrzynkowy i wiolinowy)' },
+  'lab-callout-2': { id: 'lab-2', tocLabel: '🎮 Samouczek: Lab 2 (Centralne twierdzenie graniczne)' },
+  'lab-callout-3': { id: 'lab-3', tocLabel: '🎮 Samouczek: Lab 3 (Rozkłady, wynik z i Q–Q)' },
+  'lab-callout-4': { id: 'lab-4', tocLabel: '🎮 Samouczek: Lab 4 (Przedziały ufności i taniec p)' },
+  'lab-callout-5': { id: 'lab-5', tocLabel: '🎮 Samouczek: Lab 5 (Test t Studenta i błędy α/β)' },
+  'lab-callout-5-power': { id: 'lab-5-power', tocLabel: '🎮 Samouczek: Lab 5 (Analiza mocy i klątwa zwycięzcy)' },
+  'lab-callout-6': { id: 'lab-6', tocLabel: '🎮 Samouczek: Lab 6 (Korelacja r i wartości odstające)' },
+  'lab-callout-7': { id: 'lab-7', tocLabel: '🎮 Samouczek: Lab 7 (Regresja 2D/3D, VIF i Cook)' },
 };
 
 function escapeHtml(str) {
@@ -466,6 +489,17 @@ function renderBlocks(lines, subsectionsOut) {
           buttonsHtml +
           `</div>`
       );
+
+      const tutorialMeta = TUTORIAL_DECK_BY_CALLOUT_ID[calloutId];
+      if (tutorialMeta) {
+        if (subsectionsOut) {
+          subsectionsOut.push({
+            id: `samouczek-${tutorialMeta.id}`,
+            title: tutorialMeta.tocLabel,
+          });
+        }
+        html.push(`<!-- TUTORIAL_DECK:${tutorialMeta.id} -->`);
+      }
       continue;
     }
 

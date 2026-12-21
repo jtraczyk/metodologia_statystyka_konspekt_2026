@@ -40,6 +40,11 @@ Jednym z najczęstszych błędów w raportach studenckich jest mylenie odchyleni
 
 Ze wzoru $SE = \frac{\sigma}{\sqrt{n}}$ wynika **zależność pierwiastkowa (malejący przyrost precyzji)**: aby zmniejszyć błąd standardowy (i szerokość przedziału ufności) **dwukrotnie**, należy zwiększyć liczebność próby **czterokrotnie** ($\sqrt{4} = 2$).
 
+::: {.callout-tip #lab-callout-2}
+### Laboratorium interaktywne #2: Centralne twierdzenie graniczne i błąd standardowy $SE$ (z samouczkiem krok po kroku)
+Skorzystaj z poniższego **interaktywnego samouczka**, aby prześledzić krok po kroku, jak z silnie prawoskośnej lub dwumodalnej populacji wyłania się symetryczny dzwon średnich próbowych przy wzroście liczebności z $n = 2$ do $n = 30$, a następnie przetestuj ten mechanizm na żywo w **Laboratorium 2**.
+:::
+
 ---
 
 ## Estymacja przedziałowa: jak poprawnie rozumieć 95% przedział ufności?
@@ -60,9 +65,9 @@ Jak pokazał Geoff Cumming (2014) w koncepcji *„tańca przedziałów ufności 
 1. Dwustronny $95\%$ przedział ufności dla średniej (lub różnicy średnich) **nie zawiera** wartości testowanej w hipotezie zerowej ($\mu_0$, względnie $0$ dla różnicy grup) **wtedy i tylko wtedy**, gdy dwustronny test $t$ daje wynik istotny statystycznie na poziomie $\alpha = 0{,}05$ ($p < 0{,}05$).
 2. W kolejnych próbach losowanych z tej samej populacji **wartość $p$ wykazuje ogromną niestabilność** (gdy $H_0$ jest prawdziwa, wartości $p$ mają rozkład jednostajny na odcinku $[0, 1]$ — każda wartość między $0{,}00$ a $1{,}00$ jest równie prawdopodobna!). Przedział ufności niesie znacznie bogatszą informację niż sama dychotomia „istotne / nieistotne”, ponieważ od razu ujawnia **precyzję pomiaru** (szerokość przedziału) oraz zakres wartości parametru zgodnych z zebranymi danymi.
 
-::: {.callout-tip #lab-callout-2-4}
-### Laboratorium interaktywne #2 i #4: Centralne twierdzenie graniczne i taniec przedziałów ufności
-Przetestuj te własności własnoręcznie: w **Laboratorium 2 (Centralne twierdzenie graniczne)** wybierz silnie prawoskośną lub dwumodalną populację i obserwuj, jak losowane średnie dla $n = 30$ formują symetryczny dzwon rozkładu normalnego. Następnie otwórz **Laboratorium 4 (Przedziały ufności)**, uruchom serię losowań i zobacz, dlaczego około $5\%$ przedziałów zabarwia się na czerwono (błąd I rodzaju przy prawdziwej $H_0$) oraz jak zwiększenie $n$ zwęża przedziały przy zachowaniu nominalnego pokrycia $95\%$.
+::: {.callout-tip #lab-callout-4}
+### Laboratorium interaktywne #4: Przedziały ufności i taniec wartości $p$ (z samouczkiem krok po kroku)
+Przejdź przez poniższy **interaktywny samouczek** symulujący $100$ niezależnych zespołów badawczych: zobacz, dlaczego dokładnie około $5\%$ z $95\%$ przedziałów ufności świeci na czerwono (nie pokrywa $\mu$), jak czterokrotny wzrost $n$ zwęża wąsy o połowę oraz skąd bierze się równoważność $95\%\text{ CI}$ z progiem $p < 0{,}05$.
 :::
 
 ::: {.callout-note}

@@ -4,8 +4,10 @@
  */
 
 import React from 'react';
-import { BookOpen, RotateCcw, Sliders, BarChart2, GraduationCap } from 'lucide-react';
+import { BookOpen, RotateCcw, Sliders, BarChart2, GraduationCap, Gamepad2 } from 'lucide-react';
 import { usePortalNavigation } from '../context/PortalNavigationContext';
+import { PortalTabNumber } from '../types/appTab';
+import { LabTutorialHud } from './LabTutorialHud';
 
 export interface PresetItem {
   id: string;
@@ -26,41 +28,58 @@ interface ModuleContextBarProps {
   chartLabel?: string;
 }
 
-const LAB_TO_KONSPEKT_MAP: Record<string, { slug: string; shortLabel: string; fullTitle: string }> = {
+const LAB_TO_KONSPEKT_MAP: Record<
+  string,
+  { slug: string; shortLabel: string; fullTitle: string; tabNumber: PortalTabNumber; defaultTutorialId: string }
+> = {
   'Laboratorium 1': {
     slug: '04-statystyka-opisowa-i-wizualizacja',
     shortLabel: 'Moduł 04',
     fullTitle: 'Wróć do teorii w konspekcie: Moduł 04 (Statystyka opisowa i wizualizacja)',
+    tabNumber: 1,
+    defaultTutorialId: 'lab-1',
   },
   'Laboratorium 2': {
     slug: '05-rozklad-z-proby-ctg-i-przedzialy-ufnosci',
     shortLabel: 'Moduł 05',
     fullTitle: 'Wróć do teorii w konspekcie: Moduł 05 (Centralne twierdzenie graniczne i SE)',
+    tabNumber: 2,
+    defaultTutorialId: 'lab-2',
   },
   'Laboratorium 3': {
     slug: '04-statystyka-opisowa-i-wizualizacja',
     shortLabel: 'Moduł 04',
     fullTitle: 'Wróć do teorii w konspekcie: Moduł 04 (Rozkłady zmiennych i wykres Q–Q)',
+    tabNumber: 3,
+    defaultTutorialId: 'lab-3',
   },
   'Laboratorium 4': {
     slug: '05-rozklad-z-proby-ctg-i-przedzialy-ufnosci',
     shortLabel: 'Moduł 05',
     fullTitle: 'Wróć do teorii w konspekcie: Moduł 05 (Przedziały ufności i wartość p)',
+    tabNumber: 4,
+    defaultTutorialId: 'lab-4',
   },
   'Laboratorium 5': {
     slug: '08-porownywanie-grup-test-t',
     shortLabel: 'Moduł 08 / 11',
     fullTitle: 'Wróć do teorii w konspekcie: Moduł 08 (Test t Studenta i moc statystyczna)',
+    tabNumber: 5,
+    defaultTutorialId: 'lab-5',
   },
   'Laboratorium 6': {
     slug: '09-korelacja-i-wspolzmiennosc',
     shortLabel: 'Moduł 09',
     fullTitle: 'Wróć do teorii w konspekcie: Moduł 09 (Korelacja i współzmienność)',
+    tabNumber: 6,
+    defaultTutorialId: 'lab-6',
   },
   'Laboratorium 7': {
     slug: '10-regresja-liniowa-i-diagnostyka',
     shortLabel: 'Moduł 10',
     fullTitle: 'Wróć do teorii w konspekcie: Moduł 10 (Regresja liniowa i diagnostyka)',
+    tabNumber: 7,
+    defaultTutorialId: 'lab-7',
   },
 };
 
@@ -77,8 +96,24 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
   controlsLabel = 'Parametry',
   chartLabel = 'Wykres',
 }) => {
-  const { openKonspektChapter } = usePortalNavigation();
+  const { openKonspektChapter, activeTutorial, launchLabTutorial, closeTutorial } =
+    usePortalNavigation();
   const linkedModule = LAB_TO_KONSPEKT_MAP[badge];
+
+  const isTutorialActiveHere =
+    linkedModule &&
+    activeTutorial &&
+    (activeTutorial.tutorialId === linkedModule.defaultTutorialId ||
+      (badge === 'Laboratorium 5' && activeTutorial.tutorialId === 'lab-5-power'));
+
+  const handleToggleTutorial = () => {
+    if (!linkedModule) return;
+    if (isTutorialActiveHere) {
+      closeTutorial();
+    } else {
+      launchLabTutorial(linkedModule.tabNumber, linkedModule.defaultTutorialId, 0);
+    }
+  };
 
   return (
     <div className="bg-white border-b border-[#dfe5e8]">
@@ -95,8 +130,25 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
             </h2>
           </div>
 
-          {/* Action Toolbar (Scenarios, Konspekt Link, Guide, Reset) */}
-          <div className="flex items-center gap-2 sm:gap-2.5 ml-auto">
+          {/* Action Toolbar (Tutorial, Scenarios, Konspekt Link, Guide, Reset) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 ml-auto flex-wrap">
+            {/* Interactive Step-by-Step Game Tutorial Toggle */}
+            {linkedModule && (
+              <button
+                type="button"
+                onClick={handleToggleTutorial}
+                className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg font-bold text-xs border transition-all cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421] ${
+                  isTutorialActiveHere
+                    ? 'bg-[#1f2d35] text-[#fde9cb] border-[#ef9421] shadow-2xs'
+                    : 'bg-[#ef9421] hover:bg-[#e28b1f] text-[#1f2d35] border-[#d97e0e] shadow-2xs'
+                }`}
+                title="Uruchom interaktywny samouczek krok po kroku na konkretnym przykładzie"
+              >
+                <Gamepad2 className="w-3.5 h-3.5" />
+                <span>{isTutorialActiveHere ? 'Samouczek (aktywny)' : 'Samouczek'}</span>
+              </button>
+            )}
+
             {/* Presets / Scenarios Dropdown */}
             {presets && presets.length > 0 && onSelectPreset && (
               <select
@@ -108,7 +160,7 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
                 }}
                 defaultValue=""
                 aria-label="Wybierz scenariusz dydaktyczny"
-                className="px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] border border-[#cfd8dd] text-[#344b57] focus:outline-none focus:ring-2 focus:ring-[#ef9421] cursor-pointer max-w-[165px] sm:max-w-[230px] truncate transition-colors"
+                className="px-2.5 sm:px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] border border-[#cfd8dd] text-[#344b57] focus:outline-none focus:ring-2 focus:ring-[#ef9421] cursor-pointer max-w-[150px] sm:max-w-[210px] truncate transition-colors"
               >
                 <option value="" disabled>
                   Scenariusze dydaktyczne...
@@ -126,7 +178,7 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
               <button
                 type="button"
                 onClick={() => openKonspektChapter(linkedModule.slug)}
-                className="hidden md:flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-[#ecf7f4] hover:bg-[#d9f0ea] text-[#1f5e54] border border-[#84c5ba] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a7b6f]"
+                className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-[#ecf7f4] hover:bg-[#d9f0ea] text-[#1f5e54] border border-[#84c5ba] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a7b6f]"
                 title={linkedModule.fullTitle}
               >
                 <GraduationCap className="w-3.5 h-3.5 text-[#2a7b6f]" />
@@ -138,7 +190,7 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
             <button
               type="button"
               onClick={onOpenGuide}
-              className="flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421]"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 min-h-[38px] rounded-lg bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421]"
               title="Otwórz przewodnik dydaktyczny do symulatora"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#e28b1f]" />
@@ -191,13 +243,20 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
             <button
               type="button"
               onClick={() => openKonspektChapter(linkedModule.slug)}
-              className="md:hidden w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#ecf7f4] text-[#1f5e54] border border-[#84c5ba] text-xs font-semibold"
+              className="xl:hidden w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#ecf7f4] text-[#1f5e54] border border-[#84c5ba] text-xs font-semibold"
             >
               <GraduationCap className="w-3.5 h-3.5" />
               <span>Przejdź do teorii w konspekcie ({linkedModule.shortLabel})</span>
             </button>
           )}
         </div>
+
+        {/* Live Step-by-Step Game Tutorial HUD Banner (when active for this Laboratory) */}
+        <LabTutorialHud
+          badge={badge}
+          onSelectPreset={onSelectPreset}
+          konspektSlug={linkedModule?.slug}
+        />
       </div>
     </div>
   );

@@ -96,6 +96,11 @@ informuje, o ile odchyleń standardowych dany wynik leży powyżej ($z > 0$) lub
   - **Rozkład platykurtyczny ($\gamma_2 < 0$):** spłaszczony grzbiet i lekkie, cienkie ogony.
   - *Ważna uwaga:* dwa rozkłady mogą mieć **identyczną wariancję**, lecz zupełnie różną kurtozę!
 
+::: {.callout-tip #lab-callout-3}
+### Laboratorium interaktywne #3: Rozkłady zmiennych, wynik $z$ i kształt krzywej (z samouczkiem krok po kroku)
+Prześledź poniższy **interaktywny samouczek** na przykładzie wyniku IQ Jana ($X = 129$, $z = +1{,}93$), asymetrii czasów reakcji oraz diagnostyki ogonów rozkładu na wykresie kwantylowym Q–Q, a następnie otwórz **Laboratorium 3 (Rozkłady zmiennych)** w trybie samouczka na żywo.
+:::
+
 ---
 
 ## Techniki wizualizacji danych ilościowych
@@ -107,9 +112,9 @@ Przed przystąpieniem do jakiegokolwiek testu statystycznego dane należy zawsze
 - **Wykres wiolinowy (ang. *violin plot*) i punkty z losowym rozproszeniem (ang. *jitter*):** sam wykres skrzynkowy ukrywa liczebność próby oraz wielomodalność (rozkład dwumodalny i jednostajny mogą mieć identyczną skrzynkę!). Zestawienie skrzynki z jądrowym estymatorem gęstości (wykres wiolinowy) oraz chmurą surowych punktów (tzw. wykres chmurowo-deszczowy, ang. *raincloud plot*) stanowi współczesny standard wizualizacji w czasopismach psychologicznych.
 - **Wykres kwantylowy (Q–Q, ang. *quantile-quantile plot*):** zestawia uporządkowane kwantyle empiryczne z próby z teoretycznymi kwantylami rozkładu normalnego. Gdy dane pochodzą z rozkładu normalnego, punkty układają się wzdłuż przekątnej $y = x$; skośność wygina punkty w łuk (kształt litery „U”), a kurtoza odbiegająca od zera tworzy kształt litery „S”.
 
-::: {.callout-tip #lab-callout-1-3}
-### Laboratorium interaktywne #1 i #3: Eksploruj wykresy skrzynkowe, wiolinowe, rozkłady i wykres Q–Q
-W portalu kursu otwórz **Laboratorium 1 (Statystyki opisowe i wykres skrzynkowy)**, aby nałożyć na siebie warstwę skrzynki, wykresu wiolinowego oraz punktów z losowym rozproszeniem i przekonać się, jak wykres skrzynkowy maskuje dwumodalność. Następnie przejdź do **Laboratorium 3 (Rozkłady zmiennych)**, aby zbadać regułę $3\sigma$, standaryzację $z$, relację $Mo\text{–}Me\text{–}M$ przy zmianie skośności oraz kształt **wykresu kwantylowego Q–Q**.
+::: {.callout-tip #lab-callout-1}
+### Laboratorium interaktywne #1: Statystyki opisowe, wykres skrzynkowy, wiolinowy i *jitter* (z samouczkiem krok po kroku)
+Przejdź przez poniższą **5-krokową prezentację interaktywną**, aby zobaczyć na konkretnym badaniu uwagi, jak sam wykres skrzynkowy ukrywa dwumodalność oraz wielkość próby — a następnie kliknij **„Uruchom na żywo w Laboratorium 1”**, by samodzielnie przełączać warstwy wizualizacji.
 :::
 
 <details>

@@ -240,8 +240,8 @@ t.test(grupa_fit$masa_poczatkowa_kg, grupa_fit$masa_po_6_mies_kg, paired = TRUE)
 </details>
 
 ::: {.callout-tip #lab-callout-5}
-### Laboratorium interaktywne #5: Porównanie dwóch średnich, błędy I i II rodzaju oraz moc testu
-Otwórz **Laboratorium 5 (Porównanie dwóch średnich)** w portalu kursu. Przełączaj widok osi między skalą statystyki testowej $t$ a skalą wielkości efektu $d$, zmieniaj liczebność grup $n$, wielkość efektu $d$ Cohena, poziom $\alpha$ oraz kierunkowość hipotezy, obserwując na żywo zachowanie obszarów błędu $\alpha$, błędu $\beta$, mocy statystycznej ($1 - \beta$) i losowanych prób empirycznych. Zadania do tego symulatora znajdziesz w pliku [`cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md`](../cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md).
+### Laboratorium interaktywne #5: Porównanie dwóch średnich, błędy $\alpha$ i $\beta$ oraz moc testu (z samouczkiem krok po kroku)
+Przejdź przez poniższy **interaktywny samouczek** oparty na badaniu treningu wyobrażeniowego FIT, a następnie uruchom go na żywo w **Laboratorium 5 (Porównanie dwóch średnich)**. Zadania praktyczne do tego symulatora znajdziesz w sekcji [`cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md`](../cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md).
 :::
 
 ---

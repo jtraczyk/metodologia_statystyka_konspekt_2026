@@ -31,6 +31,7 @@ import { MODULE_QUIZZES } from '../data/moduleQuizzes';
 import { PortalTabNumber } from '../types/appTab';
 import { ModuleQuizCard } from './ModuleQuizCard';
 import { DatasetsExplorerPanel } from './DatasetsExplorerPanel';
+import { InteractiveLabTutorialDeck } from './InteractiveLabTutorialDeck';
 
 export type ReaderSubView = 'chapter' | 'datasets';
 
@@ -42,6 +43,7 @@ interface CourseMaterialsReaderProps {
   onOpenDatasets: (datasetFile: string | null) => void;
   onSelectTab: (tabNumber: PortalTabNumber) => void;
   onOpenGlossary: (initialQuery?: string) => void;
+  onLaunchLabTutorial: (tab: PortalTabNumber, tutorialId: string, stepIndex?: number) => void;
 }
 
 const APP_NAVY = '#344B57';
@@ -80,6 +82,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
   onOpenDatasets,
   onSelectTab,
   onOpenGlossary,
+  onLaunchLabTutorial,
 }) => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isMobileTocOpen, setIsMobileTocOpen] = useState<boolean>(false);
@@ -339,6 +342,11 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
   const isCurrentModuleCompleted = completedSlugs.includes(activeChapter.slug);
   const currentQuizQuestions = MODULE_QUIZZES[activeChapter.slug] || [];
 
+  const htmlSegments = useMemo(
+    () => activeChapter.htmlContent.split(/<!--\s*TUTORIAL_DECK:([a-z0-9-]+)\s*-->/g),
+    [activeChapter.htmlContent]
+  );
+
   const renderChapterListItem = (ch: CourseChapter, closeMobile = false) => {
     const isSelected = subView === 'chapter' && ch.id === activeChapter.id;
     const isDone = completedSlugs.includes(ch.slug);
@@ -411,6 +419,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
           <div className="pl-7 pr-2 py-1.5 space-y-0.5 bg-[#fafbfc] border-l-2 border-[#dfe5e8] ml-4 my-1">
             {ch.subsections.map((sub) => {
               const isStepSub = sub.title.startsWith('↳');
+              const isTutorialSub = sub.title.startsWith('🎮');
               const isSubActive = activeSubId === sub.id;
               return (
                 <button
@@ -422,10 +431,12 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                   } ${
                     isSubActive
                       ? 'bg-[#fef5e7] text-[#9a5508] font-bold'
-                      : 'text-[#5a6c77] hover:text-[#1f2d35] hover:bg-[#eef2f4]'
+                      : isTutorialSub
+                        ? 'text-[#9a5508] font-semibold hover:bg-[#fef5e7]/80'
+                        : 'text-[#5a6c77] hover:text-[#1f2d35] hover:bg-[#eef2f4]'
                   }`}
                 >
-                  {isStepSub ? sub.title : `• ${sub.title}`}
+                  {isStepSub || isTutorialSub ? sub.title : `• ${sub.title}`}
                 </button>
               );
             })}
@@ -905,26 +916,45 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                     )}
                   </div>
 
-                  {/* Compiled QMD / Markdown Body */}
-                  <div
-                    onClick={handleContentClick}
-                    className={`konspekt-body max-w-none text-[#253640] leading-relaxed space-y-4 ${
-                      isLargeFont ? 'text-base sm:text-[17px]' : 'text-sm sm:text-[15px]'
-                    }
-                      [&_p]:max-w-[76ch] [&_li]:max-w-[74ch]
-                      [&_h2]:text-lg sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#1f2d35] [&_h2]:mt-8 [&_h2]:pb-1.5 [&_h2]:border-b [&_h2]:border-[#e2e7ea] [&_h2]:scroll-mt-32
-                      [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-[#344b57] [&_h3]:mt-6 [&_h3]:scroll-mt-32
-                      [&_h4]:text-sm [&_h4]:font-bold [&_h4]:text-[#344b57] [&_h4]:mt-4
-                      [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
-                      [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5
-                      [&_blockquote]:border-l-4 [&_blockquote]:border-[#ef9421] [&_blockquote]:bg-[#fef5e7]/50 [&_blockquote]:py-2.5 [&_blockquote]:px-4 [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-[#344b57]
-                      [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_table]:my-4
-                      [&_th]:bg-[#f4f6f7] [&_th]:text-[#1f2d35] [&_th]:font-bold [&_th]:p-2.5 [&_th]:border [&_th]:border-[#cfd8dd] [&_th]:text-left
-                      [&_td]:p-2.5 [&_td]:border [&_td]:border-[#dfe5e8] [&_td]:align-top
-                      [&_code]:font-mono [&_code]:text-xs [&_code]:bg-[#f4f6f7] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[#1f2d35]
-                      [&_hr]:border-[#e2e7ea] [&_hr]:my-6`}
-                    dangerouslySetInnerHTML={{ __html: activeChapter.htmlContent }}
-                  />
+                  {/* Compiled QMD / Markdown Body with Inline Interactive Game-Style Tutorials */}
+                  <div>
+                    {htmlSegments.map((segment, segIdx) => {
+                      if (segIdx % 2 === 1) {
+                        return (
+                          <InteractiveLabTutorialDeck
+                            key={`tutorial-${segment}-${segIdx}`}
+                            tutorialId={segment}
+                            onLaunchInLab={onLaunchLabTutorial}
+                          />
+                        );
+                      }
+                      if (!segment.trim()) return null;
+                      return (
+                        <div
+                          key={`html-${activeChapter.slug}-${segIdx}`}
+                          onClick={handleContentClick}
+                          className={`konspekt-body max-w-none text-[#253640] leading-relaxed space-y-4 ${
+                            segIdx > 0 ? 'mt-6' : ''
+                          } ${
+                            isLargeFont ? 'text-base sm:text-[17px]' : 'text-sm sm:text-[15px]'
+                          }
+                            [&_p]:max-w-[76ch] [&_li]:max-w-[74ch]
+                            [&_h2]:text-lg sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#1f2d35] [&_h2]:mt-8 [&_h2]:pb-1.5 [&_h2]:border-b [&_h2]:border-[#e2e7ea] [&_h2]:scroll-mt-32
+                            [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-[#344b57] [&_h3]:mt-6 [&_h3]:scroll-mt-32
+                            [&_h4]:text-sm [&_h4]:font-bold [&_h4]:text-[#344b57] [&_h4]:mt-4
+                            [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
+                            [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5
+                            [&_blockquote]:border-l-4 [&_blockquote]:border-[#ef9421] [&_blockquote]:bg-[#fef5e7]/50 [&_blockquote]:py-2.5 [&_blockquote]:px-4 [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-[#344b57]
+                            [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_table]:my-4
+                            [&_th]:bg-[#f4f6f7] [&_th]:text-[#1f2d35] [&_th]:font-bold [&_th]:p-2.5 [&_th]:border [&_th]:border-[#cfd8dd] [&_th]:text-left
+                            [&_td]:p-2.5 [&_td]:border [&_td]:border-[#dfe5e8] [&_td]:align-top
+                            [&_code]:font-mono [&_code]:text-xs [&_code]:bg-[#f4f6f7] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[#1f2d35]
+                            [&_hr]:border-[#e2e7ea] [&_hr]:my-6`}
+                          dangerouslySetInnerHTML={{ __html: segment }}
+                        />
+                      );
+                    })}
+                  </div>
 
                   {/* Interactive Self-Check Quiz at the end of Modules 01-12 */}
                   {currentQuizQuestions.length > 0 && (
