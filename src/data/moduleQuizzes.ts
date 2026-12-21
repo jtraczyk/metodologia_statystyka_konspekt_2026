@@ -272,6 +272,20 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       explanation:
         'Brak odrzucenia fałszywej hipotezy zerowej (gdy w populacji efekt faktycznie istnieje) to błąd II rodzaju ($\\beta$), będący typową konsekwencją prowadzenia badań o niewystarczającej mocy statystycznej.',
     },
+    {
+      id: 'q-08-3',
+      question:
+        'Student zapisał w pracy zaliczeniowej: „Grupa eksperymentalna różniła się istotnie od kontrolnej, $t = 3{,}65$; $p = 0{,}000$”. Jakie błędy w standardzie APA 7 popełnił?',
+      options: [
+        'Zapis jest w pełni poprawny i kompletny.',
+        'Zapomniał podać stopni swobody $df$ przy $t$, zapisał niemożliwe $p = 0{,}000$ zamiast $p < 0{,}001$, pominął statystyki opisowe grup ($M, SD$) oraz wielkość efektu ($d$ Cohena z $95\\%\\text{ CI}$).',
+        'Powinien zapisać wartość $t$ z czterema miejscami po przecinku oraz pominąć wartość $p$.',
+        'W teście $t$ nie wolno podawać średnich arytmetycznych, lecz wyłącznie dominantę.',
+      ],
+      correctIndex: 1,
+      explanation:
+        'Kompletny raport APA 7 wymaga: (1) $M$ i $SD$ obu porównywanych grup, (2) statystyki $t(df)$ ze stopniami swobody w nawiasie, (3) zapisu $p < 0{,}001$ (nigdy $p = 0{,}000$!) oraz (4) miary wielkości efektu $d$ Cohena wraz z $95\\%\\text{ CI}$.',
+    },
   ],
 
   '09-korelacja-i-wspolzmiennosc': [
@@ -347,6 +361,20 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       correctIndex: 0,
       explanation:
         '$VIF \\ge 10$ świadczy o krytycznej współliniowości (redundancji) predyktorów rozdymającej błędy standardowe $SE(b)$, natomiast kształt lejka na wykresie reszt oznacza naruszenie stałości wariancji reszt, czyli heteroskedastyczność.',
+    },
+    {
+      id: 'q-10-3',
+      question:
+        'W dwuetapowej regresji hierarchicznej ($N = 245$) Krok 1 (1 predyktor) wyjaśnił $R^2 = 0{,}154$, a Krok 2 (po dodaniu drugiego predyktora) osiągnął $R^2 = 0{,}209$ ($p < 0{,}001$ dla $\\Delta F$). Które stwierdzenie poprawnie opisuje wynik Kroku 2?',
+      options: [
+        'Drugi predyktor pogorszył dopasowanie modelu, ponieważ $F$ spadło z $44{,}30$ do $31{,}95$.',
+        'Dołączenie drugiego predyktora istotnie zwiększyło wyjaśnioną wariancję o $\\Delta R^2 = 0{,}055$ ($5{,}5\\%$, co odpowiada jego $sr^2$), a pełny model testowany jest z $df = (2, 242)$.',
+        'Oba predyktory łącznie wyjaśniają $0{,}154 + 0{,}209 = 36{,}3\\%$ wariancji zmiennej wyjaśnianej.',
+        'Do równania predykcji $\\hat{Y}$ należy podstawić współczynniki standaryzowane $\\beta$ zamiast $b$.',
+      ],
+      correctIndex: 1,
+      explanation:
+        '$R^2$ w Kroku 2 ($20{,}9\\%$) jest już łączną wariancją wyjaśnioną przez oba predyktory (nie sumujemy $R^2$ obu kroków!). Różnica $\\Delta R^2 = 0{,}209 - 0{,}154 = 0{,}055$ ($5{,}5\\%$) określa unikalny wkład nowego predyktora ($sr^2$), a stopnie swobody pełnego modelu wynoszą $df_1 = k = 2$ oraz $df_2 = N - k - 1 = 242$.',
     },
   ],
 

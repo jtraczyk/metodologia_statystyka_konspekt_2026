@@ -1,30 +1,30 @@
-# Analiza współzmienności: współczynniki korelacji, korelacja pozorna i kontrola trzeciej zmiennej
+# Analiza współzmienności: współczynniki korelacji, procedura krok po kroku i kontrola trzeciej zmiennej
 
-W wielu problemach psychologicznych badacz nie dzieli uczestników na sztuczne grupy (jak miałoby to miejsce, gdybyśmy chcieli porównać tylko „0 godzin nauki” z „30 godzinami nauki”), lecz bada naturalną ciągłość obu cech — np. czy liczba godzin poświęconych na naukę wiąże się z wyższym wynikiem na egzaminie z metodologii. Podstawowym narzędziem oceny siły i kierunku współzmienności dwóch zmiennych jest **analiza korelacji**.
+W wielu problemach psychologicznych badacz nie dzieli uczestników na sztuczne grupy (jak miałoby to miejsce, gdybyśmy chcieli porównać tylko „0 godzin nauki” z „30 godzinami nauki”), lecz bada naturalną ciągłość obu cech — np. czy nasilenie lęku matematycznego lub liczba godzin poświęconych na naukę wiąże się z wyższym wynikiem na egzaminie ze statystyki. Podstawowym narzędziem oceny siły i kierunku współzmienności dwóch zmiennych jest **analiza korelacji**.
 
 ---
 
 ## Współczynnik korelacji liniowej $r$ Pearsona
 
-**Współczynnik korelacji $r$ Pearsona** (ang. *Pearson correlation coefficient*) mierzy kierunek oraz siłę **związku liniowego** między dwiema zmiennymi ilościowymi (mierzonymi na skali interwałowej lub ilorazowej). Oblicza się go jako kowariancję obu zmiennych wystandaryzowaną przez iloczyn ich odchyleń standardowych:
+**Współczynnik korelacji $r$ Pearsona** (ang. *Pearson correlation coefficient*) mierzy kierunek oraz siłę **związku liniowego** między dwiema zmiennymi ilościowymi (mierzonymi na skali interwałowej lub ilorazowej). Oblicza się go jako kowariancję obu zmiennych wystandaryzowaną przez iloczyn ich odchyleń standardowych (czyli średni iloczyn wyników standaryzowanych $z_X \cdot z_Y$):
 
-$$r = \frac{\sum_{i=1}^{N}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{N}(x_i - \bar{x})^2 \cdot \sum_{i=1}^{N}(y_i - \bar{y})^2}}$$
+$$r = \frac{\sum_{i=1}^{N}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{N}(x_i - \bar{x})^2 \cdot \sum_{i=1}^{N}(y_i - \bar{y})^2}} = \frac{1}{N - 1}\sum_{i=1}^{N} z_{x,i}\, z_{y,i}$$
 
 - **Zakres wartości:** przedział domknięty $[-1;\; +1]$.
 - **Znak współczynnika (kierunek relacji):**
   - $r > 0$ (**korelacja dodatnia**): wyższym wartościom zmiennej $X$ towarzyszą przeciętnie wyższe wartości zmiennej $Y$.
   - $r < 0$ (**korelacja ujemna**): wyższym wartościom zmiennej $X$ towarzyszą przeciętnie niższe wartości zmiennej $Y$ (np. wyższy lęk matematyczny wiąże się z niższym wynikiem testu).
   - $r \approx 0$: brak związku **liniowego**.
-- **Wartość bezwzględna $|r|$ (siła efektu):** w konwencji Cohena wartości $|r| = 0{,}10$ interpretuje się orientacyjnie jako efekt mały, $|r| = 0{,}30$ jako umiarkowany (średni), a $|r| \ge 0{,}50$ jako duży.
-- **Współczynnik determinacji ($R^2 = r^2$, ang. *coefficient of determination*):** kwadrat korelacji pomnożony przez $100\%$ informuje, **jaki odsetek wariancji (zmienności) jednej zmiennej jest wspólny z drugą zmienną** (wyjaśniany liniowo przez nią). Przykładowo przy pozornie wysokiej korelacji $r = 0{,}50$ wspólna wariancja wynosi $R^2 = 0{,}25$ ($25\%$), a nie $50\%$, natomiast przy $r = 0{,}81$ wynosi $R^2 \approx 65{,}6\%$.
+- **Wartość bezwzględna $|r|$ (siła efektu):** w orientacyjnej konwencji Cohena wartości $|r| = 0{,}10$ interpretuje się jako efekt mały (słaby), $|r| = 0{,}30$ jako umiarkowany (średni), a $|r| \ge 0{,}50$ jako duży (silny).
+- **Współczynnik determinacji ($R^2 = r^2$, ang. *coefficient of determination*):** kwadrat korelacji pomnożony przez $100\%$ informuje, **jaki odsetek wariancji (zmienności) jednej zmiennej jest wspólny z drugą zmienną** (wyjaśniany liniowo przez nią). Przykładowo przy korelacji $r = 0{,}50$ wspólna wariancja wynosi $R^2 = 0{,}25$ ($25\%$), a nie $50\%$, natomiast przy $r = 0{,}81$ wynosi $R^2 \approx 65{,}6\%$.
 
 ### Założenia i wnioskowanie statystyczne dla $r$ Pearsona
 
-Testując hipotezę zerową o braku korelacji liniowej w populacji ($H_0\colon \rho = 0$), przekształcamy wartość $r$ z próby na statystykę $t$ o rozkładzie $t$ Studenta z $df = N - 2$ stopniami swobody:
+Testując hipotezę zerową o braku korelacji liniowej w populacji ($H_0\colon \rho = 0$), przekształcamy wartość $r$ z próby na statystykę $t$ o rozkładzie $t$ Studenta z **$df = N - 2$** stopniami swobody:
 $$t = r\sqrt{\frac{N - 2}{1 - r^2}}$$
-Z kolei do wyznaczenia **95% przedziału ufności dla $r$** stosuje się **transformację $z$ Fishera** ($z_r = \text{artanh}(r)$), ponieważ rozkład z próby dla samego współczynnika $r$ jest ograniczony przedziałem $[-1, 1]$ i przy $\rho \neq 0$ staje się wyraźnie skośny.
+Z kolei do wyznaczenia **95% przedziału ufności dla $r$** stosuje się **transformację $z$ Fishera** ($z_r = \text{artanh}(r) = \frac{1}{2}\ln\frac{1+r}{1-r}$ z błędem standardowym $SE_{z_r} = \frac{1}{\sqrt{N - 3}}$), ponieważ rozkład z próby dla samego współczynnika $r$ jest ograniczony przedziałem $[-1, 1]$ i przy $\rho \neq 0$ staje się wyraźnie skośny.
 
-Rzetelne zastosowanie $r$ Pearsona zakłada: **(1)** ilościowy charakter obu zmiennych, **(2)** liniowość relacji, **(3)** brak skrajnych wartości odstających, **(4)** homoskedastyczność (stały rozrzut wokół prostej) oraz **(5)** niezależność obserwacji i w przybliżeniu normalność dwuwymiarową przy małych próbach.
+Rzetelne zastosowanie $r$ Pearsona zakłada: **(1)** ilościowy charakter obu zmiennych, **(2)** liniowość relacji, **(3)** brak skrajnych wartości odstających, **(4)** homoskedastyczność (stały rozrzut wokół prostej) oraz **(5)** niezależność par obserwacji i w przybliżeniu normalność dwuwymiarową przy małych próbach.
 
 ::: {.callout-note}
 ### Przykłady badań korelacyjnych w psychologii różnic indywidualnych i neuronauce
@@ -47,24 +47,111 @@ Ograniczenie analizy wyłącznie do odczytania liczby $r$ bez spojrzenia na **wy
 
 ## Miary współzmienności dla danych porządkowych i nominalnych
 
-- **Dane porządkowe lub obecność wartości odstających:** stosujemy korelacje rangowe (zakres $[-1;\; +1]$, oceniające związek **monotoniczny**):
-  - **Współczynnik $\rho$ ($r_s$) Spearmana:** korelacja Pearsona obliczona na rangach przypisanych wynikom.
-  - **Współczynnik $\tau$ Kendalla:** oparty na porównywaniu zgodnych i niezgodnych par obserwacji; cechuje się jeszcze większą odpornością na wartości odstające i lepszymi własnościami w małych próbach.
-- **Dane nominalne (tabele krzyżowe):** stosujemy **test niezależności $\chi^2$ (chi-kwadrat)** porównujący liczebności zaobserwowane ($O$) z oczekiwanymi przy założeniu niezależności ($E$):
-  $$\chi^2 = \sum \frac{(O - E)^2}{E}$$
-  *Przykład (Rottenstreich i Hsee, 2001):* w badaniu afektywnej psychologii ryzyka przy pewnej nagrodzie ($100\%$) większość badanych wolała gotówkę ($14$ z $20$; liczebność oczekiwana przy niezależności $E = \frac{21 \cdot 20}{40} = 10{,}5$) niż pocałunek z ulubioną gwiazdą filmową ($6$ z $20$; $E = \frac{19 \cdot 20}{40} = 9{,}5$), lecz przy minimalnej szansie ($1\%$) proporcje odwracały się na korzyść bodźca silnie afektywnego ($13$ z $20$ wybrało szansę na pocałunek wobec $E = 9{,}5$), $\chi^2(1, N = 40) = 4{,}91$; $p = 0{,}027$; $V\text{ Craméra} = 0{,}35$.
+| Poziom pomiaru / sytuacja w danych | Właściwy współczynnik lub test | Zakres i interpretacja |
+| :--- | :--- | :--- |
+| **Obie zmienne ilościowe, związek liniowy, brak wartości odstających** | **Współczynnik $r$ Pearsona** | $[-1;\; +1]$ — siła i kierunek zależności **prostoliniowej**; wspólna wariancja $R^2 = r^2$. |
+| **Skala porządkowa** (np. rangi, pojedyncze pozycje Likerta), **związek monotoniczny nieliniowy** lub **obecność wartości odstających** | **Współczynnik $\rho$ ($r_s$) Spearmana** lub **$\tau$ Kendalla** | $[-1;\; +1]$ — oceniają, czy wzrostowi jednej zmiennej systematycznie towarzyszy wzrost (lub spadek) drugiej zmiennej na rangach ($\tau$ Kendalla jest szczególnie odporny na wartości odstające i wiązane rangi w małych próbach). |
+| **Obie zmienne nominalne** (tabela krzyżowa $w \times k$) | **Test niezależności $\chi^2$ (chi-kwadrat)** *(gdy liczebności oczekiwane $E < 5$: dokładny test Fishera)* | $\chi^2 \ge 0$ — testuje niezależność rozkładów częstości; siłę efektu wyraża **współczynnik $\phi$** (dla tabel $2 \times 2$) lub **$V$ Craméra** ($[0;\; 1]$). |
 
-| Wybór badanego | Szansa $1\%$ *(zaobserwowane / oczekiwane)* | Pewność $100\%$ *(zaobserwowane / oczekiwane)* | Razem wiersz |
+### Przykład analizy i raportowania dla danych nominalnych: Test niezależności $\chi^2$
+
+W klasycznym badaniu afektywnej psychologii ryzyka Rottenstreicha i Hsee (2001) sprawdzano, czy rodzaj nagrody (silnie afektywny pocałunek z ulubioną gwiazdą filmową vs neutralna gotówka \$50) zmienia preferencje badanych w zależności od prawdopodobieństwa wygranej ($1\%$ vs $100\%$, $N = 40$). Dla każdej komórki tabeli krzyżowej obliczamy liczebność oczekiwaną przy założeniu niezależności zmiennych ze wzoru $E_{ij} = \frac{(\text{Suma wiersza } i) \cdot (\text{Suma kolumny } j)}{N}$:
+
+| Wybór badanego | Szansa $1\%$ *(zaobserwowane $O$ / oczekiwane $E$)* | Pewność $100\%$ *(zaobserwowane $O$ / oczekiwane $E$)* | Razem wiersz |
 | :--- | :---: | :---: | :---: |
-| **Pocałunek (bodziec afektywny)** | $13$ *(E = 9,5)* | $6$ *(E = 9,5)* | **$19$** |
-| **Gotówka \$50 (bodziec neutralny)** | $7$ *(E = 10,5)* | $14$ *(E = 10,5)* | **$21$** |
+| **Pocałunek (bodziec afektywny)** | $O = 13$ *(E = 9,5)* | $O = 6$ *(E = 9,5)* | **$19$** |
+| **Gotówka \$50 (bodziec neutralny)** | $O = 7$ *(E = 10,5)* | $O = 14$ *(E = 10,5)* | **$21$** |
 | **Razem kolumna** | **$20$** | **$20$** | **$N = 40$** |
+
+1. **Statystyka testowa i stopnie swobody** ($df = (w - 1)(k - 1) = (2 - 1)(2 - 1) = 1$):
+   $$\chi^2(1) = \sum \frac{(O - E)^2}{E} = \frac{(13 - 9{,}5)^2}{9{,}5} + \frac{(6 - 9{,}5)^2}{9{,}5} + \frac{(7 - 10{,}5)^2}{10{,}5} + \frac{(14 - 10{,}5)^2}{10{,}5} = 1{,}29 + 1{,}29 + 1{,}17 + 1{,}17 = \mathbf{4{,}91}\quad (p = 0{,}027)$$
+2. **Wielkość efektu ($V$ Craméra / $\phi$):** $V = \sqrt{\frac{\chi^2}{N \cdot \min(w-1, k-1)}} = \sqrt{\frac{4{,}91}{40 \cdot 1}} = \mathbf{0{,}35}$ (efekt umiarkowany).
+3. **Wzorcowy opis w standardzie APA 7** *(zwróć uwagę, że w nawiasie przy $\chi^2$ podajemy zarówno $df$, jak i całkowite $N$, a w tekście przytaczamy procenty porównywanych grup!)*:
+   > Test niezależności $\chi^2$ wykazał istotny statystycznie związek między poziomem prawdopodobieństwa a wyborem nagrody o charakterze afektywnym, $\chi^2(1, N = 40) = 4{,}91$; $p = 0{,}027$; $V = 0{,}35$. W warunku pewności ($100\%$) większość badanych wybierała gotówkę ($70{,}0\%$; $n = 14$) zamiast pocałunku ($30{,}0\%$; $n = 6$), natomiast przy niskim prawdopodobieństwie wygranej ($1\%$) proporcje odwracały się na korzyść szansy na pocałunek ($65{,}0\%$; $n = 13$) względem gotówki ($35{,}0\%$; $n = 7$).
+
+---
+
+## Protokół analizy krok po kroku: Korelacja dwuzmiennowa i macierz korelacji APA 7
+
+Prześledźmy teraz kompletny, 5-etapowy protokół badania związku zmiennych ilościowych na zbiorze [`dane/lek-matematyczny-amas.csv`](../dane/lek-matematyczny-amas.csv) ($N = 100$ studentów psychologii).
+
+---
+
+### Krok 1. Sformułowanie problemu badawczego i hipotez statystycznych
+
+- **Pytanie badawcze:** Czy wyższe nasilenie lęku matematycznego u studentów psychologii wiąże się z niższym wynikiem w końcowym teście ze statystyki?
+- **Zmienne** *(w planie korelacyjnym bez manipulacji nie nazywamy ich ZN i ZZ!)*:
+  - Zmienna $X$ (predyktor): wynik w Skróconej Skali Lęku Matematycznego (`lek_amas`, zakres 9–45 pkt, skala quasi-interwałowa).
+  - Zmienna $Y$ (zmienna kryterialna): wynik końcowego kolokwium ze statystyki (`wynik_testu_statystyka`, zakres 0–40 pkt, skala ilorazowa).
+- **Hipotezy statystyczne** ($\alpha = 0{,}05$, test dwustronny):
+  - $H_0\colon \rho = 0$ *(w populacji studentów nie występuje związek liniowy między lękiem matematycznym a wynikiem testu)*.
+  - $H_1\colon \rho \neq 0$ *(w populacji istnieje istotny związek liniowy; teoretycznie oczekujemy kierunku ujemnego $\rho < 0$)*.
+
+---
+
+### Krok 2. Statystyki opisowe i wizualna kontrola wykresu rozrzutu
+
+Przed obliczeniem współczynnika korelacji sprawdzamy rozkłady brzegowe obu zmiennych oraz obowiązkowo generujemy **wykres rozrzutu (ang. *scatter plot*) z prostą regresji i pasmem ufności**:
+
+| Zmienna | $N$ | $M$ | $SD$ | $Me$ | $IQR$ | Skośność ($g_1$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Lęk matematyczny (`lek_amas`)** | $100$ | $22{,}47$ | $6{,}99$ | $23{,}00$ | $11{,}00$ | $0{,}01$ |
+| **Wynik testu (`wynik_testu_statystyka`)** | $100$ | $26{,}58$ | $6{,}31$ | $27{,}25$ | $8{,}40$ | $-0{,}10$ |
+
+**Lista kontrolna inspekcji wykresu rozrzutu (4 pytania diagnostyczne):**
+1. *Czy chmura punktów układa się prostoliniowo, a nie w łuk / parabolę?* $\rightarrow$ TAK, wyraźny opadający trend prostoliniowy.
+2. *Czy na wykresie nie ma pojedynczych skrajnych wartości odstających?* $\rightarrow$ TAK, brak odosobnionych punktów zniekształcających prostą.
+3. *Czy rozrzut pionowy wokół linii trendu jest w miarę równomierny w całym zakresie (homoskedastyczność)?* $\rightarrow$ TAK, brak kształtu „lejka”.
+4. *Czy rozkłady zmiennych nie wykazują skrajnej asymetrii?* $\rightarrow$ TAK, skośność bliska zeru ($0{,}01$ i $-0{,}10$).
+
+---
+
+### Krok 3. Wybór współczynnika i anatomia wydruku z pakietu (`jamovi` / `R`)
+
+Ponieważ wszystkie założenia są spełnione, wybieramy **współczynnik korelacji liniowej $r$ Pearsona** (pomocniczo w tabeli zestawiliśmy również nieparametryczny współczynnik rangowy $\rho$ Spearmana, aby pokazać ich pełną zgodność):
+
+| Para zmiennych | Współczynnik | Wartość | Statystyka $t$ | $df$ | $p$ | $95\%\text{ CI}$ (transformacja Fishera) | Wspólna wariancja ($R^2$) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `lek_amas` $\times$ `wynik_testu_statystyka` | **$r$ Pearsona** *(wybrany)* | **$-0{,}65$** | $-8{,}49$ | **$98$** | **$< 0{,}001$** | **$[-0{,}75;\; -0{,}52]$** | **$42{,}4\%$** ($0{,}42$) |
+| `lek_amas` $\times$ `wynik_testu_statystyka` | $\rho$ Spearmana *(kontrolnie)* | $-0{,}65$ | — | — | $< 0{,}001$ | — | — |
+
+**Jak rozumieć poszczególne liczby z wydruku?**
+1. **Znak i wartość $r = -0{,}65$:** znak minus oznacza **korelację ujemną** (wyższemu lękowi towarzyszy niższy wynik ze statystyki), a moduł $|r| = 0{,}65 \ge 0{,}50$ wskazuje na **silny związek**.
+2. **Stopnie swobody $df = 98$:** w analizie korelacji dwuzmiennowej zawsze obowiązują stopnie swobody **$df = N - 2$** ($100 - 2 = 98$). W zapisie APA 7 to właśnie tę liczbę umieszczamy w nawiasie po literze $r$: **`r(98) = -0,65`** *(częstym błędem studenckim jest wpisywanie `r(100)`!)*.
+3. **Statystyka $t = -8{,}49$ oraz $p < 0{,}001$:** podstawienie do wzoru $t = -0{,}651 \cdot \sqrt{98 / (1 - 0{,}651^2)} = -8{,}49$ daje wartość $p < 0{,}001$ — odrzucamy hipotezę zerową o braku korelacji w populacji.
+4. **Asymetryczny $95\%$ przedział ufności $[-0{,}75;\; -0{,}52]$:** zwróć uwagę, że dolna granica leży o $0{,}10$ poniżej $-0{,}65$, a górna o $0{,}13$ powyżej $-0{,}65$. Wynika to z **transformacji $z$ Fishera**, która uwzględnia naturalną granicę $[-1, +1]$. Cały przedział leży w obszarze umiarkowanych i silnych korelacji ujemnych.
+5. **Współczynnik determinacji $R^2 = (-0{,}651)^2 = 0{,}424$:** nasilenie lęku matematycznego i wynik kolokwium ze statystyki dzielą ze sobą około **$42\%$ wspólnej wariancji** (pozostałe $58\%$ zmienności wyników kolokwium wynika z innych czynników, takich jak systematyczność nauki, wiedza wyjściowa czy dyspozycja dnia).
+
+---
+
+### Krok 4. Wzorcowe raportowanie korelacji w standardzie APA 7 (opis w tekście + macierz korelacji)
+
+#### A. Opis pojedynczej korelacji $r$ Pearsona w tekście
+> W celu sprawdzenia związku między nasileniem lęku matematycznego a wynikiem końcowego testu ze statystyki przeprowadzono analizę korelacji liniowej $r$ Pearsona. Wykazano silny, ujemny i istotny statystycznie związek między badanymi zmiennymi, $r(98) = -0{,}65$; $p < 0{,}001$; 95% CI $[-0{,}75;\; -0{,}52]$. Studenci charakteryzujący się wyższym poziomem lęku matematycznego ($M = 22{,}47$; $SD = 6{,}99$) uzyskiwali przeciętnie niższe wyniki punktowe na kolokwium ze statystyki ($M = 26{,}58$; $SD = 6{,}31$). Lęk matematyczny dzielił z wynikiem testu około $42\%$ wspólnej wariancji ($R^2 = 0{,}42$).
+
+#### B. Opis korelacji rangowej $\rho$ Spearmana (gdyby dane były porządkowe lub silnie skośne)
+> Z uwagi na porządkowy charakter pomiaru (lub asymetrię rozkładu) współzmienność zmiennych oceniono za pomocą współczynnika korelacji rangowej $\rho$ Spearmana. Stwierdzono silny, ujemny związek między lękiem matematycznym ($Me = 23{,}00$; $IQR = 11{,}00$) a wynikiem testu ze statystyki ($Me = 27{,}25$; $IQR = 8{,}40$), $r_s(98) = -0{,}65$; $p < 0{,}001$.
+
+#### C. Wzorcowa trójkątna tabela (macierz) korelacji w standardzie APA 7
+
+Gdy w badaniu analizujemy powiązania między **trzema lub więcej zmiennymi** jednocześnie, zamiast powtarzać w tekście dziesiątki nawiasów, prezentujemy **trójkątną macierz korelacji połączoną ze statystykami opisowymi** (poniżej pełne wyniki dla 4 zmiennych ze zbioru `lek-matematyczny-amas.csv`, $N = 100$):
+
+*Tabela 1. Statystyki opisowe oraz współczynniki korelacji liniowej $r$ Pearsona między badanymi zmiennymi ($N = 100$)*
+
+| Zmienna | $M$ | $SD$ | 1 | 2 | 3 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 1. Lęk matematyczny (AMAS) | $22{,}47$ | $6{,}99$ | — | | |
+| 2. Tygodniowy czas nauki (h) | $4{,}89$ | $1{,}75$ | $-0{,}62^{***}$ | — | |
+| 3. Samoocena (SES) | $28{,}63$ | $4{,}29$ | $-0{,}42^{***}$ | $0{,}37^{***}$ | — |
+| 4. Wynik testu ze statystyki | $26{,}58$ | $6{,}31$ | $-0{,}65^{***}$ | $0{,}36^{***}$ | $0{,}31^{**}$ |
+
+*Adnotacja.* $^{*}p < 0{,}05$. $^{**}p < 0{,}01$. $^{***}p < 0{,}001$. *(W macierzy APA 7 nie wpisujemy jedynek na przekątnej ani nie powielamy lustrzanego górnego trójkąta tabeli ani ostatniej pustej kolumny „4”!).*
 
 ---
 
 ## Korelacja a przyczynowość: korelacje pozorne i przypadkowe
 
-Stwierdzenie istotnej korelacji między $X$ i $Y$ **nigdy samo w sobie nie dowodzi związku przyczynowo-skutkowego**. Oprócz nieznanego kierunku wpływu ($X \to Y$ czy $Y \to X$, np. oglądanie reklam słodyczy a kupowanie słodyczy) kluczowym zagrożeniem są:
+Stwierdzenie nawet bardzo silnej korelacji między $X$ i $Y$ **nigdy samo w sobie nie dowodzi związku przyczynowo-skutkowego**. Oprócz nieznanego kierunku wpływu ($X \to Y$ czy $Y \to X$, np. czy lęk utrudnia naukę statystyki, czy raczej wcześniejsze niepowodzenia w statystyce nasilają lęk) kluczowym zagrożeniem są:
 
 - **Korelacje przypadkowe (koincydencje w szeregach czasowych):** agregowane wskaźniki makrospołeczne zmieniające się w czasie potrafią korelować na poziomie $r > 0{,}90$ przez czysty zbieg trendów (jak w satyrycznych zestawieniach Tylera Vigena).
 - **Korelacja pozorna (ang. *spurious correlation*):** sytuacja, w której obie zmienne ($X$ i $Y$) pozostają pod wspólnym wpływem ukrytej trzeciej zmiennej — **zmiennej zakłócającej** ($Z$).
@@ -77,64 +164,82 @@ Stwierdzenie istotnej korelacji między $X$ i $Y$ **nigdy samo w sobie nie dowod
 
 ---
 
-## Statystyczna kontrola trzeciej zmiennej: korelacja prosta, cząstkowa i semicząstkowa
+## Protokół kontroli trzeciej zmiennej: korelacja prosta, cząstkowa i semicząstkowa krok po kroku
 
-Gdy w badaniu nieeksperymentalnym mierzymy również potencjalną zmienną zakłócającą $Z$ (np. `poziom stresu`), możemy statystycznie oddzielić jej udział za pomocą trzech odmiennych współczynników (prześledźmy je na przykładzie związku $X$ = `godziny snu` z $Y$ = `koncentracja uwagi`, zob. zbiór [`dane/sen-stres-koncentracja.csv`](../dane/sen-stres-koncentracja.csv)):
+Gdy w badaniu nieeksperymentalnym zmierzyliśmy również potencjalną zmienną zakłócającą $Z$, możemy statystycznie oddzielić jej wpływ. Porównajmy trzy współczynniki na zbiorze [`dane/sen-stres-koncentracja.csv`](../dane/sen-stres-koncentracja.csv) ($N = 150$), gdzie badamy związek długości snu ($X$: $M = 7{,}00\text{ h}$; $SD = 1{,}10$) z koncentracją uwagi ($Y$: $M = 64{,}93\text{ pkt}$; $SD = 11{,}76$), kontrolując poziom odczuwanego stresu ($Z$: $M = 20{,}00\text{ pkt}$; $SD = 6{,}50$):
 
-| Rodzaj korelacji | Sposób traktowania zmiennej $Z$ (stresu) | Pytanie badawcze i interpretacja wariancyjna |
-| :--- | :--- | :--- |
-| **1. Korelacja zerowego rzędu (prosta, $r_{XY}$)** *(ang. zero-order correlation)* | Całkowicie ignorujemy poziom stresu $Z$. | *„Czy osoby śpiące dłużej mają wyższą koncentrację?”* Mierzy surowy związek łączny — zawyżony, jeśli stres jednocześnie skraca sen i obniża koncentrację. |
-| **2. Korelacja cząstkowa ($r_{XY \cdot Z}$)** *(ang. partial correlation)* | Usuwamy liniowy wpływ stresu $Z$ **zarówno z godzin snu $X$, jak i z wyników koncentracji $Y$** (korelujemy reszty obu zmiennych). | *„Jaki jest związek snu z koncentracją wśród osób o identycznym poziomie stresu?”* Wyraża udział unikalnej wariancji $X$ w tej części wariancji $Y$, która nie została wyjaśniona przez $Z$. |
-| **3. Korelacja semicząstkowa ($sr$, w pakietach oznaczana też jako *Part*)** *(ang. semi-partial correlation)* | Usuwamy wpływ stresu $Z$ **wyłącznie z predyktora $X$ (godzin snu)**, pozostawiając zmienną wyjaśnianą $Y$ (koncentrację) w jej pełnej, nienaruszonej wariancji. | *„Jaki procent **całkowitej** zmienności koncentracji w badanej próbie wyjaśnia unikalnie sam sen (ponad to, co wyjaśnił już stres)?”* Jej kwadrat (**$sr^2$**) jest dokładnie równy **przyrostowi $\Delta R^2$** po dodaniu snu do modelu regresji! |
+| Współczynnik | Co usuwamy (kontrolujemy)? | Wzór z korelacji prostych | Wynik w zbiorze ($N = 150$) | Interpretacja i stopnie swobody |
+| :--- | :--- | :---: | :---: | :--- |
+| **1. Korelacja zerowego rzędu ($r_{XY}$)** | Nic — całkowicie ignorujemy stres $Z$. | $r_{XY}$ | **$r(148) = 0{,}54$**<br>($t = 7{,}89$; $p < 0{,}001$) | Surowy związek pozorny sugerujący aż $R^2 = 29{,}6\%$ wspólnej wariancji (zawyżony, gdyż stres skraca sen $r_{XZ} = -0{,}65$ i obniża koncentrację $r_{YZ} = -0{,}58$). |
+| **2. Korelacja cząstkowa ($r_{XY \cdot Z}$)** | Liniowy wpływ stresu $Z$ **zarówno z $X$, jak i z $Y$** (korelacja reszt obu zmiennych). | $\frac{r_{XY} - r_{XZ}r_{YZ}}{\sqrt{(1 - r_{XZ}^2)(1 - r_{YZ}^2)}}$ | **$r_{XY \cdot Z}(147) = 0{,}27$**<br>($t = 3{,}40$; $p < 0{,}001$) | Czysty związek snu z koncentracją wśród osób o tym samym poziomie stresu. *(Uwaga: tracimy 1 dodatkowy stopień swobody na zmienną kontrolną, więc $df = N - 3 = 147$!).* |
+| **3. Korelacja semicząstkowa ($sr$ / *Part*)** | Liniowy wpływ stresu $Z$ **wyłącznie z predyktora $X$** (zmienna $Y$ zachowuje $100\%$ swojej wariancji). | $\frac{r_{XY} - r_{XZ}r_{YZ}}{\sqrt{1 - r_{XZ}^2}}$ | **$sr = 0{,}22$**<br>($sr^2 = \mathbf{0{,}048}$) | Unikalny wkład samego snu ponad stres wynosi dokładnie **$sr^2 = \Delta R^2 = 4{,}8\%$** całkowitej wariancji koncentracji (ponad sześciokrotnie mniej niż sugerowało surowe $29{,}6\%$!). |
+
+#### Wzorcowy opis kontroli trzeciej zmiennej w standardzie APA 7
+> Analiza korelacji zerowego rzędu $r$ Pearsona ujawniła silny dodatni związek między średnią długością snu a wynikiem w zadaniu koncentracji uwagi, $r(148) = 0{,}54$; $p < 0{,}001$; 95% CI $[0{,}42;\; 0{,}65]$. Ponieważ odczuwany stres korelował ujemnie zarówno z długością snu ($r = -0{,}65$; $p < 0{,}001$), jak i z koncentracją uwagi ($r = -0{,}58$; $p < 0{,}001$), przeprowadzono analizę korelacji cząstkowej i semicząstkowej kontrolującą poziom stresu. Po wyeliminowaniu wariancji stresu siła związku długości snu z koncentracją obniżyła się o połowę do poziomu umiarkowanego, choć pozostała istotna statystycznie, $r_{\text{cząstk.}}(147) = 0{,}27$; $p < 0{,}001$. Korelacja semicząstkowa wyniosła $sr = 0{,}22$, co wskazuje, że długość snu wyjaśnia unikalnie około $4{,}8\%$ całkowitej wariancji koncentracji uwagi ponad wpływ stresu ($sr^2 = 0{,}05$).
+
+<details>
+<summary>Instrukcja wykonania krok po kroku w pakiecie jamovi i języku R (korelacje, macierz i kontrola trzeciej zmiennej)</summary>
+
+```jamovi
+A. Korelacja dwuzmiennowa i macierz korelacji (zbiór lek-matematyczny-amas.csv):
+   1. Najpierw wykres i rozkłady: Exploration → Descriptives (sprawdź M, SD, Skewness)
+      oraz Regression → Correlation Matrix → zaznacz Plot: Correlation matrix (Densities for variables + Statistics)
+   2. W sekcji Correlation Coefficients zaznacz: Pearson (oraz Spearman przy naruszeniu założeń)
+   3. W sekcji Additional Options zaznacz: Report significance, Flag significant correlations oraz Confidence intervals (95%)
+
+B. Korelacja cząstkowa i semicząstkowa (zbiór sen-stres-koncentracja.csv):
+   1. Analyses → Regression → Partial Correlation
+   2. Variables: godziny_snu, koncentracja_uwagi_pkt
+   3. Control Variables: poziom_stresu_pss
+   4. Correlation Type: zaznacz Partial oraz Semipartial
+
+C. Test niezależności chi-kwadrat dla zmiennych nominalnych:
+   1. Analyses → Frequencies → Independent Samples (χ² test of association)
+   2. Rows: zmienna 1 | Columns: zmienna 2
+   3. Cells: zaznacz Observed, Expected oraz Row / Column percentages
+   4. Statistics: zaznacz χ² oraz Nominal: Phi and Cramer's V
+```
+
+```r
+# A. Pełna analiza korelacji na zbiorze lek-matematyczny-amas.csv
+dane_amas <- read.csv("dane/lek-matematyczny-amas.csv")
+
+# 1. Wykres rozrzutu z prostą regresji przed interpretacją współczynnika r
+plot(dane_amas$lek_amas, dane_amas$wynik_testu_statystyka,
+     xlab = "Lęk matematyczny (AMAS)", ylab = "Wynik testu ze statystyki",
+     pch = 19, col = "#344b57")
+abline(lm(wynik_testu_statystyka ~ lek_amas, data = dane_amas), col = "#e28b1f", lwd = 2)
+
+# 2. Test korelacji r Pearsona (zwraca r, t, df = N-2, p oraz 95% CI Fishera)
+wynik_r <- cor.test(dane_amas$lek_amas, dane_amas$wynik_testu_statystyka, method = "pearson")
+wynik_r
+wynik_r$estimate^2  # Współczynnik determinacji R² = 0,4238 (42,4%)
+
+# 3. Alternatywa rangowa (Spearman i Kendall)
+cor.test(dane_amas$lek_amas, dane_amas$wynik_testu_statystyka, method = "spearman")
+cor.test(dane_amas$lek_amas, dane_amas$wynik_testu_statystyka, method = "kendall")
+
+# B. Kontrola zmiennej zakłócającej na zbiorze sen-stres-koncentracja.csv
+dane_sen <- read.csv("dane/sen-stres-koncentracja.csv")
+reszty_x <- residuals(lm(godziny_snu ~ poziom_stresu_pss, data = dane_sen))
+reszty_y <- residuals(lm(koncentracja_uwagi_pkt ~ poziom_stresu_pss, data = dane_sen))
+
+cor(reszty_x, reszty_y)                        # Korelacja cząstkowa r_XY.Z = 0,27
+sr <- cor(reszty_x, dane_sen$koncentracja_uwagi_pkt) # Korelacja semicząstkowa sr = 0,22
+c(sr = sr, sr2_delta_R2 = sr^2)                # sr² = 0,0484 (4,8%)
+```
+</details>
 
 ::: {.callout-tip #lab-callout-6}
 ### Laboratorium interaktywne #6: Korelacja $r$ Pearsona, wartości odstające i diagram Venna $R^2$
 Otwórz **Laboratorium 6 (Korelacja)** w portalu kursu. Zmieniaj siłę korelacji i liczebność próby, włącz wizualizację reszt regresji, obserwuj diagram Venna wspólnej wariancji ($R^2$) oraz kliknij puste pole wykresu przy $r = 0$, aby dodać pojedynczą własną obserwację odstającą i sprawdzić, jak silnie potrafi ona zniekształcić $r$ oraz wartość $p$.
 :::
 
-::: {.callout-note}
-### Przykład liczbowy na zbiorze `sen-stres-koncentracja.csv`: Jak kontrola stresu demaskuje zawyżoną korelację?
-W zbiorze [`dane/sen-stres-koncentracja.csv`](../dane/sen-stres-koncentracja.csv) ($N = 150$) odczuwany stres ($Z$) działa jak klasyczna **zmienna zakłócająca**: skraca długość snu ($r_{XZ} = -0{,}65$) i jednocześnie obniża koncentrację uwagi ($r_{YZ} = -0{,}58$). Zobaczmy, jak zmienia się ocena związku długości snu ($X$) z koncentracją ($Y$):
-
-- **Korelacja prosta (zerowego rzędu):** $r_{XY} = \mathbf{0{,}54}$ ($p < 0{,}001$) — naiwna analiza sugerowałaby, że sam sen wyjaśnia aż $R^2 = 0{,}54^2 \approx \mathbf{29{,}6\%}$ zmienności koncentracji!
-- **Korelacja cząstkowa (po usunięciu wpływu stresu z obu zmiennych):**
-  $$r_{XY \cdot Z} = \frac{r_{XY} - r_{XZ}\cdot r_{YZ}}{\sqrt{(1 - r_{XZ}^2)(1 - r_{YZ}^2)}} = \frac{0{,}544 - (-0{,}650)(-0{,}580)}{\sqrt{(1 - 0{,}422)(1 - 0{,}337)}} = \mathbf{0{,}27}\quad (p < 0{,}001)$$
-- **Korelacja semicząstkowa (po usunięciu wpływu stresu wyłącznie z godzin snu):**
-  $$sr = \frac{r_{XY} - r_{XZ}\cdot r_{YZ}}{\sqrt{1 - r_{XZ}^2}} = \mathbf{0{,}22} \implies sr^2 = \Delta R^2 = \mathbf{0{,}048}\;(4{,}8\%)$$
-  Unikalny wkład samego snu ponad stres wynosi więc **$4{,}8\%$** całkowitej wariancji koncentracji — ponad sześciokrotnie mniej, niż sugerowała surowa korelacja prosta!
-:::
-
-<details>
-<summary>Praktyka w pakiecie jamovi i języku R: Macierz korelacji, korelacja cząstkowa i test chi-kwadrat</summary>
-
-```jamovi
-1. Korelacja r Pearsona / Spearmana / Kendalla:
-   Analyses → Regression → Correlation Matrix → zaznacz Pearson, Spearman, Kendall's tau-b, Confidence intervals oraz Plot (Correlation matrix)
-2. Korelacja cząstkowa i semicząstkowa (zbiór sen-stres-koncentracja.csv):
-   Analyses → Regression → Partial Correlation → Variables: godziny_snu, koncentracja_uwagi_pkt | Control Variables: poziom_stresu_pss → zaznacz Semipartial
-3. Test niezależności chi-kwadrat dla zmiennych nominalnych:
-   Analyses → Frequencies → Independent Samples (χ² test of association) → Statistics: zaznacz χ² oraz Phi and Cramer's V
-```
-
-```r
-dane_sen <- read.csv("dane/sen-stres-koncentracja.csv")
-
-# 1. Korelacja prosta r Pearsona z 95% przedziałem ufności (transformacja Fishera)
-cor.test(dane_sen$godziny_snu, dane_sen$koncentracja_uwagi_pkt)
-
-# 2. Korelacja cząstkowa (korelacja reszt po odjęciu liniowego wpływu stresu z X i z Y)
-reszty_sen  <- residuals(lm(godziny_snu ~ poziom_stresu_pss, data = dane_sen))
-reszty_konc <- residuals(lm(koncentracja_uwagi_pkt ~ poziom_stresu_pss, data = dane_sen))
-cor(reszty_sen, reszty_konc)                        # r_cząstkowe = 0,27
-cor(reszty_sen, dane_sen$koncentracja_uwagi_pkt)   # sr (semicząstkowa) = 0,22
-```
-</details>
-
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Zapamiętaj z tego modułu (Checklista przed oddaniem raportu z korelacji)
 
-- Współczynnik **$r$ Pearsona** mierzy wyłącznie siłę związku **liniowego** — zawsze poprzedzaj jego interpretację spojrzeniem na **wykres rozrzutu** (lekcja z Kwartetu Anscombe’a i prawa Yerkesa-Dodsona).
-- Odsetek wspólnej wariancji określa **współczynnik determinacji $R^2 = r^2$** (dla $r = 0{,}50$ jest to $25\%$, a nie $50\%$).
-- Korelacja nie dowodzi przyczynowości z powodu nieznanego kierunku wpływu oraz ryzyka **korelacji pozornej** wywołanej **zmienną zakłócającą** (jak w przypadku błędu zdrowego użytkownika dla HTZ).
-- Kwadrat **korelacji semicząstkowej ($sr^2$)** informuje dokładnie, o ile wzrośnie $R^2$ modelu regresji ($\Delta R^2$) po dołączeniu danego predyktora.
+- **Najpierw wykres rozrzutu, potem tabela:** pojedyncza wartość odstająca lub zależność krzywoliniowa potrafi całkowicie zafałszować $r$ Pearsona.
+- **Poprawne stopnie swobody w APA 7:** dla korelacji dwuzmiennowej zapisujemy `$r(N - 2)$` (np. dla $N = 100$ osób piszemy `$r(98) = -0{,}65$`), a dla korelacji cząstkowej z jedną zmienną kontrolną `$r(N - 3)$`.
+- **Nie używaj języka przyczynowego w badaniu korelacyjnym:** zamiast pisać *„lęk matematyczny obniżył wynik egzaminu”*, pisz precyzyjnie: *„wyższy lęk matematyczny wiązał się z niższym wynikiem egzaminu / współwystępował z niższym wynikiem”*.
+- **Odróżniaj $r$ od $R^2$ oraz korelację cząstkową od semicząstkowej ($sr$):** odsetek wspólnej wariancji to zawsze $r^2$, a unikalny przyrost wariancji wyjaśnionej w całej zmiennej $Y$ to kwadrat korelacji semicząstkowej ($sr^2 = \Delta R^2$).

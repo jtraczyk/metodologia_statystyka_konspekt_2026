@@ -1,6 +1,6 @@
-# Analiza wyników eksperymentu: test $t$ Studenta, założenia i błędy wnioskowania
+# Analiza wyników eksperymentu: test $t$ Studenta, procedura krok po kroku i raportowanie APA 7
 
-Gdy w badaniu eksperymentalnym (lub porównawczym) zmienna niezależna obejmuje **dwa warunki** (np. grupę terapeutyczną i aktywną grupę kontrolną), a zmienna zależna mierzona jest na **skali ilościowej** (np. wynik w skali lęku STAI, czas reakcji, poziom kortyzolu), podstawowym narzędziem weryfikacji hipotez o różnicy średnich w populacjach jest rodzina **testów $t$**.
+Gdy w badaniu eksperymentalnym (lub porównawczym) zmienna niezależna obejmuje **dwa warunki** (np. grupę terapeutyczną i aktywną grupę kontrolną), a zmienna zależna mierzona jest na **skali ilościowej** (np. wynik w skali lęku STAI, czas reakcji, zmiana masy ciała), podstawowym narzędziem weryfikacji hipotez o różnicy średnich w populacjach jest rodzina **testów $t$**.
 
 ---
 
@@ -26,9 +26,14 @@ Gdyby prawdziwe odchylenie standardowe w populacji ($\sigma$) było znane (jak w
 ## Warianty testu $t$ oraz kierunkowość hipotez
 
 ### Dobór wariantu testu $t$ do planu badawczego
-1. **Test $t$ dla jednej próby (ang. *one-sample t-test*):** porównuje średnią z jednej próby ($\bar{X}$) ze znaną wartością teoretyczną lub normą populacyjną ($\mu_0$), z $df = n - 1$.
-2. **Test $t$ dla prób niezależnych (ang. *independent-samples t-test*):** stosowany w **planach międzygrupowych**, gdy w warunku eksperymentalnym i kontrolnym uczestniczą różne, niezależne osoby ($df = n_1 + n_2 - 2$).
-3. **Test $t$ dla prób zależnych (ang. *paired-samples t-test*):** stosowany w **planach wewnątrzgrupowych** (np. pomiar u tych samych osób w preteście i postteście) lub w **doborze wiązanym** (parach dopasowanych). Analizie podlegają różnice wyników wewnątrz par ($d_i = X_{1i} - X_{2i}$, $df = n_{\text{par}} - 1$). Ponieważ każdy uczestnik stanowi własny punkt odniesienia, z mianownika znika zmienność stałych różnic indywidualnych między ludźmi, co zapewnia zazwyczaj **wyższą moc statystyczną** niż w planie grup niezależnych.
+
+| Wariant testu | Plan badawczy i pytanie | Wzór na statystykę $t$ oraz stopnie swobody ($df$) | Miara wielkości efektu |
+| :--- | :--- | :--- | :--- |
+| **1. Test $t$ dla jednej próby**<br>*(ang. one-sample t-test)* | Porównanie średniej z jednej próby ($\bar{X}$) ze znaną normą lub wartością teoretyczną ($\mu_0$). | $t = \frac{\bar{X} - \mu_0}{s / \sqrt{n}}$,<br>$df = n - 1$ | $d = \frac{\bar{X} - \mu_0}{s}$ |
+| **2. Test $t$ dla prób niezależnych**<br>*(ang. independent-samples t-test)* | **Plan międzygrupowy:** w warunku 1 i warunku 2 uczestniczą różne, niezależne osoby. | $t = \frac{\bar{X}_1 - \bar{X}_2}{SE_{\bar{X}_1 - \bar{X}_2}}$,<br>$df = n_1 + n_2 - 2$ *(Student)* lub ułamkowe $df$ *(Welch)* | $d$ Cohena $= \frac{\bar{X}_1 - \bar{X}_2}{s_p}$ *(lub $g$ Hedgesa dla $N < 20$)* |
+| **3. Test $t$ dla prób zależnych**<br>*(ang. paired-samples t-test)* | **Plan wewnątrzgrupowy** (*pretest–posttest*) lub **dobór wiązany**. Analizujemy różnice wewnątrz par $d_i = X_{1i} - X_{2i}$. | $t = \frac{\bar{d}}{s_d / \sqrt{n_{\text{par}}}}$,<br>$df = n_{\text{par}} - 1$ | $d_z = \frac{\bar{d}}{s_d}$ |
+
+Ponieważ w **planie prób zależnych** każdy uczestnik stanowi własny punkt odniesienia, z mianownika znika zmienność stałych różnic indywidualnych między ludźmi — co zapewnia zazwyczaj **wyższą moc statystyczną** niż plan grup niezależnych przy tej samej liczbie badanych.
 
 ### Test dwustronny a test jednostronny
 - **Test dwustronny (ang. *two-tailed test*):** stosowany dla hipotezy bezkierunkowej ($H_0\colon \mu_1 = \mu_2$ wobec $H_1\colon \mu_1 \neq \mu_2$). Poziom istotności $\alpha = 0{,}05$ dzielony jest równo na oba ogony rozkładu (po $2{,}5\%$ w każdym ogonie). Jest to bezpieczniejszy standard domyślny w badaniach psychologicznych.
@@ -51,79 +56,197 @@ Ponieważ badacz podejmuje decyzję na podstawie niepełnej informacji z próby 
 
 ## Założenia testu $t$ Studenta w ujęciu Ogólnego Modelu Liniowego i alternatywy
 
-Test $t$ dla grup niezależnych stanowi szczególny przypadek **Ogólnego Modelu Liniowego** (ang. *General Linear Model*, GLM), w którym ilościowa zmienna zależna jest przewidywana na podstawie dychotomicznego predyktora grupowego ($0$ vs $1$). Z perspektywy GLM poprawne działanie klasycznego testu $t$ Studenta opiera się na następujących założeniach:
+Test $t$ dla grup niezależnych stanowi szczególny przypadek **Ogólnego Modelu Liniowego** (ang. *General Linear Model*, GLM), w którym ilościowa zmienna zależna jest przewidywana na podstawie dychotomicznego predyktora grupowego ($0$ vs $1$). Poprawne działanie klasycznego testu $t$ Studenta opiera się na czterech założeniach:
 
-1. **Trafność operacjonalizacji i reprezentatywność / losowość przydziału:** miary odpowiadają pytaniu badawczemu, a przydział do warunków podlegał randomizacji.
-2. **Niezależność obserwacji (i błędów losowych):** wynik jednego uczestnika nie może w żaden sposób wpływać na wynik innego uczestnika. Naruszenie tego warunku (np. grupowe wypełnianie zadań z wzajemną interakcją badanych) prowadzi do autokorelacji błędów, sztucznego zaniżenia błędu standardowego i gwałtownego zawyżenia odsetka błędów I rodzaju.
-3. **Normalność rozkładu reszt modelu ($e_{ij} = Y_{ij} - \bar{Y}_j$):** założenie normalności dotyczy **błędów (reszt) wewnątrz każdej z porównywanych grup**, a nie łącznego rozkładu zmiennej zależnej po zmieszaniu obu grup (który przy dużym efekcie będzie naturalnie dwumodalny!).
-   - *Weryfikacja:* **test Shapira-Wilka** (wrażliwy w bardzo dużych próbach, dlatego zawsze łączymy go z oceną skośności i kurtozy oraz **wykresem kwantylowym Q–Q**).
-   - *Odporność:* dzięki centralnemu twierdzeniu granicznemu w umiarkowanych i dużych próbach ($n_1, n_2 \ge 30$) test $t$ jest stosunkowo odporny na umiarkowane odstępstwa od normalności.
-4. **Homogeniczność (równość) wariancji w grupach ($\sigma_1^2 = \sigma_2^2$):** weryfikowana **testem Levene’a** ($p < 0{,}05$ sygnalizuje naruszenie równości wariancji).
-   - *Dlaczego to groźne?* Gdy grupy są równoliczne ($n_1 = n_2$), klasyczny test $t$ Studenta jest dość odporny na różne wariancje. Jednak przy **nierównolicznych grupach ($n_1 \neq n_2$)** naruszenie homogeniczności wariancji silnie zniekształca wnioskowanie: jeśli większa grupa ma większą wariancję, test staje się nadmiernie konserwatywny (spadek mocy); jeśli większa grupa ma mniejszą wariancję, rzeczywisty odsetek **błędów I rodzaju** może wzrosnąć z nominalnych $5\%$ nawet do $20\text{–}30\%$!
+1. **Skala pomiarowa i trafność operacjonalizacji:** zmienna zależna mierzona na skali ilościowej (interwałowej lub ilorazowej), a zmienna grupująca dzieli próbę na dwie rozłączne grupy.
+2. **Niezależność obserwacji (w planie międzygrupowym):** wynik jednego uczestnika nie wpływa na wynik innego uczestnika (zapewniana przez procedurę indywidualnego badania).
+3. **Normalność rozkładu reszt modelu ($e_{ij} = Y_{ij} - \bar{Y}_j$):** założenie normalności dotyczy **rozkładu wyników wewnątrz każdej z porównywanych grup z osobna**, a nie łącznego rozkładu zmiennej zależnej po zmieszaniu obu grup! Weryfikujemy ją za pomocą **wykresu kwantylowego Q–Q**, skośności/kurtozy oraz pomocniczo **testu Shapira-Wilka** ($p > 0{,}05$ oznacza brak istotnego odchylenia od normalności; przy $n_1, n_2 \ge 30$ test $t$ jest dzięki CTG odporny na umiarkowaną skośność).
+4. **Homogeniczność (równość) wariancji w grupach ($\sigma_1^2 = \sigma_2^2$):** weryfikowana **testem Levene’a** ($p < 0{,}05$ sygnalizuje naruszenie równości wariancji). Przy **nierównolicznych grupach ($n_1 \neq n_2$)** naruszenie tego założenia drastycznie przekłamuje poziom błędu I rodzaju klasycznego testu $t$ Studenta!
 
-### Co zrobić, gdy założenia są naruszone?
+### Drzewo wyboru procedury przy naruszeniu założeń
 
-| Sytuacja diagnostyczna | Rekomendowana procedura alternatywna |
-| :--- | :--- |
-| **Nierówne wariancje w grupach** (istotny test Levene’a, zwłaszcza przy $n_1 \neq n_2$) | **Test $t$ Welcha** — nie zakłada równości wariancji i koryguje ułamkowo liczbę stopni swobody (współcześnie wielu metodologów, m.in. Delacre i in., 2017, zaleca stosowanie **testu $t$ Welcha jako wyboru domyślnego** w planie grup niezależnych!). |
-| **Silna asymetria rozkładu w małych próbach**, wartości odstające lub pomiar na **skali porządkowej** | **Test $U$ Manna-Whitneya** (dla prób niezależnych) lub **test znaków rangowanych Wilcoxona** (dla prób zależnych) — testy nieparametryczne bazujące na rangach obserwacji. |
-| **Niestandardowy kształt rozkładu** przy badaniu różnicy średnich lub median | **Metoda bootstrap** (wielokrotne losowanie ze zwracaniem z próby w celu skonstruowania przedziału ufności) oraz **testy permutacyjne** (dokładne losowe przetasowania etykiet grupowych). |
+| Wynik weryfikacji założeń | Który test wybrać i zaraportować? | Co podać jako statystyki opisowe i wielkość efektu? |
+| :--- | :--- | :--- |
+| **Normalność zachowana + równe wariancje** *(Levene $p \ge 0{,}05$)* | **Test $t$ Studenta** *(lub domyślnie test $t$ Welcha)* | $M$ i $SD$ w każdej grupie + **$d$ Cohena** z $95\%\text{ CI}$ |
+| **Normalność zachowana + NIERÓWNE wariancje** *(Levene $p < 0{,}05$)* | **Test $t$ Welcha** *(koryguje błąd standardowy i ułamkowe $df$; zalecany przez metodologów także domyślnie — Delacre i in., 2017)* | $M$ i $SD$ w każdej grupie + **$d$ Cohena** z $95\%\text{ CI}$ |
+| **Silna skośność w małych próbach**, ostre wartości odstające lub **skala porządkowa** | **Test $U$ Manna-Whitneya** *(dla prób niezależnych)* / **test znaków rangowanych Wilcoxona** *(dla prób zależnych)* | **Mediana ($Me$)** i **rozstęp międzykwartylowy ($IQR$)** w każdej grupie + **korelacja rangowo-dwuseryjna ($r_{rb}$)** |
 
 ---
 
-## Istotność statystyczna a znaczenie praktyczne
+## Protokół analizy krok po kroku: Test $t$ dla prób niezależnych (od surowych danych do raportu APA 7)
 
-Uzyskanie wyniku $p < 0{,}05$ informuje jedynie, że zaobserwowana różnica jest mało prawdopodobna przy założeniu prawdziwości $H_0$ — **nie mówi natomiast nic o tym, jak duża i ważna życiowo jest ta różnica**, ani nie jest prawdopodobieństwem prawdziwości hipotezy badawczej! Ponieważ w bardzo dużych próbach nawet trywialna różnica daje $p < 0{,}001$, wynik każdego testu $t$ należy obowiązkowo uzupełnić o:
-- **Wielkość efektu $d$ Cohena** ($d = \frac{\bar{X}_1 - \bar{X}_2}{s_p}$; w bardzo małych próbach $N < 20$ z poprawką nieobciążoności jako **$g$ Hedgesa**) wraz z 95% przedziałem ufności (szczegółowo omawiane w [Module 11](11-wielkosc-efektu-moc-i-otwarta-nauka.qmd)).
+Prześledźmy kompletną, wzorcową ścieżkę analizy na zbiorze [`dane/interwencja-wyobrazeniowa-fit.csv`](../dane/interwencja-wyobrazeniowa-fit.csv), tak jak wykonasz ją podczas pracy zaliczeniowej lub kolokwium w programie **jamovi** lub **R**.
 
-::: {.callout-tip #lab-callout-5}
-### Laboratorium interaktywne #5: Porównanie dwóch średnich, błędy I i II rodzaju oraz moc testu
-Otwórz **Laboratorium 5 (Porównanie dwóch średnich)** w portalu kursu. Przełączaj widok osi między skalą statystyki testowej $t$ a skalą wielkości efektu $d$, zmieniaj liczebność grup $n$, wielkość efektu $d$ Cohena, poziom $\alpha$ oraz kierunkowość hipotezy, obserwując na żywo zachowanie obszarów błędu $\alpha$, błędu $\beta$, mocy statystycznej ($1 - \beta$) i losowanych prób empirycznych. Zadania do tego symulatora znajdziesz w pliku [`cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md`](../cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md).
+---
+
+### Krok 1. Sformułowanie problemu, zmiennych i hipotez statystycznych
+
+- **Problem badawczy:** Czy 6-miesięczny trening wyobrażeń funkcjonalnych (*Functional Imagery Training*, FIT) prowadzi do większej redukcji masy ciała niż brak interwencji?
+- **Zmienna niezależna (ZN):** warunek badawczy (2 analizowane poziomy: `fit_wyobrazenia` vs `brak_interwencji`; przydział losowy).
+- **Zmienna zależna (ZZ):** redukcja masy ciała po 6 miesiącach wyrażona w kilogramach (`redukcja_masy_kg`, skala ilorazowa).
+- **Hipotezy statystyczne** (przyjmujemy konserwatywny standard dwustronny na poziomie istotności $\alpha = 0{,}05$):
+  - $H_0\colon \mu_{\text{FIT}} = \mu_{\text{brak}}$ *(średnia redukcja masy ciała w obu populacjach jest identyczna; różnica $\mu_1 - \mu_2 = 0$)*.
+  - $H_1\colon \mu_{\text{FIT}} \neq \mu_{\text{brak}}$ *(średnia redukcja masy ciała różni się istotnie między warunkami)*.
+
+---
+
+### Krok 2. Eksploracja danych, statystyki opisowe i wizualizacja grup
+
+Zanim klikniemy jakikolwiek test istotności, obliczamy statystyki opisowe z podziałem na grupy (`Exploration → Descriptives` w jamovi) oraz generujemy wykres łączący **wykres skrzynkowy, wykres wiolinowy (gęstość) oraz punkty z losowym rozproszeniem (*jitter*)**:
+
+| Grupa (`warunek`) | $n$ | $M$ ($\text{kg}$) | $SD$ ($\text{kg}$) | $SE$ ($\text{kg}$) | $Me$ ($\text{kg}$) | $IQR$ ($\text{kg}$) | Skośność ($g_1$) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Trening wyobrażeń (`fit_wyobrazenia`)** | $40$ | **$4{,}50$** | **$5{,}80$** | $0{,}92$ | $4{,}46$ | $7{,}77$ | $-0{,}63$ |
+| **Pasywna kontrola (`brak_interwencji`)** | $40$ | **$0{,}50$** | **$3{,}80$** | $0{,}60$ | $0{,}83$ | $5{,}37$ | $-0{,}15$ |
+
+**Co odczytujemy na tym etapie?**
+1. Obie grupy są równoliczne ($n_1 = n_2 = 40$, łącznie $N = 80$) i nie występują braki danych.
+2. Średnia w grupie FIT ($M = 4{,}50\text{ kg}$) jest o równe **$4{,}00\text{ kg}$ wyższa** niż w grupie bez interwencji ($M = 0{,}50\text{ kg}$), a mediany są bardzo bliskie średnim ($4{,}46\text{ kg}$ vs $0{,}83\text{ kg}$).
+3. Zauważamy jednak wyraźnie większy rozrzut wyników w grupie FIT ($SD = 5{,}80\text{ kg}$) niż w grupie kontrolnej ($SD = 3{,}80\text{ kg}$) — sygnalizuje to potencjalną niejednorodność wariancji, którą zweryfikujemy formalnie w Kroku 3!
+
+---
+
+### Krok 3. Weryfikacja założeń modelu (normalność reszt i równość wariancji)
+
+W oknie `Independent Samples T-Test` zaznaczamy sekcję **Assumption Checks**:
+- **Ocena normalności rozkładu w grupach:** skośność w obu warunkach mieści się swobodnie w bezpiecznym przedziale $[-1;\; +1]$ ($g_1 = -0{,}63$ oraz $-0{,}15$), na wykresie kwantylowym Q–Q punkty układają się blisko przekątnej, a liczebności grup są umiarkowanie duże ($n = 40 \ge 30$). Założenie normalności nie budzi zastrzeżeń — możemy stosować miarę parametryczną (średnie).
+- **Test homogeniczności wariancji Levene’a:**
+
+| Test założenia | Statystyka $F$ | $df_1$ | $df_2$ | Wartość $p$ | Decyzja diagnostyczna |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Test równości wariancji Levene’a** | **$4{,}07$** | $1$ | $78$ | **$0{,}047$** | **Założenie naruszone ($p < 0{,}05$)!** Wybieramy **test $t$ Welcha**. |
+
+::: {.callout-warning}
+### Jak poprawnie odczytać $p$ w teście Levene’a i teście Shapira-Wilka?
+W testach założeń hipoteza zerowa ($H_0$) mówi o **spełnieniu założenia** (np. $H_0\colon \sigma_1^2 = \sigma_2^2$ — wariancje są równe; $H_0\colon$ rozkład jest normalny). Dlatego:
+- **$p \ge 0{,}05$** oznacza **brak naruszenia założenia** („zielone światło” dla testu klasycznego),
+- **$p < 0{,}05$** oznacza **istotne złamanie założenia**! W naszym zbiorze wynik $F(1, 78) = 4{,}07$; $p = 0{,}047$ informuje, że grupa FIT ma istotnie większą wariancję niż grupa kontrolna, zatem zamiast klasycznego testu $t$ Studenta odczytujemy w kolejnym kroku odporny **test $t$ Welcha**!
 :::
 
-::: {.callout-note}
-### Pełny przykład obliczeniowy krok po kroku i raport APA 7 (zbiór `interwencja-wyobrazeniowa-fit.csv`)
-W zbiorze [`dane/interwencja-wyobrazeniowa-fit.csv`](../dane/interwencja-wyobrazeniowa-fit.csv) porównujemy redukcję masy ciała po 6 miesiącach między grupą **treningu wyobrażeń funkcjonalnych FIT** ($n_1 = 40$, $\bar{X}_1 = 4{,}50\text{ kg}$, $s_1 = 5{,}80\text{ kg}$) a grupą **bez interwencji** ($n_2 = 40$, $\bar{X}_2 = 0{,}50\text{ kg}$, $s_2 = 3{,}80\text{ kg}$):
+---
 
-1. **Łączone odchylenie standardowe ($s_p$, dla $df = 40 + 40 - 2 = 78$):**
-   $$s_p = \sqrt{\frac{39 \cdot 5{,}80^2 + 39 \cdot 3{,}80^2}{78}} = \sqrt{\frac{33{,}64 + 14{,}44}{2}} = \sqrt{24{,}04} = \mathbf{4{,}90\text{ kg}}$$
-2. **Błąd standardowy różnicy średnich ($SE$):**
-   $$SE_{\bar{X}_1 - \bar{X}_2} = 4{,}90 \cdot \sqrt{\frac{1}{40} + \frac{1}{40}} = 4{,}90 \cdot \sqrt{0{,}05} = \mathbf{1{,}10\text{ kg}}$$
-3. **Statystyka testowa $t$ oraz wielkość efektu $d$ Cohena:**
-   $$t(78) = \frac{4{,}50 - 0{,}50}{1{,}10} = \mathbf{3{,}65}\quad (p < 0{,}001), \qquad d = \frac{4{,}50 - 0{,}50}{4{,}90} = \mathbf{0{,}82}\;(\text{duży efekt})$$
-4. **Wzorcowy zapis w standardzie APA 7:**
-   > Test $t$ Welcha dla prób niezależnych (z uwagi na niejednorodność wariancji) wykazał, że uczestnicy treningu wyobrażeń funkcjonalnych uzyskali istotnie większą redukcję masy ciała ($M = 4{,}50\text{ kg}$; $SD = 5{,}80$) niż osoby z pasywnej grupy kontrolnej ($M = 0{,}50\text{ kg}$; $SD = 3{,}80$), $t(67{,}23) = 3{,}65$; $p < 0{,}001$; $d = 0{,}82$; 95% CI $[0{,}36;\; 1{,}27]$. *(Dla klasycznego testu $t$ Studenta: $t(78) = 3{,}65$; $p < 0{,}001$).*
-:::
+### Krok 4. Wykonanie testu i anatomia tabeli wyników (jak czytać wydruk z `jamovi` / `R`)
+
+Zaznaczenie w pakiecie `jamovi` trzech wariantów testu daje następującą zbiorczą tabelę wyników dla zmiennej `redukcja_masy_kg`:
+
+| Rodzaj testu | Statystyka | $df$ | $p$ | Różnica średnich | $SE$ różnicy | $95\%\text{ CI}$ różnicy | Wielkość efektu | $95\%\text{ CI}$ efektu |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Test $t$ Studenta** | $3{,}65$ | $78{,}00$ | $< 0{,}001$ | $4{,}00$ | $1{,}10$ | $[1{,}82;\; 6{,}18]$ | $d = 0{,}82$ | $[0{,}36;\; 1{,}27]$ |
+| **Test $t$ Welcha** *(wybrany!)* | **$3{,}65$** | **$67{,}27$** | **$< 0{,}001$** | **$4{,}00$** | **$1{,}10$** | **$[1{,}81;\; 6{,}19]$** | **$d = 0{,}82$** | **$[0{,}36;\; 1{,}27]$** |
+| **Test $U$ Manna-Whitneya** | $429{,}00$ | — | $< 0{,}001$ | — | — | — | $r_{rb} = 0{,}46$ | $[0{,}24;\; 0{,}64]$ |
+
+**Rozszyfrujmy każdą kolumnę wybranego wiersza (Test $t$ Welcha):**
+1. **Różnica średnich ($\bar{X}_1 - \bar{X}_2 = 4{,}00\text{ kg}$):** surowy efekt manipulacji w naturalnych jednostkach pomiaru ($4{,}50 - 0{,}50 = 4{,}00\text{ kg}$).
+2. **$SE$ różnicy ($1{,}10\text{ kg}$):** błąd standardowy różnicy średnich ($\sqrt{s_1^2/n_1 + s_2^2/n_2} = \sqrt{5{,}80^2/40 + 3{,}80^2/40} = 1{,}10\text{ kg}$). Określa przeciętne wahanie różnicy średnich między próbami.
+3. **Statystyka $t$ ($3{,}65$):** iloraz sygnału i szumu ($4{,}00 / 1{,}10 = 3{,}65$) — zaobserwowana różnica między grupami jest aż **$3{,}65$ raza większa** od swojego błędu standardowego! *(Zauważ: ponieważ grupy były równoliczne $n_1 = n_2 = 40$, sama wartość $t = 3{,}65$ w teście Studenta i Welcha jest identyczna, natomiast zmieniły się stopnie swobody!).*
+4. **Stopnie swobody ($df = 67{,}27$):** w teście Welcha liczba stopni swobody jest korygowana wzorem Welcha-Satterthwaite’a w dół z $78$ do ułamkowej wartości $67{,}27$ jako „kara ostrożnościowa” za nierówne wariancje. W raporcie APA 7 zapisujemy ją z dokładnością do dwóch miejsc po przecinku: `$t(67,27)$`.
+5. **Wartość $p$ ($p = 0{,}00052$, raportowana jako $p < 0{,}001$):** gdyby w populacji trening FIT działał dokładnie tak samo jak brak interwencji ($H_0$ prawdziwa), szansa wylosowania różnicy co najmniej $4{,}00\text{ kg}$ wynosiłaby około pięciu dziesięciotysięcznych ($0{,}05\%$). Ponieważ $p < 0{,}05$, **odrzucamy $H_0$ na rzecz $H_1$**.
+6. **$95\%\text{ CI}$ różnicy średnich ($[1{,}81;\; 6{,}19]\text{ kg}$):** zakres wartości różnicy populacyjnej zgodnych z naszymi danymi wynosi od około $1{,}8\text{ kg}$ do $6{,}2\text{ kg}$ na korzyść grupy FIT (przedział nie zawiera zera, co potwierdza istotność na poziomie $\alpha = 0{,}05$).
+
+---
+
+### Krok 5. Ocena wielkości efektu i znaczenia praktycznego
+
+Sama istotność ($p < 0{,}001$) nie mówi jeszcze, czy efekt jest wart wdrożenia klinicznego. Sprawdzamy więc ustandaryzowaną wielkość efektu:
+$$d = \frac{4{,}50 - 0{,}50}{4{,}90} = \mathbf{0{,}82}, \qquad 95\%\text{ CI }[0{,}36;\; 1{,}27]$$
+- Średnia redukcja masy ciała w grupie FIT przewyższa grupę bez interwencji o **$0{,}82$ odchylenia standardowego**, co w konwencji Cohena ($0{,}20$ mały / $0{,}50$ umiarkowany / $0{,}80$ duży) oznacza **duży efekt**.
+- Równie ważna jest ocena granic przedziału ufności dla $d$: nawet dolna granica ($d = 0{,}36$) wskazuje na efekt wyraźnie niezerowy (od małego do umiarkowanego), a w kategoriach medycznych utrata średnio $4{,}5\text{ kg}$ ma realne znaczenie prozdrowotne.
+
+---
+
+### Krok 6. Raportowanie wyników w standardzie APA 7 (anatomia zdania, tabela i 3 gotowe warianty)
+
+Kompletny opis wyniku testu $t$ w tekście pracy naukowej lub zaliczeniowej musi zawierać **pięć obowiązkowych elementów**:
+**(1)** nazwę zastosowanego testu (i wzmiankę o korekcie Welcha, jeśli naruszono równość wariancji), **(2)** kierunek efektu i nazwę zmiennej zależnej, **(3)** statystyki opisowe ($M$ i $SD$) obu porównywanych grup w nawiasach, **(4)** statystykę $t(df)$ z dokładną wartością $p$, **(5)** wielkość efektu $d$ wraz z $95\%\text{ CI}$ oraz interpretację merytoryczną.
+
+#### Wariant A: Wynik istotny statystycznie (Test $t$ Welcha — nasze badanie FIT vs brak interwencji)
+> W celu zweryfikowania, czy trening wyobrażeń funkcjonalnych (FIT) sprzyja redukcji masy ciała, przeprowadzono test $t$ Welcha dla prób niezależnych (z uwagi na istotny wynik testu jednorodności wariancji Levene’a, $F(1, 78) = 4{,}07$; $p = 0{,}047$). Analiza wykazała, że uczestnicy z grupy treningu FIT uzyskali po 6 miesiącach istotnie większy spadek masy ciała ($M = 4{,}50\text{ kg}$; $SD = 5{,}80$) niż osoby z pasywnej grupy kontrolnej ($M = 0{,}50\text{ kg}$; $SD = 3{,}80$), $t(67{,}27) = 3{,}65$; $p < 0{,}001$; $d = 0{,}82$; 95% CI $[0{,}36;\; 1{,}27]$. Uzyskana wielkość efektu była duża, co potwierdza hipotezę badawczą.
+
+#### Wariant B: Wynik nieistotny statystycznie ($p \ge 0{,}05$ — na przykładzie FIT vs aktywna kontrola MI w tym samym zbiorze)
+> W celu porównania skuteczności treningu wyobrażeń funkcjonalnych z aktywnym warunkiem kontrolnym (rozmową motywacyjną bez komponentu wyobrażeniowego) przeprowadzono test $t$ Studenta dla prób niezależnych (założenie homogeniczności wariancji zostało spełnione, $p > 0{,}05$). Nie stwierdzono istotnej statystycznie różnicy w redukcji masy ciała między grupą treningu FIT ($M = 4{,}50\text{ kg}$; $SD = 5{,}80$) a aktywną grupą kontrolną ($M = 4{,}00\text{ kg}$; $SD = 6{,}90$), $t(78) = 0{,}35$; $p = 0{,}727$; $d = 0{,}08$; 95% CI $[-0{,}36;\; 0{,}52]$. Zebrane dane nie dały podstaw do odrzucenia hipotezy zerowej.
+
+#### Wariant C: Alternatywa nieparametryczna (gdyby rozkład był silnie skośny — Test $U$ Manna-Whitneya)
+> Z uwagi na silną asymetrię rozkładów porównanie grup przeprowadzono za pomocą nieparametrycznego testu $U$ Manna-Whitneya. Analiza wykazała, że redukcja masy ciała w grupie poddanej treningowi FIT ($Me = 4{,}46\text{ kg}$; $IQR = 7{,}77$) była istotnie wyższa niż w grupie bez interwencji ($Me = 0{,}83\text{ kg}$; $IQR = 5{,}37$), $U = 429{,}00$; $p < 0{,}001$; $r_{rb} = 0{,}46$; 95% CI $[0{,}24;\; 0{,}64]$.
+
+#### Wzorcowa tabela porównania grup w standardzie APA 7 (gdy porównujemy kilka zmiennych jednocześnie)
+
+*Tabela 1. Porównanie grupy treningu wyobrażeń funkcjonalnych (FIT) i grupy kontrolnej pod względem redukcji masy ciała oraz motywacji wewnętrznej*
+
+| Zmienna zależna | Trening FIT ($n = 40$)<br>$M$ ($SD$) | Brak interwencji ($n = 40$)<br>$M$ ($SD$) | $t(df)$ | $p$ | $d$ Cohena $[95\%\text{ CI}]$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Redukcja masy ciała (kg) | $4{,}50$ ($5{,}80$) | $0{,}50$ ($3{,}80$) | $3{,}65$ $(67{,}27)^{\text{a}}$ | $< 0{,}001$ | $0{,}82$ $[0{,}36;\; 1{,}27]$ |
+
+*Adnotacja.* $^{\text{a}}$ Zastosowano korektę Welcha dla stopni swobody z uwagi na naruszenie homogeniczności wariancji.
+
+---
+
+## Protokół analizy krok po kroku: Test $t$ dla prób zależnych (plan wewnątrzgrupowy *pretest–posttest*)
+
+Gdy mierzymy **tę samą zmienną ilościową dwukrotnie u tych samych osób** (np. masę ciała przed interwencją `masa_poczatkowa_kg` oraz po 6 miesiącach `masa_po_6_mies_kg` wewnątrz grupy FIT, $n = 40$), stosujemy **test $t$ dla prób zależnych**:
+
+1. **Hipotezy:** $H_0\colon \mu_D = 0$ (średnia zmiana masy ciała wewnątrz par wynosi zero) wobec $H_1\colon \mu_D \neq 0$.
+2. **Sprawdzenie założenia normalności:** w teście dla prób zależnych **nie ma testu Levene’a**! Sprawdzamy wyłącznie **normalność rozkładu różnic wewnątrzparowych** ($d_i = X_{\text{pre}, i} - X_{\text{post}, i}$) za pomocą wykresu Q–Q różnic i testu Shapira-Wilka (w razie silnej asymetrii wybieramy nieparametryczny **test znaków rangowanych Wilcoxona**).
+3. **Obliczenie statystyki z danych (`fit_wyobrazenia`, $n = 40$):**
+   - Pomiar początkowy (pretest): $M_{\text{pre}} = 89{,}43\text{ kg}$ ($SD = 11{,}86$)
+   - Pomiar po 6 miesiącach (posttest): $M_{\text{post}} = 84{,}93\text{ kg}$ ($SD = 12{,}56$)
+   - Średnia z różnic wewnątrzparowych: $\bar{d} = 4{,}50\text{ kg}$, odchylenie standardowe różnic: $s_d = 5{,}80\text{ kg}$, błąd standardowy różnicy: $SE_d = \frac{5{,}80}{\sqrt{40}} = 0{,}92\text{ kg}$.
+   - Statystyka testowa i wielkość efektu dla prób zależnych ($d_z$):
+     $$t(39) = \frac{4{,}50}{0{,}92} = \mathbf{4{,}91}\quad (p < 0{,}001), \qquad d_z = \frac{4{,}50}{5{,}80} = \mathbf{0{,}78}$$
+4. **Wzorcowy opis wyniku w standardzie APA 7:**
+   > Test $t$ Studenta dla prób zależnych wykazał, że u osób uczestniczących w treningu wyobrażeń funkcjonalnych masa ciała po 6 miesiącach ($M = 84{,}93\text{ kg}$; $SD = 12{,}56$) była istotnie niższa niż w pomiarze początkowym przed interwencją ($M = 89{,}43\text{ kg}$; $SD = 11{,}86$), a średnia redukcja wyniosła $M_d = 4{,}50\text{ kg}$ ($SD_d = 5{,}80$; 95% CI $[2{,}64;\; 6{,}35]$), $t(39) = 4{,}91$; $p < 0{,}001$; $d_z = 0{,}78$. *(Pamiętaj o uwadze metodologicznej z Modułu 01: sam spadek w jednej grupie bez porównania z grupą kontrolną nie dowodzi jeszcze przyczynowo specyficznego działania treningu!).*
 
 <details>
-<summary>Praktyka w pakiecie jamovi i języku R: Test t Studenta, test t Welcha i d Cohena</summary>
+<summary>Instrukcja wykonania krok po kroku w pakiecie jamovi i języku R (próby niezależne i zależne)</summary>
 
 ```jamovi
-1. Otwórz zbiór dane/interwencja-wyobrazeniowa-fit.csv (i przefiltruj Data → Filters: warunek != 'aktywna_kontrola_mi')
-2. Przejdź do: Analyses → T-Tests → Independent Samples T-Test
-3. Dependent Variables: redukcja_masy_kg | Grouping Variable: warunek
-4. Tests: zaznacz Student's oraz Welch's (lub Mann-Whitney U przy naruszeniu normalności)
-5. Additional Statistics: zaznacz Mean difference (z Confidence Interval 95%), Effect size (z Confidence Interval 95%) oraz Descriptives
-6. Assumption Checks: zaznacz Homogeneity test (Levene's) oraz Normality test (Shapiro-Wilk) i Q-Q plot
+A. Test t dla prób niezależnych (Independent Samples T-Test):
+   1. Wczytaj dane/interwencja-wyobrazeniowa-fit.csv (Data → Filters: warunek != 'aktywna_kontrola_mi')
+   2. Analyses → T-Tests → Independent Samples T-Test
+   3. Dependent Variables: redukcja_masy_kg | Grouping Variable: warunek
+   4. Tests: zaznacz Student's, Welch's oraz (opcjonalnie) Mann-Whitney U
+   5. Additional Statistics: zaznacz Mean difference (Confidence Interval 95%), Effect size (Confidence Interval 95%), Descriptives oraz Descriptives plots
+   6. Assumption Checks: zaznacz Homogeneity test (Levene's), Normality test (Shapiro-Wilk) oraz Q-Q plot
+
+B. Test t dla prób zależnych (Paired Samples T-Test):
+   1. Analyses → T-Tests → Paired Samples T-Test
+   2. Paired Variables: przeciągnij masa_poczatkowa_kg oraz masa_po_6_mies_kg do jednej pary wiersza
+   3. Zaznacz Student's (ew. Wilcoxon rank), Mean difference (95% CI), Effect size, Descriptives oraz Normality test
 ```
 
 ```r
 dane_fit <- read.csv("dane/interwencja-wyobrazeniowa-fit.csv")
 podzbior <- subset(dane_fit, warunek != "aktywna_kontrola_mi")
 
-# Domyślnie R wykonuje odporny test t Welcha (var.equal = FALSE):
-t.test(redukcja_masy_kg ~ warunek, data = podzbior)
+# 1. Krok opisowy: średnie i odchylenia standardowe w grupach
+aggregate(redukcja_masy_kg ~ warunek, data = podzbior,
+          FUN = function(x) round(c(n = length(x), M = mean(x), SD = sd(x), Me = median(x)), 2))
 
-# Klasyczny test t Studenta przy założeniu równych wariancji:
+# 2. Sprawdzenie normalności w każdej grupie z osobna (Shapiro-Wilk)
+by(podzbior$redukcja_masy_kg, podzbior$warunek, shapiro.test)
+
+# 3. Test t Welcha (domyślny w R: var.equal = FALSE) oraz klasyczny test t Studenta
+t.test(redukcja_masy_kg ~ warunek, data = podzbior, var.equal = FALSE)
 t.test(redukcja_masy_kg ~ warunek, data = podzbior, var.equal = TRUE)
+
+# 4. Alternatywa nieparametryczna: Test U Manna-Whitneya
+wilcox.test(redukcja_masy_kg ~ warunek, data = podzbior)
+
+# 5. Test t dla prób zależnych (pretest vs posttest wewnątrz grupy FIT)
+grupa_fit <- subset(dane_fit, warunek == "fit_wyobrazenia")
+t.test(grupa_fit$masa_poczatkowa_kg, grupa_fit$masa_po_6_mies_kg, paired = TRUE)
 ```
 </details>
 
+::: {.callout-tip #lab-callout-5}
+### Laboratorium interaktywne #5: Porównanie dwóch średnich, błędy I i II rodzaju oraz moc testu
+Otwórz **Laboratorium 5 (Porównanie dwóch średnich)** w portalu kursu. Przełączaj widok osi między skalą statystyki testowej $t$ a skalą wielkości efektu $d$, zmieniaj liczebność grup $n$, wielkość efektu $d$ Cohena, poziom $\alpha$ oraz kierunkowość hipotezy, obserwując na żywo zachowanie obszarów błędu $\alpha$, błędu $\beta$, mocy statystycznej ($1 - \beta$) i losowanych prób empirycznych. Zadania do tego symulatora znajdziesz w pliku [`cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md`](../cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md).
+:::
+
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Zapamiętaj z tego modułu (Checklista przed oddaniem raportu z testu $t$)
 
-- Statystyka $t$ mierzy **stosunek sygnału (różnicy średnich) do szumu (błędu standardowego różnicy)**. Rośnie, gdy zwiększa się różnica średnich lub liczebność próby $n$, a maleje, gdy rośnie wariancja wewnątrzgrupowa.
-- **Błąd I rodzaju ($\alpha$)** to fałszywy alarm (odrzucenie prawdziwej $H_0$); **błąd II rodzaju ($\beta$)** to przeoczenie prawdziwego efektu; **moc statystyczna ($1 - \beta$)** to szansa wykrycia istniejącego efektu.
-- Założenie normalności w teście $t$ dotyczy **reszt wewnątrz grup**, a nie połączonego rozkładu całej próby.
-- Przy nierównych liczebnościach grup ($n_1 \neq n_2$) naruszenie równości wariancji poważnie zniekształca klasyczny test $t$ Studenta — bezpiecznym wyborem domyślnym jest **test $t$ Welcha**.
+- **Nigdy nie pomijaj Kroku 2 i 3:** zawsze sprawdź rozkłady na wykresie oraz wynik testu Levene’a — przy $p < 0{,}05$ w teście Levene’a (szczególnie przy $n_1 \neq n_2$) obowiązkowo raportuj **test $t$ Welcha** z ułamkowymi stopniami swobody.
+- **Nie myl $p$ z testu założeń z $p$ z testu głównego:** $p = 0{,}047$ w teście Levene’a mówi o nierówności wariancji, a dopiero $p < 0{,}001$ w teście $t$ Welcha rozstrzyga hipotezę o różnicy średnich!
+- **Dopasuj miary opisu do wybranego testu:** dla testu $t$ podawaj w tekście **$M$ i $SD$** oraz **$d$ Cohena**, natomiast dla testu $U$ Manna-Whitneya lub Wilcoxona — **$Me$ i $IQR$** oraz korelację rangowo-dwuseryjną **$r_{rb}$**.
+- **Pamiętaj o regule APA 7:** nigdy nie pisz `p = 0,000` (zapisz `$p < 0{,}001$`) i zawsze podawaj stopnie swobody w nawiasie tuż po symbolu $t$, np. `$t(67{,}27) = 3{,}65$`.
