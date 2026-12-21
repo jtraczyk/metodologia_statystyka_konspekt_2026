@@ -30,7 +30,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
     {
       id: 'q-01-2',
       question:
-        'Po usłyszeniu wyniku eksperymentu student stwierdza: „To przecież oczywiste, od początku wiedziałem, że tak wyjdzie!”. Które zjawisko poznawcze najlepiej opisuje tę reakcję?',
+        'Po zapoznaniu się z wynikiem eksperymentu student stwierdza: „To przecież oczywiste, od początku wiedziałem, że taki będzie rezultat”. Które zjawisko poznawcze najlepiej opisuje tę reakcję?',
       options: [
         'Efekt szuflady (błąd publikacyjny)',
         'Złudzenie pewności wstecznej (ang. hindsight bias)',
@@ -70,7 +70,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        'Zdanie to jest hipotezą tautologiczną („masłem maślanym”): definiuje konstrukt przez jego własny pomiar, przez co jest prawdziwe z samej definicji słów i nie wnosi sprawdzalnej empirycznie wiedzy o relacji dwóch odrębnych zmiennych.',
+        'Zdanie to jest hipotezą tautologiczną (błędnym kołem w definiowaniu): definiuje konstrukt poprzez jego własny pomiar, przez co jest prawdziwe z samej definicji i nie wnosi sprawdzalnej empirycznie wiedzy o relacji dwóch odrębnych zmiennych.',
     },
     {
       id: 'q-02-2',
@@ -132,7 +132,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        'W rozkładzie prawoskośnym długi prawy ogon wysokich wartości „ciągnie” średnią arytmetyczną w górę ($Mo < Me < M$). Mediana ($Me$) i rozstęp międzykwartylowy ($IQR$) są odporne na wartości skrajne i trafniej opisują typowy wynik próby.',
+        'W rozkładzie prawoskośnym długi prawy ogon wysokich wartości przesuwa średnią arytmetyczną w kierunku wyższych wartości ($Mo < Me < M$). Mediana ($Me$) i rozstęp międzykwartylowy ($IQR$) są odporne na wartości skrajne i trafniej opisują typowy wynik próby.',
     },
     {
       id: 'q-04-2',
@@ -194,7 +194,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        'Zastosowanie testu $t$ nie czyni badania eksperymentem! Ponieważ badacz nie przydzielał losowo ludzi do wieloletniego grania w gry, lecz porównał zastane populacje (plan grup naturalnych), różnica może wynikać z wcześniejszych predyspozycji poznawczych (błędu selekcji).',
+        'Zastosowanie testu $t$ nie czyni badania eksperymentem. Ponieważ badacz nie przydzielał losowo osób do wieloletniego grania w gry, lecz porównał zastane populacje (plan grup naturalnych), różnica może wynikać z wcześniejszych predyspozycji poznawczych (błędu selekcji).',
     },
     {
       id: 'q-06-2',
@@ -256,7 +256,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        'Przy równoczesnym wystąpieniu nierównych wariancji i nierównolicznych grup ($n_1 \\neq n_2$) klasyczny test $t$ Studenta silnie przekłamuje poziom błędu I rodzaju. Test $t$ Welcha koryguje błąd standardowy i stopnie swobody, dlatego jest rekomendowany w tej sytuacji (a często wręcz domyślnie).',
+        'Przy równoczesnym wystąpieniu nierównych wariancji i nierównolicznych grup ($n_1 \\neq n_2$) klasyczny test $t$ Studenta istotnie zniekształca rzeczywisty poziom błędu I rodzaju. Test $t$ Welcha koryguje błąd standardowy i stopnie swobody, dlatego jest rekomendowany w tej sytuacji (a coraz częściej również domyślnie).',
     },
     {
       id: 'q-08-2',
@@ -284,7 +284,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 1,
       explanation:
-        'Kompletny raport APA 7 wymaga: (1) $M$ i $SD$ obu porównywanych grup, (2) statystyki $t(df)$ ze stopniami swobody w nawiasie, (3) zapisu $p < 0{,}001$ (nigdy $p = 0{,}000$!) oraz (4) miary wielkości efektu $d$ Cohena wraz z $95\\%\\text{ CI}$.',
+        'Kompletny raport APA 7 wymaga: (1) $M$ i $SD$ obu porównywanych grup, (2) statystyki $t(df)$ ze stopniami swobody w nawiasie, (3) zapisu $p < 0{,}001$ (nigdy $p = 0{,}000$) oraz (4) miary wielkości efektu $d$ Cohena wraz z $95\\%\\text{ CI}$.',
     },
   ],
 
@@ -382,16 +382,16 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
     {
       id: 'q-11-1',
       question:
-        'Badacz analizuje zebrane dane na kilkanaście sposobów (usuwa różne obserwacje, dokłada rozmaite współzmienne, dzieli grupy podług płci), a w artykule opisuje wyłącznie tę wersję analizy, w której uzyskał $p = 0{,}041$, przedstawiając ją we wstępie jako hipotezę przewidzianą od początku. Jak nazywają się te praktyki?',
+        'Badacz analizuje zebrane dane na kilkanaście sposobów (wyklucza różne obserwacje, włącza rozmaite współzmienne, dzieli próby według płci), a w artykule opisuje wyłącznie tę wersję analizy, w której uzyskał $p = 0{,}041$, przedstawiając ją we wstępie jako hipotezę przewidzianą przed badaniem. Jak nazywają się te praktyki?',
       options: [
         'Replikacja konceptualna oraz metaanaliza PRISMA',
         'Wyławianie istotności (p-hacking) oraz HARKing (formułowanie hipotez po poznaniu wyników)',
         'Analiza czułości oraz raport rejestrowany',
-        ' Kontrbalansowanie oraz poprawka Bessela',
+        'Kontrbalansowanie oraz poprawka Bessela',
       ],
       correctIndex: 1,
       explanation:
-        'Wielokrotne elastyczne modyfikowanie analiz w celu przekroczenia progu $p < 0{,}05$ to p-hacking, a dopisywanie we wstępie hipotezy „pod uzyskany wynik” to HARKing — dwie główne wątpliwe praktyki badawcze (QRPs), którym zapobiega prerejestracja.',
+        'Wielokrotne, elastyczne modyfikowanie analiz w celu przekroczenia progu $p < 0{,}05$ to p-hacking, a formułowanie we wstępie hipotezy dostosowanej post hoc do uzyskanych wyników to HARKing — dwie główne wątpliwe praktyki badawcze (QRPs), którym zapobiega prerejestracja.',
     },
     {
       id: 'q-11-2',
@@ -405,7 +405,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       ],
       correctIndex: 0,
       explanation:
-        'Zwykła prerejestracja zamraża plan analiz z datownikiem, ale redakcja czasopisma nadal mogłaby odrzucić tekst z wynikiem nieistotnym. W Raporcie Rejestrowanym decyzja redakcyjna (In-Principle Acceptance) zapada na podstawie jakości teorii i metody jeszcze przed zebraniem danych.',
+        'Zwykła prerejestracja utrwala plan analiz ze znacznikiem czasu, ale redakcja czasopisma nadal mogłaby odrzucić tekst z wynikiem nieistotnym. W Raporcie Rejestrowanym decyzja redakcyjna (In-Principle Acceptance) zapada na podstawie jakości teorii i metody jeszcze przed zebraniem danych.',
     },
   ],
 

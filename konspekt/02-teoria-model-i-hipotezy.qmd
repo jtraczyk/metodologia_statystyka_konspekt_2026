@@ -90,7 +90,7 @@ Jak pisał Popper, nauka nie spoczywa na litej skale, lecz wznosi się na palach
 | Rodzaj błędu | Przykład wadliwego sformułowania | Diagnoza problemu i sposób naprawy |
 | :--- | :--- | :--- |
 | **Hipoteza zbyt ogólna** | *„Stres jest powiązany ze zdrowiem psychicznym.”* | Brak określenia rodzaju stresu, wskaźnika zdrowia psychicznego oraz charakteru relacji. |
-| **Hipoteza tautologiczna** | *„Osoby dobrze radzące sobie w testach poznawczych mają wysoki poziom zdolności poznawczych.”* | Twierdzenie prawdziwe z samej definicji użytych słów („masło maślane”) — nie wnosi wiedzy empirycznej i nie da się go obalić. |
+| **Hipoteza tautologiczna** | *„Osoby dobrze radzące sobie w testach poznawczych mają wysoki poziom zdolności poznawczych.”* | Twierdzenie prawdziwe z samej definicji użytych pojęć (błędne koło w definiowaniu) — nie wnosi wiedzy empirycznej i nie podlega falsyfikacji. |
 | **Pojęcia nieostre / wartościujące** | *„Ludzie, którzy są szczęśliwi, lepiej się uczą.”* | Potoczne terminy wymagają doprecyzowania konstruktów (np. satysfakcja z życia wg SWLS a średnia ocen akademickich). |
 | **Hipoteza niefalsyfikowalna lub nieetyczna** | *„Każde zachowanie wynika z ukrytego poczucia niższości”* / *„Wielomiesięczna izolacja wywołuje trwałą depresję u ludzi”*. | Pierwszej nie sposób obalić żadnym wynikiem; drugiej nie wolno testować eksperymentalnie ze względów etycznych. |
 
@@ -110,16 +110,16 @@ Klasyczny program badawczy Darleya i Latanégo (1968) nad **efektem widza** (ang
 ### Trzy najczęstsze pułapki interpretacyjne wokół $H_0$ i $H_1$
 1. **„Udowodniliśmy hipotezę zerową ($H_0$)”:** brak istotności statystycznej ($p \ge 0{,}05$) oznacza wyłącznie **brak wystarczających dowodów przeciwko $H_0$** w danej próbie (np. wskutek zbyt małej liczebności $N$), a nie dowód na to, że efekt wynosi dokładnie zero!
 2. **„Udowodniliśmy ostatecznie prawdziwość teorii”:** odrzucenie $H_0$ wspiera empirycznie hipotezę $H_1$, lecz ten sam wynik może być spójny z alternatywną teorią (jak w sporze między teorią dysonansu Festingera a teorią autopercepcji Bema).
-3. **Zmiana hipotezy bezkierunkowej na kierunkową po obejrzeniu danych:** jeśli przed badaniem nie sformułowano uzasadnionej teoretycznie hipotezy kierunkowej, przejście na test jednostronny tylko dlatego, że w teście dwustronnym wyszło $p = 0{,}08$ (aby uzyskać $p = 0{,}04$), jest niedopuszczalnym błędem *p-hackingu* podwajającym rzeczywiste ryzyko błędu I rodzaju!
+3. **Zmiana hipotezy bezkierunkowej na kierunkową po obejrzeniu danych:** jeśli przed badaniem nie sformułowano uzasadnionej teoretycznie hipotezy kierunkowej, przejście na test jednostronny wyłącznie dlatego, że w teście dwustronnym uzyskano $p = 0{,}08$ (w celu osiągnięcia $p = 0{,}04$), stanowi niedopuszczalną praktykę *p-hackingu* podwajającą rzeczywiste ryzyko błędu I rodzaju.
 :::
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
 - **Teoria** wyjaśnia *dlaczego* zjawisko zachodzi, **model** odwzorowuje *jak* powiązane są wybrane elementy, a **konstrukt** określa *co* (jaką abstrakcyjną cechę) badamy.
 - Według **kryterium demarkacji Poppera** twierdzenie jest naukowe tylko wtedy, gdy jest **falsyfikowalne** — da się wskazać potencjalny wynik empiryczny, który by je obalił.
 - Wnioskowanie statystyczne (NHST) to probabilistyczna wersja falsyfikacji: pytamy, jak prawdopodobne byłyby nasze dane (lub bardziej skrajne), gdyby w populacji prawdziwa była hipoteza zerowa $H_0$.
 - Poprawna hipoteza badawcza musi być sformułowana **przed zebraniem danych**, osadzona w teorii, nietautologiczna i jednoznacznie przełożona na poziom operacyjny.
 
-👉 *Praktyczne zadania z diagnozowania i poprawiania hipotez znajdziesz w arkuszu [`cwiczenia/02-formulowanie-i-korekta-hipotez.md`](../cwiczenia/02-formulowanie-i-korekta-hipotez.md).*
+*Praktyczne zadania z diagnozowania i poprawiania hipotez znajdują się w arkuszu [`cwiczenia/02-formulowanie-i-korekta-hipotez.md`](../cwiczenia/02-formulowanie-i-korekta-hipotez.md).*

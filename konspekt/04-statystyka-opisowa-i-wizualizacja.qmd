@@ -89,8 +89,8 @@ informuje, o ile odchyleń standardowych dany wynik leży powyżej ($z > 0$) lub
 
 - **Skośność ($\gamma_1$ w populacji, $g_1$ w próbie; ang. *skewness*):** miara asymetrii rozkładu.
   - **Skośność zerowa ($\gamma_1 = 0$):** rozkład symetryczny ($Mo = Me = M$).
-  - **Skośność dodatnia / prawostronna ($\gamma_1 > 0$, rozkład prawoskośny):** długi prawy ogon wysokich wyników „ciągnie” średnią w górę, układając miary w porządku **$Mo < Me < M$** (np. czasy reakcji, dochody).
-  - **Skośność ujemna / lewostronna ($\gamma_1 < 0$, rozkład lewoskośny):** długi lewy ogon niskich wyników obniża średnią, dając układ **$M < Me < Mo$** (np. wyniki bardzo łatwego testu z efektem sufitowym).
+  - **Skośność dodatnia / prawostronna ($\gamma_1 > 0$, rozkład prawoskośny):** długi prawy ogon wysokich wyników przesuwa średnią arytmetyczną w kierunku wyższych wartości, układając miary w porządku **$Mo < Me < M$** (np. czasy reakcji, dochody).
+  - **Skośność ujemna / lewostronna ($\gamma_1 < 0$, rozkład lewoskośny):** długi lewy ogon niskich wyników obniża średnią arytmetyczną, dając układ **$M < Me < Mo$** (np. wyniki bardzo łatwego testu z efektem sufitowym).
 - **Kurtoza nadwyżkowa ($\gamma_2$ w populacji, $g_2$ w próbie; ang. *excess kurtosis*):** miara koncentracji obserwacji wokół centrum oraz **grubości (ciężkości) ogonów rozkładu** — a więc skłonności do generowania wartości odstających — odniesiona do rozkładu normalnego ($\gamma_2 = 0$, **rozkład mezokurtyczny**).
   - **Rozkład leptokurtyczny ($\gamma_2 > 0$):** smukły, wysoki wierzchołek i **grube ogony** (częstsze wartości skrajne niż w rozkładzie Gaussa).
   - **Rozkład platykurtyczny ($\gamma_2 < 0$):** spłaszczony grzbiet i lekkie, cienkie ogony.
@@ -152,9 +152,9 @@ qqline(dane$wynik_testu_statystyka, col = "#e28b1f", lwd = 2)
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
 - Dobór statystyk opisowych jest dyktowany skalą pomiarową i symetrią rozkładu: dla rozkładów zbliżonych do normalnego raportujemy parę **$M$ i $SD$**, natomiast dla danych porządkowych, silnie skośnych lub z wartościami odstającymi — parę **$Me$ i $IQR$**.
-- W rozkładzie **prawoskośnym** długi prawy ogon ciągnie średnią w górę (**$Mo < Me < M$**); w **lewoskośnym** lewy ogon ciągnie średnią w dół (**$M < Me < Mo$**).
+- W rozkładzie **prawoskośnym** długi prawy ogon przesuwa średnią w kierunku wyższych wartości (**$Mo < Me < M$**); w **lewoskośnym** długi lewy ogon przesuwa ją w kierunku niższych wartości (**$M < Me < Mo$**).
 - Reguła trzech sigm w rozkładzie normalnym: $\mu \pm 1\sigma \approx 68{,}3\%$, $\mu \pm 1{,}96\sigma = 95{,}0\%$, $\mu \pm 3\sigma \approx 99{,}7\%$.
 - Sam wykres skrzynkowy ukrywa liczebność próby i wielomodalność — zawsze łącz go z wykresem wiolinowym (gęstością) oraz chmurą surowych punktów (*jitter*).

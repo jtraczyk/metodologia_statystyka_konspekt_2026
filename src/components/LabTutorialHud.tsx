@@ -115,7 +115,7 @@ export const LabTutorialHud: React.FC<LabTutorialHudProps> = ({
                         : 'text-slate-300 hover:text-white'
                     }`}
                   >
-                    Misja {idx + 1}: {d.id === 'lab-5-power' ? 'Moc statystyczna' : 'Test t Studenta'}
+                    Ścieżka {idx + 1}: {d.id === 'lab-5-power' ? 'Moc statystyczna' : 'Test t Studenta'}
                   </button>
                 );
               })}
@@ -217,7 +217,7 @@ export const LabTutorialHud: React.FC<LabTutorialHudProps> = ({
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] text-[11px] font-bold transition-colors cursor-pointer"
                   >
                     <Zap className="w-3 h-3 text-[#e28b1f]" />
-                    <span>Przywróć układ kroku</span>
+                    <span>Przywróć ustawienia etapu</span>
                   </button>
                 </div>
               )}
@@ -227,7 +227,7 @@ export const LabTutorialHud: React.FC<LabTutorialHudProps> = ({
               <div>
                 <div className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#1f5e54] mb-1">
                   <Lightbulb className="w-3.5 h-3.5 text-[#2a7b6f]" />
-                  <span>Co zaobserwować na wykresie poniżej?</span>
+                  <span>Kluczowa obserwacja na wykresie</span>
                 </div>
                 <p className="text-xs text-[#15453d] leading-relaxed">
                   <RichTutorialText text={currentStep.observation} />

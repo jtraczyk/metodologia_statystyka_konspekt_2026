@@ -8,7 +8,7 @@ Wiarygodność wniosków z badania psychologicznego spoczywa na dwóch filarach 
 
 Klasyczna metafora tarczy strzeleckiej trafnie oddaje różnicę między obydwoma pojęciami:
 - **Rzetelność (ang. *reliability*)** odpowiada na pytanie: *jak precyzyjnie, spójnie i z jak małym błędem losowym mierzymy daną cechę?* (czy przestrzeliny skupiają się ciasno w jednym miejscu tarczy).
-- **Trafność (ang. *validity*)** odpowiada na pytanie: *czy nasze narzędzie i plan badawczy rzeczywiście mierzą i badają ten konstrukt oraz tę zależność, o których chcemy wnioskować?* (czy środek skupienia trafia w dziesiątkę).
+- **Trafność (ang. *validity*)** odpowiada na pytanie: *czy nasze narzędzie i plan badawczy rzeczywiście mierzą i badają ten konstrukt oraz tę zależność, o których chcemy wnioskować?* (czy środek skupienia trafia w środek tarczy).
 
 ::: {.callout-note}
 ### Przykład psychometryczny: Cztery warianty pomiaru impulsywności
@@ -18,7 +18,7 @@ Załóżmy, że tworzymy pozycję kwestionariuszową mającą mierzyć **impulsy
 3. **Pomiar rzetelny, lecz nietrafny:** *„Często zapominam, gdzie odłożyłem klucze”* — badani odpowiadają na to pytanie bardzo powtarzalnie (wysoka stabilność), ale mierzy ono nieuwagę lub pamięć prospektywną, a nie impulsywność!
 4. **Pomiar nietrafny i nierzetelny:** *„Czasem nie planuję posiłków i jem nocą niezdrowe przekąski, co czyni mnie osobą nieodpowiedzialną”* — pytanie wieloczłonowe i wartościujące, mieszające nawyki żywieniowe z samooceną moralną.
 
-**Zasada naczelna:** rzetelność jest **warunkiem koniecznym, lecz niewystarczającym** dla trafności. Pomiar obarczony gigantycznym szumem losowym nie może być trafny, natomiast pomiar bardzo precyzyjny (np. pomiar obwodu czaszki taśmą krawiecką z dokładnością do milimetra) może być całkowicie nietrafny jako wskaźnik inteligencji.
+**Zasada naczelna:** rzetelność jest **warunkiem koniecznym, lecz niewystarczającym** dla trafności. Pomiar obarczony dużym błędem losowym nie może być trafny, natomiast pomiar bardzo precyzyjny (np. pomiar obwodu czaszki taśmą krawiecką z dokładnością do milimetra) może być całkowicie nietrafny jako wskaźnik inteligencji.
 :::
 
 ---
@@ -35,15 +35,15 @@ Określa stopień pewności, że zaobserwowana zmiana zmiennej zależnej wynika 
 
 Główne **zagrożenia dla trafności wewnętrznej** to:
 - **Zmienne zakłócające (ang. *confounding variables*):** np. prowadzenie zajęć w grupie eksperymentalnej rano, a w grupie kontrolnej późnym wieczorem (pora dnia staje się zmienną zakłócającą).
-- **Błąd selekcji (ang. *selection bias*):** nielosowy dobór do warunków sprawiający, że grupy różnią się już na starcie (np. badanie wpływu gier na agresję na osobach, które same zgłosiły się do grupy grającej w strzelanki).
-- **Historia i dojrzewanie:** zewnętrzne wydarzenia zachodzące między pretestem a posttestem lub naturalne zmiany rozwojowe/zmęczenie uczestników.
-- **Tendencyjna utrata osób badanych (ang. *differential attrition*):** nierównomierne wykruszanie się badanych z porównywanych warunków (np. z wymagającego lub nudnego warunku kontrolnego rezygnują osoby najmniej zmotywowane, sztucznie zmieniając średnią końcową grupy!).
+- **Błąd selekcji (ang. *selection bias*):** nielosowy dobór do warunków sprawiający, że grupy różnią się już w punkcie wyjścia (np. badanie wpływu gier na agresję na osobach, które same zgłosiły się do grupy grającej w gry akcji zawierające przemoc).
+- **Historia i dojrzewanie:** zewnętrzne wydarzenia zachodzące między pretestem a posttestem lub naturalne zmiany rozwojowe i zmęczenie uczestników.
+- **Tendencyjna utrata osób badanych (ang. *differential attrition*):** nierównomierna rezygnacja uczestników z porównywanych warunków (np. z wymagającego lub monotonnego warunku kontrolnego rezygnują osoby najmniej zmotywowane, zniekształcając średnią końcową grupy).
 - **Wielokrotne testowanie i instrumentacja:** efekt wprawy w ponownym rozwiązywaniu tego samego testu lub zmiana kalibracji narzędzia / sędziów w trakcie badania.
 - **Regresja do średniej (ang. *regression toward the mean*):** czysto statystyczne zjawisko polegające na tym, że osoby wyselekcjonowane ze względu na skrajny wynik w pierwszym pomiarze (np. najwyższy poziom lęku) w kolejnym pomiarze — wskutek losowego błędu pomiaru — uzyskują przeciętnie wyniki bliższe średniej populacyjnej, nawet gdy interwencja w ogóle nie działa!
 
 ### 3. Trafność zewnętrzna i ekologiczna (ang. *external & ecological validity*)
 - **Trafność zewnętrzna:** określa, jak dalece wyniki badania można uogólnić poza konkretną próbę osób, miejsce i czas przeprowadzenia badania. Zagrażają jej m.in. **niereprezentatywne próby** — np. wnioskowanie o uniwersalnej naturze człowieka wyłącznie na podstawie studentów psychologii z krajów **WEIRD** (ang. *Western, Educated, Industrialized, Rich, Democratic*), badanie zdolności numerycznych Polaków na studentach logiki czy prowadzenie badania nad lękiem egzystencjalnym bezpośrednio po głośnej katastrofie narodowej.
-- **Trafność ekologiczna:** stopień, w jakim zadania, bodźce i warunki eksperymentalne przypominają naturalne środowisko, w którym badane procesy zachodzą na co dzień (np. czytanie sztucznych zgitek sylab na nieruchomym podbródku okulografu wobec naturalnego czytania tekstu). Niską trafność zewnętrzną zdradzają m.in. słaba replikowalność w innych populacjach, silna heterogeniczność w metaanalizach oraz brak mocy predykcyjnej wobec realnych zachowań życiowych.
+- **Trafność ekologiczna:** stopień, w jakim zadania, bodźce i warunki eksperymentalne przypominają naturalne środowisko, w którym badane procesy zachodzą na co dzień (np. czytanie sztucznych, bezsensownych zbitek sylab przy unieruchomieniu głowy na podpórce okulografu wobec naturalnego czytania tekstu). Niską trafność zewnętrzną zdradzają m.in. słaba replikowalność w innych populacjach, silna heterogeniczność w metaanalizach oraz brak mocy predykcyjnej wobec realnych zachowań życiowych.
 
 ---
 
@@ -55,13 +55,13 @@ Aby zmaksymalizować trafność wewnętrzną i zewnętrzną, badacz dysponuje ze
 
 | Procedura randomizacji | Mechanizm działania | Zalety i ograniczenia |
 | :--- | :--- | :--- |
-| **Randomizacja prosta** *(ang. simple randomization)* | Każda osoba ma niezależnie jednakowe prawdopodobieństwo trafienia do każdego warunku (np. rzut monetą dla każdego uczestnika). | Maksymalna prostota, lecz w małych próbach może przypadkowo wygenerować nierównoliczne grupy (np. 12 osób w grupie A i 28 w grupie B). |
+| **Randomizacja prosta** *(ang. simple randomization)* | Każda osoba ma niezależnie jednakowe prawdopodobieństwo przydziału do każdego warunku (np. rzut monetą dla każdego uczestnika). | Maksymalna prostota, lecz w małych próbach może przypadkowo wygenerować nierównoliczne grupy (np. 12 osób w grupie A i 28 w grupie B). |
 | **Randomizacja blokowa** *(ang. block randomization)* | Uczestników losuje się wewnątrz małych bloków permutacyjnych (np. dla 3 warunków A, B, C w blokach 3-osobowych: `ABC`, `ACB`, `BAC`, `BCA`, `CAB`, `CBA`). | **Gwarantuje idealnie równoliczne grupy** na każdym etapie rekrutacji; wymaga zaplanowania rozmiaru bloków przed badaniem. |
 | **Dobór wiązany (dopasowanie parami)** *(ang. matched-pair design)* | Najpierw mierzymy kluczową zmienną uboczną (np. wiek w badaniu wpływu kofeiny na czas reakcji), łączymy badanych w pary o tym samym wieku (np. dwóch 20-latków, dwóch 45-latków), a potem losowo rozdzielamy parę między kofeinę a placebo. | Zapewnia pełne zrównoważenie grup w małych próbach pod względem wybranej cechy, lecz wstępny pomiar może niekiedy uwrażliwiać badanych. |
 | **Randomizacja adaptacyjna** *(ang. covariate-adaptive randomization)* | Algorytm komputerowy dynamicznie koryguje prawdopodobieństwo przydziału kolejnej osoby na podstawie rozkładu współzmiennych u już zrekrutowanych uczestników. | Równoważy jednocześnie wiele współzmiennych, ale wymaga złożonego algorytmu i odpowiednich korekt w analizie statystycznej. |
 
 ### Pozostałe techniki kontroli eksperymentalnej
-- **Procedura zaślepienia (ang. *blinding*):** w **pojedynczo ślepej próbie** uczestnik nie wie, do którego warunku trafił (eliminacja oczekiwań osoby badanej i wskazówek popytowych, ang. *demand characteristics*); w **podwójnie ślepej próbie** informacji tej nie posiada również osoba prowadząca badanie i oceniająca wyniki (eliminacja **efektu oczekiwań eksperymentatora**, tzw. efektu Rosenthala).
+- **Procedura zaślepienia (ang. *blinding*):** w **pojedynczo ślepej próbie** uczestnik nie wie, do którego warunku został przydzielony (eliminacja oczekiwań osoby badanej oraz cech sytuacji sugerujących hipotezę badacza, ang. *demand characteristics*); w **podwójnie ślepej próbie** informacji tej nie posiada również osoba prowadząca badanie i oceniająca wyniki (eliminacja **efektu oczekiwań eksperymentatora**, tzw. efektu Rosenthala).
 - **Placebo i aktywne grupy kontrolne:** np. podawanie napoju bezkofeinowego o identycznym smaku i zapachu jak kawa z kofeiną.
 - **Równoważenie kolejności (kontrbalansowanie, ang. *counterbalancing*):** w planach wewnątrzgrupowych zmiana kolejności prezentacji warunków lub bodźców (np. połowa badanych wykonuje najpierw zadanie A, potem B; druga połowa najpierw B, potem A), co neutralizuje efekty wprawy i zmęczenia.
 - **Standaryzacja procedury oraz replikacje zróżnicowane** (w terenie, na próbach reprezentatywnych i przy użyciu różnych operacjonalizacji).
@@ -83,12 +83,12 @@ W klasycznej teorii testów każdy zaobserwowany wynik ($X$) składa się z wyni
 ### Pułapka kliniczna i edukacyjna: Regresja do średniej jako iluzja „skutecznej terapii”
 Załóżmy, że spośród $500$ studentów wybieramy $30$ osób, które uzyskały **najwyższy wynik lęku** w październikowym pomiarze przesiewowym, i zapraszamy je na warsztat relaksacyjny (bez grupy kontrolnej!). W listopadzie mierzymy lęk ponownie i obserwujemy istotny spadek średniej ($p < 0{,}01$). Czy dowodzi to skuteczności warsztatu? **Nie!**
 
-Ponieważ każdy pomiar zawiera składnik losowy ($X = T + E$), do grupy o skrajnie wysokich wynikach w październiku trafiły nieproporcjonalnie często osoby, które akurat tego dnia miały pechowy, zawyżony błąd pomiaru ($E > 0$, np. nieprzespaną noc). W drugim pomiarze składnik losowy oscyluje ponownie wokół zera, przez co średnia tej wyselekcjonowanej grupy **automatycznie przesuwa się w stronę średniej ogólnej** (**regresja do średniej**). Jedynym sposobem oddzielenia prawdziwego efektu terapii od regresji do średniej jest wylosowanie połowy osób z wysokim wynikiem do **grupy kontrolnej**!
+Ponieważ każdy pomiar zawiera składnik losowy ($X = T + E$), do grupy o skrajnie wysokich wynikach w październiku trafiły nieproporcjonalnie często osoby, u których w dniu pomiaru wystąpił przypadkowy, dodatni błąd pomiaru ($E > 0$, np. wskutek nieprzespanej nocy). W drugim pomiarze składnik losowy oscyluje ponownie wokół zera, przez co średnia tej wyselekcjonowanej grupy **automatycznie przesuwa się w stronę średniej ogólnej** (**regresja do średniej**). Jedynym sposobem oddzielenia prawdziwego efektu terapii od regresji do średniej jest losowe przydzielenie połowy osób z wysokim wynikiem do **grupy kontrolnej**.
 :::
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
 - **Rzetelność** (mały błąd losowy) jest warunkiem koniecznym, lecz **niewystarczającym** dla **trafności** (mierzenia właściwego konstruktu).
 - Cztery filary trafności badania: **teoretyczna** (*czy operacjonalizacja trafia w konstrukt?*), **wewnętrzna** (*czy zmiana ZZ wynika wyłącznie z manipulacji ZN?*), **zewnętrzna** (*czy wynik uogólnia się poza próbę WEIRD?*) oraz **ekologiczna** (*czy warunki przypominają życie codzienne?*).

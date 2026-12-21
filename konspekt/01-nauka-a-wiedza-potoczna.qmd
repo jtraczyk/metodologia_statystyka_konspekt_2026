@@ -37,7 +37,7 @@ Niektóre intuicje potoczne trafnie uchwytują wycinek rzeczywistości, inne są
 
 Konieczność stosowania sformalizowanej metody naukowej wynika bezpośrednio z ograniczeń ludzkiego przetwarzania informacji:
 
-- **Złudzenie pewności wstecznej (ang. *hindsight bias*):** tendencja do postrzegania zdarzeń przeszłych — gdy znamy już ich wynik — jako oczywistych i łatwych do przewidzenia (*„Od początku wiedziałem, że tak wyjdzie”*). Po zapoznaniu się z rezultatem eksperymentu studenci i laicy uznają go za intuicyjny niezależnie od tego, w którą stronę wskazują wyniki, co fałszywie utwierdza w przekonaniu, że metodologia nie jest potrzebna.
+- **Złudzenie pewności wstecznej (ang. *hindsight bias*):** tendencja do postrzegania zdarzeń przeszłych — gdy znamy już ich wynik — jako oczywistych i łatwych do przewidzenia (*„Od początku było wiadomo, że taki będzie rezultat”*). Po zapoznaniu się z rezultatem eksperymentu badani uznają go za intuicyjny niezależnie od tego, w którą stronę wskazują wyniki, co fałszywie utwierdza w przekonaniu, że metodologia nie jest potrzebna.
 - **Efekt potwierdzenia (ang. *confirmation bias*):** selektywne poszukiwanie, interpretowanie i zapamiętywanie informacji zgodnych z własną hipotezą przy jednoczesnym lekceważeniu lub racjonalizowaniu przypadków sprzecznych. Procedury metodologiczne (takie jak losowy przydział do warunków badawczych, podwójnie ślepa próba czy prerejestracja planu analizy) pełnią funkcję zinstytucjonalizowanej ochrony przed tym błędem.
 - **Błąd przeżywalności (ang. *survivorship bias*) i dostępności (ang. *availability heuristic*):** wyciąganie wniosków wyłącznie na podstawie przypadków widocznych, medialnych lub takich, które „przetrwały” selekcję (np. wnioskowanie o skuteczności alternatywnej metody terapii na podstawie trzech entuzjastycznych relacji ozdrowieńców przy całkowitym braku danych o osobach, którym stan się pogorszył).
 
@@ -67,7 +67,7 @@ W oryginalnym randomizowanym badaniu kontrolowanym Solbrig i współpracowników
 
 ## Weryfikacja empiryczna: fakty naukowe kontra mity i pseudonauka
 
-Konfrontacja przekonań potocznych i komercyjnych obietnic z rygorystycznymi badaniami ujawnia, jak często intuicja prowadzi na manowce:
+Konfrontacja przekonań potocznych i komercyjnych obietnic z rygorystycznymi badaniami ujawnia, jak często intuicja prowadzi do błędnych wniosków:
 
 ### Klasyczne mity w psychologii społecznej i poznawczej
 - **Atrakcyjność interpersonalna — podobieństwo czy komplementarność?** Wbrew powiedzeniu *„przeciwieństwa się przyciągają”*, badania (m.in. Byrne, 1971) dowodzą silnego **efektu podobieństwa**: zbieżność postaw i wartości działa nagradzająco i zwiększa atrakcyjność interpersonalną.
@@ -90,7 +90,7 @@ W praktyce psychologicznej szczególnie groźne są metody przybierające pozory
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
 - Wiedza naukowa odróżnia się od wiedzy potocznej **intersubiektywną komunikowalnością**, **intersubiektywną kontrolowalnością (replikowalnością)** oraz **samokorekcyjnością**.
 - Procedury metodologiczne nie są biurokratycznym wymogiem, lecz tarczą chroniącą badacza przed jego własnym **efektem potwierdzenia** i **złudzeniem pewności wstecznej**.

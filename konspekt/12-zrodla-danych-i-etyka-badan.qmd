@@ -1,6 +1,6 @@
 # Źródła danych psychologicznych, współczesne metody badawcze i etyka badań
 
-Ostatni moduł kursu spina warsztat metodologiczny z dwiema kluczowymi perspektywami współczesnego psychologa: **bogactwem źródeł danych** (od protokołów jakościowych i neuroobrazowania aż po duże modele językowe) oraz **standardami etycznymi i rzetelnością pisarstwa naukowego**, bez których żadne technicznie sprawne badanie nie jest dopuszczalne.
+Ostatni moduł kursu łączy warsztat metodologiczny z dwiema kluczowymi perspektywami współczesnego psychologa: **bogactwem źródeł danych** (od protokołów jakościowych i neuroobrazowania aż po duże modele językowe) oraz **standardami etycznymi i rzetelnością pisarstwa naukowego**, bez których żadne technicznie sprawne badanie nie jest dopuszczalne.
 
 ---
 
@@ -18,7 +18,7 @@ Dobór metody gromadzenia danych powinien zawsze wynikać z charakteru pytania b
 - **Obrazowanie funkcjonalne (fMRI) i elektroencefalografia (EEG):** fMRI rejestruje zmiany utlenowania krwi (sygnał BOLD) o wysokiej rozdzielczości przestrzennej (np. silniejsza odpowiedź obszarów wyobrażeniowych i emocjonalnych podczas wizualizowania sytuacji ryzykownych vs bezpiecznych; Zaleskiewicz, Traczyk i in., 2023), natomiast EEG oraz wskaźniki autonomiczne (HR, EDA, okulografia) zapewniają milisekundową rozdzielczość czasową procesów uwagi i percepcji (np. Marini i in., 2019).
 
 ### 3. Analiza danych zastanych, symulacje, *Big Data* i duże modele językowe (LLM)
-- **Analiza danych zastanych (wtórnych, archiwalnych):** wykorzystanie rejestrów publicznych do weryfikacji hipotez behawioralnych. W słynnym badaniu Gerd Gigerenzer (2006) przeanalizował statystyki transportowe USA po zamachach z 11 września 2001 r.: lęk przed lotnictwem skłonił miliony Amerykanów do przesiadki z samolotów do samochodów, co w ciągu kolejnych 12 miesięcy doprowadziło do około $1500$ nadmiarowych śmiertelnych ofiar wypadków drogowych!
+- **Analiza danych zastanych (wtórnych, archiwalnych):** wykorzystanie rejestrów publicznych do weryfikacji hipotez behawioralnych. W znanym badaniu Gerd Gigerenzer (2006) przeanalizował statystyki transportowe USA po zamachach z 11 września 2001 r.: lęk przed lotnictwem skłonił miliony Amerykanów do rezygnacji z podróży lotniczych na rzecz transportu samochodowego, co w ciągu kolejnych 12 miesięcy doprowadziło do około $1500$ nadmiarowych śmiertelnych ofiar wypadków drogowych.
 - **Badania symulacyjne i modelowanie obliczeniowe:** formalne testowanie konsekwencji algorytmów poznawczych w tysiącach wirtualnych środowisk (np. wykazanie, kiedy powtarzające się pozornie suboptymalne reguły wyboru prowadzą w długim horyzoncie do lepszych decyzji; Mondal, Lenda i Traczyk, 2025).
 - **Ślady cyfrowe (*Big Data*) i uczenie maszynowe (ang. *machine learning*):** modele uczone na próbie treningowej i weryfikowane na niezależnej próbie testowej (predykcyjnej) — np. trafne przewidywanie cech Wielkiej Piątki i inteligencji na podstawie śladów aktywności na Facebooku u $58\,000$ osób (Kosinski, Stillwell i Graepel, 2013) lub przewidywanie potocznej percepcji ciężkości chorób z opisów medycznych za pomocą osadzeń językowych (Aka i Bhatia, 2022).
 - **Duże modele językowe (ang. *Large Language Models*, LLM) w psychologii:** dynamicznie rozwijający się obszar obejmujący m.in.: **(a)** zautomatyzowaną, wielojęzyczną analizę tekstu psychologicznego (emocji, sentymentu, fundamentów moralnych w 12 językach; Rathje i in., 2024), **(b)** klasyfikację dziesiątek strategii decyzyjnych ze swobodnych raportów słownych z trafnością powyżej $96\%$ (Fuławka, Hertwig i Wulff, 2026), **(c)** budowę ogólnych modeli poznawczych przewidujących ludzkie wybory w eksperymentach (model CENTAUR; Binz i in., 2025; por. Frank i Goodman, 2026), **(d)** porządkowanie skal psychometrycznych i wstępne generowanie pozycji testowych (Wulff i Mata, 2025), **(e)** symulacje wieloagentowe dynamiki społecznej (Grossmann i in., 2023) oraz ostrożne pilotaże na próbach syntetycznych (ang. *silicon samples*; Dillion i in., 2023), a także **(f)** randomizowane badania kliniczne nad spersonalizowanym dialogiem redukującym wiarę w teorie spiskowe (Costello i in., 2024) i wspomagającym redukcję objawów lękowo-depresyjnych (Heinz i in., 2025).
@@ -36,7 +36,7 @@ Prowadzenie badań z udziałem ludzi i zwierząt nakłada na badacza bezwzględn
 - **Badania Harry’ego Harlowa na makakach rezusach (lata 50.–70. XX w.):** eksperymenty z „drucianą” i „pluszową” matką obaliły redukcjonistyczne poglądy behawioryzmu, wykazując kluczową rolę komfortu dotyku i bezpiecznej bazy w rozwoju przywiązania, jednak późniejsze wielomiesięczne zamykanie młodych małp w komorach całkowitej izolacji (tzw. „studnia rozpaczy”; McKinney, Suomi i Harlow, 1972) prowadziło do nieodwracalnego wyniszczenia psychicznego zwierząt i stało się impulsem do rygorystycznych regulacji bioetycznych.
 - **Eksperyment Stanleya Milgrama nad posłuszeństwem autorytetowi (1963/1964):** choć w ankietach następczych Milgrama $84\%$ uczestników deklarowało zadowolenie z udziału w badaniu, w trakcie samej procedury badani doświadczali skrajnego stresu (drżenia rąk, napadów nerwowego śmiechu), a komunikaty eksperymentatora (*„Nie ma pan innego wyboru, musi pan kontynuować”*) wprost odbierały uczestnikom poczucie prawa do przerwania udziału.
 - **Stanfordzki eksperyment więzienny Philipa Zimbardo (1971):** badacz przyjął podwójną rolę kierownika projektu i „nadzorcy więzienia”, tracąc bezstronność potrzebną do szybkiego przerwania badania w obliczu cierpienia badanych. Co więcej, późniejsze badanie Carnahana i McFarlanda (2007) ujawniło istotny problem etyczno-metodologiczny — **błąd autoselekcji**: ogłoszenie prasowe zapraszające na „badanie życia więziennego” przyciągało ochotników o istotnie wyższym nasileniu agresywności, autorytaryzmu, makiawelizmu i narcyzmu oraz niższej empatii niż identyczne ogłoszenie bez słowa „więzienie”.
-- **Eksperyment nad zarażaniem emocjonalnym na Facebooku (Kramer, Guillory i Hancock, 2014):** badacze zmanipulowali algorytm tablicy wiadomości u prawie $700\,000$ użytkowników, ograniczając wyświetlanie wpisów pozytywnych lub negatywnych bez uzyskania **świadomej zgody** na udział w badaniu eksperymentalnym (opierając się wyłącznie na drobnym druku ogólnego regulaminu serwisu).
+- **Eksperyment nad zarażaniem emocjonalnym na Facebooku (Kramer, Guillory i Hancock, 2014):** badacze zmanipulowali algorytm tablicy wiadomości u prawie $700\,000$ użytkowników, ograniczając wyświetlanie wpisów pozytywnych lub negatywnych bez uzyskania **świadomej zgody** na udział w badaniu eksperymentalnym (powołując się wyłącznie na ogólne postanowienia regulaminu serwisu).
 - **Badania z udziałem dzieci i grup szczególnie wrażliwych (np. Bandura, Ross i Ross, 1961):** w eksperymencie z lalką Bobo ekspozycja dzieci w wieku 3–6 lat na agresywnego modela dorosłego (połączona z fazą łagodnej frustracji odebraniem atrakcyjnych zabawek) wymagała szczególnej troski o wygaszenie pobudzenia po badaniu; współcześnie badania z udziałem małoletnich wymagają świadomej zgody opiekuna prawnego **oraz** dostosowanej do wieku zgody (asentu) samego dziecka.
 
 ---
@@ -44,7 +44,7 @@ Prowadzenie badań z udziałem ludzi i zwierząt nakłada na badacza bezwzględn
 ## Obowiązki etyczne badacza na trzech etapach projektu
 
 ### 1. Przed rozpoczęciem badania
-- Bilans korzyści poznawczych i potencjalnych zagrożeń (**zasada minimalnego ryzyka**), zaprojektowanie badania o odpowiedniej trafności i mocy statystycznej (badanie źle zaprojektowane, z którego nie da się wyciągnąć wniosków, jest nieetyczne, bo marnuje czas uczestników!).
+- Bilans korzyści poznawczych i potencjalnych zagrożeń (**zasada minimalnego ryzyka**), zaprojektowanie badania o odpowiedniej trafności i mocy statystycznej (badanie źle zaprojektowane, z którego nie można wyciągnąć wiarygodnych wniosków, jest również wątpliwe etycznie, gdyż niepotrzebnie obciąża czas i zasoby uczestników).
 - Uzyskanie pozytywnej opinii niezależnej **Komisji ds. Etyki Badań Naukowych**.
 
 ### 2. W trakcie badania
@@ -61,20 +61,20 @@ Prowadzenie badań z udziałem ludzi i zwierząt nakłada na badacza bezwzględn
 
 ---
 
-## Rzetelność pisarstwa naukowego: czym jest plagiat i jak go unikać?
+## Rzetelność pisarstwa naukowego: czym jest plagiat i jak mu zapobiegać?
 
 **Plagiat** to przywłaszczenie cudzego utworu, fragmentu tekstu, struktury wywodu lub idei bez prawidłowego wskazania pierwotnego autora i źródła. Nawet nieumyślne błędy warsztatowe mogą nosić znamiona plagiatu. Prześledźmy to na klasycznej definicji stresu Jana Strelaua (1998, s. 389):
 
 | Sposób zapisu w pracy studenckiej | Ocena warsztatowa i etyczna |
 | :--- | :--- |
-| **1.** Dosłowne wklejenie definicji do własnego zdania bez cudzysłowu i bez przypisu. | ❌ **Jawny plagiat dosłowny.** |
-| **2.** Podmiana pojedynczych słów na synonimy (np. *„wrogość”* $\rightarrow$ *„smutek”*, *„określane”* $\rightarrow$ *„rozumiane”*) bez cudzysłowu i bez powołania źródła. | ❌ **Plagiat mozaikowy (pozorna parafraza).** |
-| **3.** Ujęcie tekstu w cudzysłów, lecz bez podania autora, roku i numeru strony (lub podanie wtórnej strony internetowej typu *Wikipedia* zamiast oryginalnego autora). | ❌ **Nierzetelne cytowanie / brak atrybucji pierwotnego źródła.** |
-| **4. Cytat dosłowny wg APA 7:** ujęcie dokładnego brzmienia słów w cudzysłów oraz podanie nazwiska autora, roku wydania i **dokładnego numeru strony**: *(Strelau, 1998, s. 389)*. | ✅ **Poprawny cytat dosłowny** *(stosowany oszczędnie, gdy kluczowe jest dokładne brzmienie definicji).* |
-| **5. Rzetelna parafraza naukowa wg APA 7:** samodzielne ujęcie sensu koncepcji **własnymi słowami i własną składnią** z wyraźnym powołaniem autora i roku, np.: *Celem projektu jest pomiar stresu, rozumianego za Strelauem (1998) jako stan silnych emocji negatywnych powiązany z pobudzeniem fizjologicznym i biochemicznym przekraczającym poziom spoczynkowy.* | ✅ **Wzorcowa parafraza akademicka** *(podstawowa i preferowana forma pisania prac naukowych w psychologii).* |
+| **1.** Dosłowne wklejenie definicji do własnego zdania bez cudzysłowu i bez przypisu. | **✗ Jawny plagiat dosłowny.** |
+| **2.** Podmiana pojedynczych słów na synonimy (np. *„wrogość”* $\rightarrow$ *„smutek”*, *„określane”* $\rightarrow$ *„rozumiane”*) bez cudzysłowu i bez powołania źródła. | **✗ Plagiat mozaikowy (pozorna parafraza).** |
+| **3.** Ujęcie tekstu w cudzysłów, lecz bez podania autora, roku i numeru strony (lub podanie wtórnej strony internetowej typu *Wikipedia* zamiast oryginalnego autora). | **✗ Nierzetelne cytowanie / brak atrybucji pierwotnego źródła.** |
+| **4. Cytat dosłowny wg APA 7:** ujęcie dokładnego brzmienia słów w cudzysłów oraz podanie nazwiska autora, roku wydania i **dokładnego numeru strony**: *(Strelau, 1998, s. 389)*. | **✓ Poprawny cytat dosłowny** *(stosowany oszczędnie, gdy kluczowe jest dokładne brzmienie definicji).* |
+| **5. Rzetelna parafraza naukowa wg APA 7:** samodzielne ujęcie sensu koncepcji **własnymi słowami i własną składnią** z wyraźnym powołaniem autora i roku, np.: *Celem projektu jest pomiar stresu, rozumianego za Strelauem (1998) jako stan silnych emocji negatywnych powiązany z pobudzeniem fizjologicznym i biochemicznym przekraczającym poziom spoczynkowy.* | **✓ Wzorcowa parafraza akademicka** *(podstawowa i preferowana forma pisania prac naukowych w psychologii).* |
 
 ::: {.callout-tip}
-### Checklista etyczna przed uruchomieniem badania studenckiego lub pracy dyplomowej
+### Lista kontrolna zasad etycznych przed uruchomieniem badania studenckiego lub pracy dyplomowej
 Zanim rozpoczniesz zbieranie danych od pierwszej osoby badanej, upewnij się, że na każde z poniższych pytań możesz odpowiedzieć **TAK**:
 1. Czy projekt uzyskał akceptację opiekuna naukowego oraz właściwej **Komisji ds. Etyki Badań Naukowych**?
 2. Czy formularz **świadomej zgody** napisany jest przystępnym językiem i wyraźnie informuje o możliwości przerwania badania w dowolnej chwili bez żadnych konsekwencji?
@@ -84,11 +84,11 @@ Zanim rozpoczniesz zbieranie danych od pierwszej osoby badanej, upewnij się, ż
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
 - Metody jakościowe (wywiady, protokoły myślenia na głos), psychofizjologiczne/neuroobrazowe (EEG, fMRI, DTI), archiwalne oraz obliczeniowe (*Big Data*, modele LLM) są wobec siebie **komplementarne** — wybór narzędzia wynika z pytania badawczego.
 - Badanie obarczone rażącymi błędami metodologicznymi lub niewystarczającą mocą jest również **wątpliwe etycznie**, ponieważ niepotrzebnie angażuje czas i zasoby osób badanych.
 - Po każdym badaniu z elementem decepcji obowiązkowa jest **procedura odkłamania (sesja wyjaśniająca)**, a udostępniane publicznie otwarte dane muszą zapewniać pełną **anonimowość**.
 - Podmiana pojedynczych słów na synonimy przy zachowaniu cudzej składni to **plagiat mozaikowy** — standardem pisarstwa naukowego jest samodzielna parafraza z powołaniem pierwotnego źródła wg APA 7.
 
-👉 *Przećwicz ocenę przypadków etycznych oraz rozpoznawanie plagiatu i parafrazowanie w arkuszu [`cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md`](../cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md).*
+*Ocenę przypadków etycznych oraz rozpoznawanie plagiatu i parafrazowanie można przećwiczyć w arkuszu [`cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md`](../cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md).*

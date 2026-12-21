@@ -419,7 +419,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
           <div className="pl-7 pr-2 py-1.5 space-y-0.5 bg-[#fafbfc] border-l-2 border-[#dfe5e8] ml-4 my-1">
             {ch.subsections.map((sub) => {
               const isStepSub = sub.title.startsWith('↳');
-              const isTutorialSub = sub.title.startsWith('🎮');
+              const isTutorialSub = sub.title.startsWith('Samouczek:');
               const isSubActive = activeSubId === sub.id;
               return (
                 <button
@@ -460,7 +460,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                 ·
               </span>
               <h2 className="font-bold text-[#344b57] text-sm sm:text-base tracking-tight truncate">
-                Podręcznik, ćwiczenia z rozwiązaniami, ściągawka APA 7 i zbiory CSV
+                Podręcznik, ćwiczenia z rozwiązaniami, kompendium APA 7 i zbiory CSV
               </h2>
             </div>
 
@@ -487,10 +487,10 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                     ? 'bg-[#344b57] text-white border-[#253640]'
                     : 'bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92]'
                 }`}
-                title="Otwórz ściągawkę doboru testu statystycznego i raportowania APA 7"
+                title="Otwórz kompendium doboru testu statystycznego i raportowania APA 7"
               >
                 <BookMarked className="w-3.5 h-3.5 text-[#e28b1f]" />
-                <span>Ściągawka APA 7</span>
+                <span>Kompendium APA 7</span>
               </button>
 
               <a
@@ -545,7 +545,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                   : 'bg-[#fef5e7] text-[#9a5508] border-[#f4cc92]'
               }`}
             >
-              Ściągawka APA 7
+              Kompendium APA 7
             </button>
             <button
               type="button"
@@ -894,7 +894,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                     {activeChapter.subsections.length > 0 && (
                       <div className="flex sm:flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-[#f4f6f7] overflow-x-auto no-scrollbar pb-0.5">
                         <span className="text-[11px] font-semibold text-[#6d7b83] mr-1 shrink-0">
-                          Skocz do:
+                          Przejdź do sekcji:
                         </span>
                         {activeChapter.subsections
                           .filter((s) => !s.title.startsWith('↳'))

@@ -2,7 +2,7 @@
 
 **Autor:** dr hab. Jakub Traczyk, prof. USWPS · [Centrum Badań nad Wspieraniem Podejmowania Decyzji (CRIDM)](https://cridm.edu.pl) · Uniwersytet SWPS
 
-Zunifikowane repozytorium dydaktyczne dla studentów psychologii łączące **12-modułowy podręcznikowy konspekt kursu** (z przykładami obliczeniowymi, ścieżkami analizy w **jamovi** i **R** oraz interaktywnymi quizami samokontrolnymi), **7 interaktywnych laboratoriów symulacyjnych online**, **zestawy ćwiczeń z rozwiązaniami**, **pobieralne zbiory danych CSV**, **slajdy wykładowe** oraz **ujednolicony słownik terminologiczny PL–EN (80 pojęć)**.
+Zunifikowane repozytorium dydaktyczne dla studentów psychologii łączące **12-modułowy podręcznikowy konspekt kursu** (z przykładami obliczeniowymi, ścieżkami analizy w **jamovi** i **R**, pytaniami samokontrolnymi oraz **8 interaktywnymi samouczkami krok po kroku**), **7 interaktywnych laboratoriów symulacyjnych online**, **zestawy ćwiczeń z rozwiązaniami**, **pobieralne zbiory danych CSV**, **slajdy wykładowe** oraz **ujednolicony słownik terminologiczny PL–EN (80 pojęć)**.
 
 🌐 **Portal interaktywny online (Konspekt + Słownik + 7 Laboratoriów):** [https://jtraczyk.github.io/metodologia_statystyka_2026/](https://jtraczyk.github.io/metodologia_statystyka_2026/)
 
@@ -16,7 +16,7 @@ Każdy moduł możesz czytać bezpośrednio na GitHubie, w interaktywnym czytnik
 
 | Nr | Moduł tematyczny | Kluczowe zagadnienia | Powiązane laboratorium i materiały |
 | :---: | :--- | :--- | :--- |
-| **00** | [Wprowadzenie i przewodnik po kursie](konspekt/index.qmd) | Znajomość czynna i bierna metodologii, struktura konspektu i sposób pracy z laboratoriami. | [Ściągawka APA 7](zasoby/sciagawka-dobor-testu-i-apa7.md) |
+| **00** | [Wprowadzenie i przewodnik po kursie](konspekt/index.qmd) | Znajomość czynna i bierna metodologii, struktura konspektu i sposób pracy z laboratoriami. | [Kompendium APA 7](zasoby/sciagawka-dobor-testu-i-apa7.md) |
 | **01** | [Epistemologiczne podstawy psychologii: nauka a wiedza potoczna](konspekt/01-nauka-a-wiedza-potoczna.qmd) | Wiedza naukowa vs potoczna, złudzenie pewności wstecznej, efekt potwierdzenia, studium FIT vs MI, neuromity i pseudonauka. | [`interwencja-wyobrazeniowa-fit.csv`](dane/interwencja-wyobrazeniowa-fit.csv) |
 | **02** | [Teoria naukowa, model i formułowanie hipotez](konspekt/02-teoria-model-i-hipotezy.qmd) | Mapa jako metafora teorii, falsyfikacjonizm Poppera a wartość $p$, teoria potrójnego kodowania Dehaene’a (ANS/SNARC), rodzaje i błędy hipotez. | [Ćwiczenie 2: Hipotezy](cwiczenia/02-formulowanie-i-korekta-hipotez.md) |
 | **03** | [Operacjonalizacja zmiennych, teoria pomiaru i dobór próby](konspekt/03-operacjonalizacja-pomiar-i-proba.qmd) | Zmienna niezależna, zależna i zakłócająca, skale pomiarowe Stevensa, losowe i nielosowe metody doboru próby. | [Ćwiczenie 1: Skale pomiarowe](cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md) |
@@ -48,15 +48,15 @@ W aplikacji webowej dostępnych jest **7 dedykowanych symulatorów dydaktycznych
 
 ### Część III. Słownik, ćwiczenia, zbiory danych i prezentacja wykładowa
 
-- 📖 **[Słownik terminologiczny PL–EN (`SLOWNIK.md`)](SLOWNIK.md)** — podręczna ściągawka 80 ustandaryzowanych pojęć metodologicznych i statystycznych z odpowiednikami angielskimi (w aplikacji dostępna także pod skrótem `Alt + S`).
-- 📋 **[Ściągawka: Dobór testu statystycznego i raportowanie APA 7](zasoby/sciagawka-dobor-testu-i-apa7.md)** — algorytm wyboru analizy i gotowe szablony opisu wyników po polsku.
-- 🎓 **[Prezentacja wykładowa PDF (`wyklady/`)](wyklady/podstawy-metodologii-i-statystyki-2026-prezentacja.pdf)** — kompletny zestaw slajdów z wykładu (262 strony).
-- 📝 **Zestawy ćwiczeń z rozwiązaniami (`cwiczenia/`):**
+- **[Słownik terminologiczny PL–EN (`SLOWNIK.md`)](SLOWNIK.md)** — podręczne zestawienie 80 ustandaryzowanych pojęć metodologicznych i statystycznych z odpowiednikami angielskimi (w aplikacji dostępne także pod skrótem `Alt + S`).
+- **[Kompendium: Dobór testu statystycznego i raportowanie APA 7](zasoby/sciagawka-dobor-testu-i-apa7.md)** — algorytm wyboru analizy i gotowe szablony opisu wyników po polsku.
+- **[Prezentacja wykładowa PDF (`wyklady/`)](wyklady/podstawy-metodologii-i-statystyki-2026-prezentacja.pdf)** — kompletny zestaw slajdów z wykładu (262 strony).
+- **Zestawy ćwiczeń z rozwiązaniami (`cwiczenia/`):**
   - [01 — Rozpoznawanie zmiennych i skal pomiarowych Stevensa](cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md)
   - [02 — Formułowanie, operacjonalizacja i korekta hipotez badawczych](cwiczenia/02-formulowanie-i-korekta-hipotez.md)
   - [03 — Eksperymenty symulacyjne i raportowanie tabel w APA 7](cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md)
   - [04 — Dylematy etyczne i warsztat unikania plagiatu](cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md)
-- 📊 **[Zbiory danych CSV i książka kodowa (`dane/README.md`)](dane/README.md):**
+- **[Zbiory danych CSV i książka kodowa (`dane/README.md`)](dane/README.md):**
   - [`interwencja-wyobrazeniowa-fit.csv`](dane/interwencja-wyobrazeniowa-fit.csv) · [`lek-matematyczny-amas.csv`](dane/lek-matematyczny-amas.csv) · [`sen-stres-koncentracja.csv`](dane/sen-stres-koncentracja.csv) · [`covid-ryzyko-intencje.csv`](dane/covid-ryzyko-intencje.csv)
 
 ---

@@ -66,8 +66,8 @@ Jak pokazał Geoff Cumming (2014) w koncepcji *„tańca przedziałów ufności 
 2. W kolejnych próbach losowanych z tej samej populacji **wartość $p$ wykazuje ogromną niestabilność** (gdy $H_0$ jest prawdziwa, wartości $p$ mają rozkład jednostajny na odcinku $[0, 1]$ — każda wartość między $0{,}00$ a $1{,}00$ jest równie prawdopodobna!). Przedział ufności niesie znacznie bogatszą informację niż sama dychotomia „istotne / nieistotne”, ponieważ od razu ujawnia **precyzję pomiaru** (szerokość przedziału) oraz zakres wartości parametru zgodnych z zebranymi danymi.
 
 ::: {.callout-tip #lab-callout-4}
-### Laboratorium interaktywne #4: Przedziały ufności i taniec wartości $p$ (z samouczkiem krok po kroku)
-Przejdź przez poniższy **interaktywny samouczek** symulujący $100$ niezależnych zespołów badawczych: zobacz, dlaczego dokładnie około $5\%$ z $95\%$ przedziałów ufności świeci na czerwono (nie pokrywa $\mu$), jak czterokrotny wzrost $n$ zwęża wąsy o połowę oraz skąd bierze się równoważność $95\%\text{ CI}$ z progiem $p < 0{,}05$.
+### Laboratorium interaktywne #4: Przedziały ufności i zmienność wartości $p$ (z samouczkiem krok po kroku)
+Przejdź przez poniższy **interaktywny samouczek** ilustrujący serię niezależnych powtórzeń badania: sprawdź, dlaczego około $5\%$ spośród $95\%$ przedziałów ufności zostaje oznaczonych na czerwono (nie pokrywa parametru $\mu$), w jaki sposób czterokrotny wzrost $n$ zawęża przedziały o połowę oraz skąd wynika równoważność $95\%\text{ CI}$ z progiem $p < 0{,}05$.
 :::
 
 ::: {.callout-note}
@@ -115,7 +115,7 @@ t.test(dane$lek_amas)$conf.int
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
 - **Centralne twierdzenie graniczne (CTG)** dotyczy rozkładu **średnich z prób** ($\bar{X}$), a nie pojedynczych obserwacji: nawet gdy populacja jest skośna lub dwumodalna, rozkład średnich dla dostatecznie dużego $n$ staje się normalny o środku $\mu$ i rozrzucie $SE = \sigma/\sqrt{n}$.
 - **$SD$** opisuje rozrzut pojedynczych osób wewnątrz próby (nie maleje wraz z $n$); **$SE$** opisuje precyzję oszacowania średniej populacyjnej (maleje proporcjonalnie do $1/\sqrt{n}$ — czterokrotnie większa próba zmniejsza błąd dwukrotnie).

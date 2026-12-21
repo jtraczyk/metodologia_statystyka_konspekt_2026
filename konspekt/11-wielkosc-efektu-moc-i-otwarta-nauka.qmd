@@ -78,21 +78,21 @@ power.t.test(n = 40, sd = 1, sig.level = 0.05, power = 0.80,
 </details>
 
 ::: {.callout-tip #lab-callout-5-power}
-### Eksperymentuj z analizą mocy i klątwą zwycięzcy w Laboratorium #5 (z samouczkiem krok po kroku)
-Prześledź poniższy **4-krokowy samouczek interaktywny**: zobacz na konkretnym przykładzie ($n = 14$ przy prawdziwym efekcie $d = 0{,}30$), dlaczego niedoszacowane próby prowadzą jednocześnie do ponad $85\%$ wyników fałszywie negatywnych oraz do tzw. **klątwy zwycięzcy** (przeszacowania efektu w publikacjach), po czym otwórz **Laboratorium 5** bezpośrednio na tym scenariuszu.
+### Eksperymentuj z analizą mocy i zjawiskiem przeszacowania efektu w Laboratorium #5 (z samouczkiem krok po kroku)
+Prześledź poniższy **4-etapowy samouczek interaktywny**: zobacz na konkretnym przykładzie ($n = 14$ przy prawdziwym efekcie $d = 0{,}30$), dlaczego niedoszacowane próby prowadzą jednocześnie do ponad $85\%$ wyników fałszywie negatywnych oraz do **przeszacowania wielkości efektu (tzw. klątwy zwycięzcy)** w publikacjach, po czym otwórz **Laboratorium 5** bezpośrednio na tym scenariuszu.
 :::
 
 ---
 
 ## Oszustwa naukowe, wątpliwe praktyki badawcze (QRPs) i kryzys replikacyjny
 
-Na początku lat 2010. serię głębokich reform w psychologii wywołały trzy równoległe wstrząsy:
+Na początku drugiej dekady XXI wieku serię głębokich reform metodologicznych w psychologii wywołały trzy równoległe czynniki:
 
 1. **Głośne przypadki fałszowania danych:** w 2011 r. ujawniono, że prominentny holenderski psycholog społeczny Diederik Stapel przez lata fabrykował arkusze danych w dziesiątkach publikacji (wycofano ponad 60 jego artykułów). W kolejnych latach zespoły badaczy sprawdzających surowe dane (m.in. blog *Data Colada*) wykryły nieprawidłowości także w innych głośnych pracach (np. Smeesters, Sanna, Gino).
 2. **Wątpliwe praktyki badawcze (ang. *Questionable Research Practices*, QRPs):** znacznie powszechniejszym zagrożeniem niż jawne oszustwo okazały się pozornie „niewinne”, elastyczne decyzje analityczne (tzw. stopnie swobody badacza; Simmons, Nelson i Simonsohn, 2011), prowadzące do **„psychologii fałszywie pozytywnej”**:
    - **Wyławianie istotności (*p-hacking*):** wielokrotne modyfikowanie analiz (testowanie różnych współzmiennych, wykluczanie „odstających” osób na różne sposoby, dobieranie dat zakończenia rekrutacji po podglądaniu wartości $p$) aż do uzyskania upragnionego $p < 0{,}05$.
    - **Formułowanie hipotez po poznaniu wyników (*HARKing*, ang. *Hypothesizing After the Results are Known*):** przedstawianie we wstępie artykułu nieoczekiwanego, eksploracyjnego wyniku jako hipotezy rzekomo przewidzianej *a priori*.
-   - **Selektywne raportowanie zmiennych, warunków i badań:** w głośnym badaniu ankietowym Johna i in. (2012; por. polskie opracowanie Budzicza, 2015 w *Rocznikach Psychologicznych*) ponad połowa badanych psychologów przyznała się m.in. do nieraportowania wszystkich mierzonych zmiennych zależnych ($66{,}5\%$), dobierania kolejnych badanych po sprawdzeniu istotności ($58{,}0\%$) lub publikowania wyłącznie tych badań, które „wyszły” ($50{,}0\%$).
+   - **Selektywne raportowanie zmiennych, warunków i badań:** w głośnym badaniu ankietowym Johna i in. (2012; por. polskie opracowanie Budzicza, 2015 w *Rocznikach Psychologicznych*) ponad połowa badanych psychologów przyznała się m.in. do nieraportowania wszystkich mierzonych zmiennych zależnych ($66{,}5\%$), dobierania kolejnych badanych po sprawdzeniu istotności ($58{,}0\%$) lub publikowania wyłącznie badań zakończonych wynikiem istotnym statystycznie ($50{,}0\%$).
 3. **Kryzys replikacyjny:** w przełomowym projekcie *Open Science Collaboration* (2015; *Science*), w którym niezależne zespoły powtórzyły 100 badań z czołowych czasopism psychologicznych przy wysokiej mocy statystycznej, istotny wynik w tym samym kierunku uzyskano jedynie w **$36\%$ replikacji** (wobec $97\%$ w oryginalnych publikacjach!), a średnia wielkość efektu spadła o około połowę.
 
 ### Głośne efekty, których nie udało się zreplikować w dużych projektach wielolaboratoryjnych
@@ -145,8 +145,8 @@ Przygotowując projekt badawczy lub pracę magisterską, przed rozpoczęciem zbi
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
-- **Wielkość efektu** ($d$ Cohena, $g$ Hedgesa, $r$, $R^2$) informuje o sile i wadze praktycznej zjawiska niezależnie od wielkości próby $N$; sama wartość $p$ w ogromnej próbie staje się istotna nawet dla efektów bliskich zeru.
-- **Badania o niewystarczającej mocy statystycznej** nie tylko często przeoczają istniejące efekty (wysokie $\beta$), ale też sprawiają, że opublikowane wyniki „istotne” drastycznie zawyżają prawdziwą wielkość efektu w populacji.
+- **Wielkość efektu** ($d$ Cohena, $g$ Hedgesa, $r$, $R^2$) informuje o sile i wadze praktycznej zjawiska niezależnie od wielkości próby $N$; sama wartość $p$ w bardzo dużej próbie staje się istotna nawet dla efektów bliskich zeru.
+- **Badania o niewystarczającej mocy statystycznej** nie tylko często przeoczają istniejące efekty (wysokie $\beta$), ale też sprawiają, że opublikowane wyniki istotne znacznie zawyżają prawdziwą wielkość efektu w populacji.
 - **Prerejestracja** oddziela testowanie hipotez (*konfirmację*) od poszukiwania wzorców (*eksploracji*), chroniąc przed *p-hackingiem* i *HARKingiem*, a **raporty rejestrowane** eliminują efekt szuflady.

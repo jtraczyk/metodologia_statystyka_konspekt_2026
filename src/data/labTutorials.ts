@@ -84,96 +84,96 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     labNumber: 1,
     labBadge: 'Laboratorium 1',
     labTitle: 'Statystyki opisowe i wykres skrzynkowy',
-    caseTitle: 'Misja: Zagadka dwóch identycznych skrzynek w teście uwagi',
+    caseTitle: 'Studium przypadku: Ograniczenia wykresu skrzynkowego w badaniu sprawności uwagi',
     caseContext:
-      'Wyobraź sobie, że badasz sprawność uwagi u N = 300 graczy e-sportowych i porównujesz dwie grupy o identycznej średniej M = 50 pkt i identycznym SD = 14 pkt. Sprawdźmy krok po kroku, jak sam wykres skrzynkowy potrafi ukryć fundamentalną różnicę między grupami!',
+      'Rozważmy badanie sprawności uwagi w próbie N = 300 osób, w którym porównujemy dwie grupy o identycznej średniej arytmetycznej M = 50 pkt oraz identycznym odchyleniu standardowym SD = 14 pkt. Prześledźmy krok po kroku, w jaki sposób sam wykres skrzynkowy może maskować istotne różnice w strukturze rozkładów.',
     estimatedMinutes: 3,
     steps: [
       {
         stepNumber: 1,
-        shortTabLabel: '1. Złudzenie skrzynki',
-        title: 'Kiedy dwie różne grupy wyglądają niemal tak samo',
-        hudControlBadge: 'Warstwy: tylko Wykres skrzynkowy [WŁ.]',
+        shortTabLabel: '1. Wykres skrzynkowy',
+        title: 'Dwie odmienne grupy o zbliżonym obrazie na wykresie skrzynkowym',
+        hudControlBadge: 'Warstwy: wyłącznie Wykres skrzynkowy [WŁ.]',
         kpiReadout: 'Grupa A: M = 50, SD = 14  |  Grupa B: M = 50, SD = 14',
         visualKind: 'box-hidden-bimodal',
         presetId: 'bimodal',
         userAction:
-          'Wybierz z górnego paska „Scenariusze dydaktyczne → Rozkład dwumodalny vs jednomodalny”, a w lewym panelu wyłącz tymczasowo oczka przy „Punkty z szumem (Jitter)” oraz „Wykresy wiolinowe”.',
+          'Wybierz z górnego paska „Scenariusze dydaktyczne → Rozkład dwumodalny vs jednomodalny”, a w lewym panelu wyłącz tymczasowo widoczność warstw „Punkty z szumem (Jitter)” oraz „Wykresy wiolinowe” (ikona oka).',
         caseNarrative:
-          'Patrząc wyłącznie na klasyczny **wykres skrzynkowy (ang. *box plot*)**, widzisz w obu grupach bardzo zbliżoną medianę ($Me \\approx 50$) oraz podobny rozstęp międzykwartylowy ($IQR$). Na podstawie samej tabeli $M$ i $SD$ oraz samej skrzynki badacz uznałby, że obie grupy mają bliźniaczy rozkład wyników.',
+          'Analizując wyłącznie klasyczny **wykres skrzynkowy (ang. *box plot*)**, obserwujemy w obu grupach bardzo zbliżoną medianę ($Me \\approx 50$) oraz porównywalny rozstęp międzykwartylowy ($IQR$). Na podstawie samej tabeli średnich i odchyleń standardowych oraz wykresu skrzynkowego badacz mógłby błędnie przyjąć, że oba rozkłady mają identyczną strukturę.',
         observation:
-          'Wykres skrzynkowy streszcza dane do zaledwie 5 liczb Tukeya ($Min, Q_1, Me, Q_3, Max$) — nie pokazuje jednak, gdzie wewnątrz skrzynki faktycznie skupiają się ludzie!',
+          'Wykres skrzynkowy redukuje zbiór danych do pięciu statystyk pozycyjnych Tukeya ($Min, Q_1, Me, Q_3, Max$), nie informując o lokalnym zagęszczeniu obserwacji wewnątrz przedziału międzykwartylowego.',
         checkpoint: {
           prompt:
-            'Zanim odsłonimy kolejne warstwy: czy dwie grupy o niemal identycznej medianie i średniej M = 50 mogą składać się z zupełnie innych podpopulacji?',
+            'Czy dwie grupy o niemal identycznej średniej arytmetycznej i medianie (M = 50) mogą składać się z odmiennych podpopulacji?',
           options: [
-            'Nie — równa średnia i mediana gwarantują identyczny kształt rozkładu',
-            'Tak — w środku skrzynki może nie być prawie nikogo, jeśli grupa dzieli się na dwa bieguny!',
+            'Nie — równe wartości średniej i mediany gwarantują jednakowy kształt rozkładu.',
+            'Tak — w okolicach średniej może znajdować się niewiele obserwacji, jeżeli próba dzieli się na dwie odrębne podgrupy.',
           ],
           correctIndex: 1,
           feedback:
-            'Dokładnie tak! Przejdź do Kroku 2, aby włączyć warstwę gęstości (wykres wiolinowy) i zdemaskować ukrytą strukturę.',
+            'Poprawna odpowiedź. W kolejnym kroku włączenie warstwy gęstości (wykresu wiolinowego) ujawni rzeczywistą strukturę obu grup.',
         },
       },
       {
         stepNumber: 2,
-        shortTabLabel: '2. Odsłonięcie (Wiolina)',
-        title: 'Wykres wiolinowy demaskuje dwie podgrupy (dwumodalność)',
+        shortTabLabel: '2. Wykres wiolinowy',
+        title: 'Wykres wiolinowy ujawnia dwumodalność i obecność dwóch podgrup',
         hudControlBadge: 'Warstwy: 2. Wykresy wiolinowe [WŁ.]',
-        kpiReadout: 'Grupa A: 1 szczyt (50 pkt)  |  Grupa B: 2 szczyty (37 i 63 pkt)!',
+        kpiReadout: 'Grupa A: 1 dominanta (50 pkt)  |  Grupa B: 2 dominanty (37 i 63 pkt)',
         visualKind: 'box-violin-reveal',
         presetId: 'bimodal',
         userAction:
-          'Kliknij ikonę oka przy warstwie „2. Wykresy wiolinowe” w lewym panelu sterowania.',
+          'Włącz widoczność warstwy „2. Wykresy wiolinowe” w lewym panelu sterowania (ikona oka).',
         caseNarrative:
-          'Natychmiast pojawia się jądrowy estymator gęstości! Okazuje się, że **Grupa A** ma klasyczny rozkład normalny skupiony wokół $50$ pkt, natomiast **Grupa B** ma **rozkład dwumodalny**: składa się z osób zupełnie początkujących (szczyt ok. $37$ pkt) oraz weteranów (szczyt ok. $63$ pkt), a w okolicy średniej $50$ pkt jest wyraźne przewężenie!',
+          'Nałożenie jądrowego estymatora gęstości ujawnia istotną różnicę strukturalną: **Grupa A** charakteryzuje się jednomodalnym rozkładem normalnym skupionym wokół $50$ pkt, natomiast **Grupa B** ma **rozkład dwumodalny** — tworzą ją dwie podgrupy (np. osoby początkujące ze skupiskiem ok. $37$ pkt oraz zaawansowane ze skupiskiem ok. $63$ pkt), przy wyraźnym przewężeniu gęstości w okolicach średniej $50$ pkt.',
         observation:
-          'Średnia $M = 50$ w Grupie B opisuje „pustą przestrzeń” między dwiema podgrupami — bez wizualizacji gęstości przeoczylibyśmy obecność ukrytej zmiennej moderującej (np. stażu treningowego).',
+          'Średnia $M = 50$ w Grupie B przypada na obszar niskiej gęstości między dwoma skupiskami — brak wizualizacji rozkładu uniemożliwiłby dostrzeżenie ukrytej zmiennej różnicującej (np. poziomu doświadczenia).',
       },
       {
         stepNumber: 3,
-        shortTabLabel: '3. Surowe punkty (N)',
-        title: 'Chmura punktów (Jitter) ujawnia prawdziwą liczebność próby',
-        hudControlBadge: 'Scenariusz: Wielkość próby N=100 vs N=500',
-        kpiReadout: 'Grupa A: N = 100  |  Grupa B: N = 500 (5× więcej danych)',
+        shortTabLabel: '3. Liczebność próby (N)',
+        title: 'Punkty z losowym rozproszeniem (jitter) ukazują liczebność próby',
+        hudControlBadge: 'Scenariusz: Wielkość próby N = 100 vs N = 500',
+        kpiReadout: 'Grupa A: N = 100  |  Grupa B: N = 500 (pięciokrotnie większa próba)',
         visualKind: 'box-jitter-n',
         presetId: 'sampleSize',
         userAction:
-          'Wybierz scenariusz „Wielkość próby: N=100 vs N=500” i włącz warstwę „1. Punkty z szumem losowym (Jitter)”. Przesuń suwak „Szerokość rozproszenia”.',
+          'Wybierz scenariusz „Wielkość próby: N=100 vs N=500”, włącz warstwę „1. Punkty z szumem losowym (Jitter)” i dostosuj suwak „Szerokość rozproszenia”.',
         caseNarrative:
-          'Sam wykres skrzynkowy (i sam wykres wiolinowy) rysuje identycznej szerokości figurę zarówno dla $N = 15$ osób, jak i dla $N = 500$ osób! Dopiero nałożenie punktów z lekkim losowym rozsunięciem poziomym (**punkty z losowym rozproszeniem**, ang. *jitter*) od razu pokazuje różnicę zagęszczenia obserwacji i pojedyncze **wartości odstające** poza wąsami $Q_1 - 1{,}5\\cdot IQR$ oraz $Q_3 + 1{,}5\\cdot IQR$.',
+          'Zarówno sam wykres skrzynkowy, jak i wykres wiolinowy mają jednakową szerokość graficzną dla $N = 15$ i dla $N = 500$ obserwacji. Dopiero nałożenie surowych danych w postaci **punktów z losowym rozproszeniem (ang. *jitter*)** pozwala natychmiast ocenić liczebność grup oraz zidentyfikować pojedyncze **wartości odstające** wykraczające poza wąsy Tukeya $[Q_1 - 1{,}5\\cdot IQR;\; Q_3 + 1{,}5\\cdot IQR]$.',
         observation:
-          'Połączenie skrzynki + gęstości wiolinowej + chmury punktów (tzw. wykres chmurowo-deszczowy, ang. *raincloud plot*) to współczesny złoty standard w czasopismach psychologicznych.',
+          'Łączenie wykresu skrzynkowego, jądrowego estymatora gęstości i surowych obserwacji (wykres chmurowo-deszczowy, ang. *raincloud plot*) stanowi zalecany współczesny standard wizualizacji w publikacjach psychologicznych.',
       },
       {
         stepNumber: 4,
-        shortTabLabel: '4. Różne SD',
-        title: 'Ta sama średnia (M = 50), drastycznie różna jednorodność grupy',
+        shortTabLabel: '4. Zróżnicowanie (SD)',
+        title: 'Jednakowa średnia (M = 50) przy znacząco różnej jednorodności grup',
         hudControlBadge: 'Scenariusz: Ta sama średnia (50), różne SD (6 vs 22)',
         kpiReadout: 'Grupa A: SD = 6 (CV = 12%)  |  Grupa B: SD = 22 (CV = 44%)',
         visualKind: 'box-variance-compare',
         presetId: 'variance',
         userAction:
-          'Wczytaj scenariusz „Ta sama średnia (50), różne SD (6 vs 22)” i spójrz na dolną Tabelę Statystyk Opisowych.',
+          'Wczytaj scenariusz „Ta sama średnia (50), różne SD (6 vs 22)” i porównaj wartości w dolnej Tabeli Statystyk Opisowych.',
         caseNarrative:
-          'Wyobraź sobie dwa warsztaty dydaktyczne dające identyczną średnią końcową $M = 50$ pkt. W Grupie A ($SD = 6$) niemal wszyscy studenci opanowali materiał na wyrównanym poziomie ($38\\text{–}62$ pkt). W Grupie B ($SD = 22$) część osób osiąga wyniki wybitne ($> 85$ pkt), a część bardzo niskie ($< 15$ pkt).',
+          'Rozważmy dwie grupy dydaktyczne osiągające identyczną średnią końcową $M = 50$ pkt. W Grupie A ($SD = 6$) wyniki są silnie skupione wokół średniej (przeważnie w zakresie $38\\text{–}62$ pkt), co świadczy o wysokiej homogeniczności. W Grupie B ($SD = 22$) rozproszenie jest bardzo duże — obok wyników wysokich ($> 85$ pkt) występują wyniki bardzo niskie ($< 15$ pkt).',
         observation:
-          'Dlatego w standardzie APA 7 nigdy nie wolno podać samej średniej $M$ bez towarzyszącego jej odchylenia standardowego $SD$!',
+          'Zgodnie ze standardem APA 7 średniej arytmetycznej $M$ nie raportuje się samodzielnie — zawsze towarzyszy jej miara dyspersji ($SD$).',
       },
       {
         stepNumber: 5,
-        shortTabLabel: '5. Skośność: M vs Me',
-        title: 'Skośny czas reakcji: kiedy średnia rozjeżdża się z medianą',
+        shortTabLabel: '5. Skośność: M a Me',
+        title: 'Rozkład prawoskośny: rozbieżność między średnią a medianą',
         hudControlBadge: 'Scenariusz: Rozkład skośny vs symetryczny + Znacznik średniej',
-        kpiReadout: 'Symetryczny: M ≈ Me  |  Prawoskośny: Me < M (ogon ciągnie M w górę)',
+        kpiReadout: 'Symetryczny: M ≈ Me  |  Prawoskośny: Me < M',
         visualKind: 'box-skew-mean-median',
         presetId: 'skewed',
         userAction:
-          'Wybierz scenariusz „Rozkład skośny vs symetryczny” i upewnij się, że włączony jest znacznik średniej na tle kreski mediany.',
+          'Wybierz scenariusz „Rozkład skośny vs symetryczny” i upewnij się, że włączony jest znacznik średniej arytmetycznej na tle linii mediany.',
         caseNarrative:
-          'W prawoskośnej Grupie B (typowej dla czasów reakcji czy dochodów) kilka bardzo wysokich wyników w górnym ogonie „ciągnie” średnią arytmetyczną wyraźnie powyżej kreski mediany ($Me < M$). Mediana i $IQR$ pozostają odporne na skrajne pomiary.',
+          'W prawoskośnej Grupie B (rozkład charakterystyczny m.in. dla czasów reakcji lub dochodów) nieliczne wysokie obserwacje w prawym ogonie przesuwają średnią arytmetyczną wyraźnie powyżej mediany ($Me < M$). Mediana ($Me$) oraz rozstęp międzykwartylowy ($IQR$) zachowują odporność na wartości skrajne.',
         observation:
-          'Misja ukończona! Wiesz już, kiedy raportować parę $(M, SD)$, kiedy odporną parę $(Me, IQR)$, i dlaczego przed każdym testem statystycznym oglądamy surowe dane.',
+          'Podsumowanie: w rozkładach zbliżonych do symetrycznych raportujemy parę $(M, SD)$, natomiast przy silnej skośności lub wartościach odstających — odporną parę $(Me, IQR)$, poprzedzając analizę wizualizacją danych.',
       },
     ],
   },
@@ -183,96 +183,96 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     labNumber: 3,
     labBadge: 'Laboratorium 3',
     labTitle: 'Rozkłady zmiennych i wykres kwantylowy (Q–Q)',
-    caseTitle: 'Misja: Od diagnozy inteligencji WAIS (IQ = 129) do detektywa wykresów Q–Q',
+    caseTitle: 'Studium przypadku: Standaryzacja z (IQ = 129), asymetria rozkładu i wykres Q–Q',
     caseContext:
-      'Prześledzimy na konkretnym przypadku diagnostycznym Jana (wynik IQ = 129 w teście Wechslera o μ = 100 i σ = 15), jak działa reguła trzech sigm, standaryzacja z oraz jak jednym rzutem oka rozpoznać skośność i kurtozę na wykresie Q–Q.',
+      'Na przykładzie wyniku diagnostycznego Jana (X = 129 pkt w skali inteligencji Wechslera o parametrach μ = 100 i σ = 15) prześledzimy działanie reguły trzech sigm, przekształcenia standaryzacyjnego z oraz diagnostykę skośności i kurtozy na wykresie kwantylowym Q–Q.',
     estimatedMinutes: 4,
     steps: [
       {
         stepNumber: 1,
         shortTabLabel: '1. Skala IQ i 3σ',
-        title: 'Rozkład normalny ilorazu inteligencji WAIS (μ = 100, σ = 15)',
+        title: 'Rozkład normalny w skali inteligencji WAIS (μ = 100, σ = 15)',
         hudControlBadge: 'Scenariusz: Iloraz Inteligencji WAIS + Przedziały σ',
         kpiReadout: 'μ ± 1σ (85–115): 68,3%  |  μ ± 2σ (70–130): 95,4%',
         visualKind: 'dist-iq-sigma',
         presetId: 'iq-scale',
         userAction:
-          'Wczytaj scenariusz „Iloraz Inteligencji WAIS (μ = 100, σ = 15)” i włącz przełącznik „Przedziały odchyleń (reguła 3σ)”.',
+          'Wczytaj scenariusz „Iloraz Inteligencji WAIS (μ = 100, σ = 15)” i włącz opcję „Przedziały odchyleń (reguła 3σ)”.',
         caseNarrative:
-          'W symetrycznym rozkładzie normalnym średnia, mediana i dominanta spotykają się idealnie w punkcie $100$. Pasma odchyleń standardowych pokazują od razu normę psychometryczną: około **$68\\%$** badanych osiąga wynik między $85$ a $115$ pkt ($\\mu \\pm 1\\sigma$), a ponad **$95\\%$** mieści się w granicach $70\\text{–}130$ pkt ($\\mu \\pm 2\\sigma$).',
+          'W symetrycznym rozkładzie normalnym średnia, mediana i dominanta pokrywają się w punkcie $100$. Pasma wyznaczone przez odchylenia standardowe bezpośrednio ilustrują normy psychometryczne: około **$68{,}3\\%$** populacji uzyskuje wynik w przedziale $85\\text{–}115$ pkt ($\\mu \\pm 1\\sigma$), a około **$95{,}4\\%$** mieści się w granicach $70\\text{–}130$ pkt ($\\mu \\pm 2\\sigma$).',
         observation:
-          'Zmiana samej średniej $\\mu$ przesuwa dzwon w lewo/prawo bez zmiany jego kształtu, natomiast zwiększenie $\\sigma$ spłaszcza i poszerza krzywą.',
+          'Zmiana parametru $\\mu$ powoduje przesunięcie krzywej wzdłuż osi poziomej bez modyfikacji jej kształtu, natomiast wzrost $\\sigma$ zwiększa szerokość rozkładu i obniża jego wierzchołek.',
       },
       {
         stepNumber: 2,
-        shortTabLabel: '2. Kalkulator z-score',
-        title: 'Przypadek Jana (X = 129 pkt): ile to odchyleń i jaki centyl?',
-        hudControlBadge: 'Kalkulator Z-score [WŁ.] → Wartość X = 129, P(X > x)',
+        shortTabLabel: '2. Standaryzacja z',
+        title: 'Analiza przypadku Jana (X = 129 pkt): wynik standaryzowany i centyl',
+        hudControlBadge: 'Kalkulator standaryzacji Z [WŁ.] → X = 129, P(X > x)',
         kpiReadout: 'z = (129 − 100) / 15 = +1,93  |  P(X > 129) = 2,66% (97. centyl)',
         visualKind: 'dist-zscore-129',
         presetId: 'iq-scale',
         userAction:
-          'W lewym panelu włącz „Kalkulator standaryzacji Z”, ustaw punkt odcięcia X = 129 oraz tryb pola „Powyżej X (prawy ogon)”.',
+          'W lewym panelu włącz „Kalkulator standaryzacji Z”, wprowadź wartość X = 129 oraz wybierz tryb „Powyżej X (prawy ogon)”.',
         caseNarrative:
-          'Surowa liczba $129$ pkt zamienia się po standaryzacji w wynik $z = +1{,}93$ — Jan uplasował się niemal dwa pełne odchylenia standardowe powyżej średniej populacyjnej! Zacieniowany prawy ogon krzywej pokazuje, że tylko około **$2{,}7\\%$** populacji uzyskuje wynik wyższy od Jana.',
+          'Po standaryzacji surowy wynik $129$ pkt odpowiada wartości $z = +1{,}93$ — oznacza to położenie niemal dwa odchylenia standardowe powyżej średniej populacyjnej. Zacieniowane pole pod prawym ogonem krzywej wskazuje, że zaledwie około **$2{,}7\\%$** osób w populacji uzyskuje wynik wyższy od wyniku Jana (97. centyl).',
         observation:
-          'Standaryzacja $z = (X - \\mu)/\\sigma$ pozwala porównać wyniki tej samej osoby z dwóch zupełnie różnych testów (np. skali IQ oraz czasu reakcji)!',
+          'Przekształcenie $z = (X - \\mu)/\\sigma$ sprowadza zmienne do wspólnej, niemianowanej skali $\\mathcal{N}(0, 1)$, umożliwiając bezpośrednie porównanie wyników tej samej osoby w testach o różnych jednostkach pomiaru.',
       },
       {
         stepNumber: 3,
         shortTabLabel: '3. Skośność dodatnia',
-        title: 'Asymetria prawostronna: jak rozchodzą się Mo, Me oraz M',
+        title: 'Asymetria prawostronna: relacja między Mo, Me i M',
         hudControlBadge: 'Scenariusz: Asymetria prawostronna (γ₁ = +1,20)',
-        kpiReadout: 'Układ miar: Dominanta (Mo) < Mediana (Me) < Średnia (M)',
+        kpiReadout: 'Porządek miar: Dominanta (Mo) < Mediana (Me) < Średnia (M)',
         visualKind: 'dist-pos-skew',
         presetId: 'positive-skew',
         userAction:
-          'Wybierz scenariusz „Asymetria prawostronna (dodatnia): Mo < Mdn < M” i obserwuj trzy pionowe znaczniki na wykresie.',
+          'Wybierz scenariusz „Asymetria prawostronna (dodatnia): Mo < Mdn < M” i porównaj położenie trzech pionowych linii na wykresie.',
         caseNarrative:
-          'Gdy suwak **skośności** przesuwa się na wartości dodatnie ($\\gamma_1 > 0$, jak w badaniach czasu reakcji lub stężenia kortyzolu), szczyt rozkładu (**dominanta $Mo$**) zostaje po lewej stronie, **średnia $M$** wędruje najdalej w prawo w stronę długiego ogona, a **mediana $Me$** zawsze zajmuje pozycję pośrednią!',
+          'Przy dodatniej **skośności** ($\\gamma_1 > 0$, typowej np. dla czasów reakcji lub stężenia kortyzolu) wierzchołek rozkładu (**dominanta $Mo$**) pozostaje po lewej stronie, **średnia arytmetyczna $M$** przesuwa się najdalej w prawo pod wpływem długiego ogona, natomiast **mediana $Me$** zajmuje położenie pośrednie.',
         observation:
-          'Dla skośności ujemnej ($\\gamma_1 < 0$, np. bardzo łatwy test z efektem sufitowym) kolejność odwraca się lustrzanie: $M < Me < Mo$.',
+          'W rozkładzie lewoskośnym ($\\gamma_1 < 0$, np. w łatwym teście z efektem sufitowym) układ miar odwraca się symetrycznie: $M < Me < Mo$.',
         checkpoint: {
           prompt:
-            'W bardzo łatwym kolokwium większość studentów zdobyła 38–40 pkt na 40 możliwych, a tylko kilka osób po 10 pkt. Jaki to rozkład?',
+            'W łatwym kolokwium większość studentów uzyskała 38–40 pkt na 40 możliwych, natomiast nieliczne osoby otrzymały ok. 10 pkt. Jaki to typ rozkładu?',
           options: [
-            'Prawoskośny (dodatni), w którym M > Me',
-            'Lewoskośny (ujemny, z efektem sufitowym), w którym nieliczne niskie wyniki ciągną średnią w dół (M < Me)',
+            'Rozkład prawoskośny (dodatni), dla którego M > Me.',
+            'Rozkład lewoskośny (ujemny, z efektem sufitowym), w którym nieliczne niskie wyniki obniżają średnią (M < Me).',
           ],
           correctIndex: 1,
           feedback:
-            'Brawo! Nazwa skośności pochodzi zawsze od strony, w którą ciągnie się długi ogon — ogon po lewej stronie oznacza rozkład lewoskośny (ujemny) i relację M < Me < Mo.',
+            'Poprawna odpowiedź. Kierunek skośności określa się zawsze według położenia dłuższego ogona — wydłużony lewy ogon oznacza skośność ujemną (lewostronną) i relację M < Me < Mo.',
         },
       },
       {
         stepNumber: 4,
         shortTabLabel: '4. Kurtoza i ogony',
-        title: 'Rozkład leptokurtyczny (γ₂ > 0): ta sama wariancja, grubsze ogony!',
+        title: 'Rozkład leptokurtyczny (γ₂ > 0): jednakowa wariancja przy grubszych ogonach',
         hudControlBadge: 'Scenariusz: Rozkład leptokurtyczny (γ₂ = +2,20)',
-        kpiReadout: 'SD = 10 (bez zmian!)  |  Więcej obserwacji skrajnych w ogonach',
+        kpiReadout: 'SD = 10 (bez zmian)  |  Podwyższony udział wartości skrajnych w ogonach',
         visualKind: 'dist-kurtosis-tails',
         presetId: 'leptokurtic',
         userAction:
-          'Wczytaj scenariusz „Rozkład leptokurtyczny (γ₂ > 0)” i porównaj jego smukły szczyt oraz krańce z rozkładem platykurtycznym.',
+          'Wczytaj scenariusz „Rozkład leptokurtyczny (γ₂ > 0)” i porównaj kształt jego wierzchołka oraz ogonów z rozkładem platykurtycznym.',
         caseNarrative:
-          '**Kurtoza nadwyżkowa ($\\gamma_2$)** nie mierzy wariancji, lecz koncentrację wokół środka i **ciężkość (grubość) ogonów**. Przy dodatniej kurtozie ($\\gamma_2 > 0$) większość badanych skupia się ciasno przy średniej, ale jednocześnie znacznie częściej niż w rozkładzie Gaussa trafiają się ekstremalne wartości odstające!',
+          '**Kurtoza nadwyżkowa ($\\gamma_2$)** opisuje stopień koncentracji obserwacji wokół centrum oraz **grubość (ciężkość) ogonów rozkładu**, nie zaś samą wariancję. Przy $\\gamma_2 > 0$ większy odsetek wyników skupia się blisko średniej, lecz jednocześnie rośnie prawdopodobieństwo wystąpienia skrajnych wartości odstających w porównaniu z rozkładem normalnym.',
         observation:
-          'Dwa rozkłady mogą mieć dokładnie to samo $M = 50$ i $SD = 10$, a diametralnie różną skłonność do generowania obserwacji skrajnych.',
+          'Dwa rozkłady mogą charakteryzować się identyczną średnią ($M = 50$) i identycznym odchyleniem standardowym ($SD = 10$), a jednocześnie wyraźnie różnić się częstością występowania obserwacji skrajnych.',
       },
       {
         stepNumber: 5,
-        shortTabLabel: '5. Detektyw Q–Q',
-        title: 'Jak rozpoznać normalność, łuk „U” i literę „S” na wykresie Q–Q',
-        hudControlBadge: 'Dolny panel: Wykres kwantylowy Q–Q',
-        kpiReadout: 'Normalny → prosta y=x  |  Skośność → łuk U  |  Kurtoza → kształt S',
+        shortTabLabel: '5. Diagnostyka Q–Q',
+        title: 'Rozpoznawanie normalności, skośności (łuk „U”) i kurtozy (kształt „S”) na wykresie Q–Q',
+        hudControlBadge: 'Panel dolny: Wykres kwantylowy Q–Q',
+        kpiReadout: 'Normalny → prosta y = x  |  Skośność → łuk U  |  Kurtoza → kształt S',
         visualKind: 'dist-qq-detective',
         presetId: 'positive-skew',
         userAction:
-          'Przewiń wzrok do dolnego panelu „Wykres kwantylowy (Q–Q)” i przełącz kolejno: Rozkład normalny → Asymetria prawostronna → Rozkład leptokurtyczny.',
+          'Przejdź do dolnego panelu „Wykres kwantylowy (Q–Q)” i przełącz kolejno scenariusze: Rozkład normalny → Asymetria prawostronna → Rozkład leptokurtyczny.',
         caseNarrative:
-          'W pakietach **jamovi** i **R** wykres Q–Q jest podstawowym narzędziem diagnostyki normalności reszt:\n- Gdy punkty leżą wzdłuż przekątnej — rozkład jest **normalny**.\n- Gdy punkty wyginają się w **łuk (kształt banana / litery U)** — rozkład jest **skośny**.\n- Gdy lewy i prawy kraniec odginają się w przeciwne strony (**kształt litery S**) — rozkład ma podwyższoną lub obniżoną **kurtozę**!',
+          'W programach **jamovi** oraz **R** wykres Q–Q stanowi podstawowe narzędzie oceny założenia normalności reszt:\n- punkty ułożone wzdłuż przekątnej wskazują na **rozkład normalny**,\n- systematyczne wygięcie w **łuk (kształt litery U)** sygnalizuje **skośność**,\n- odchylenie obu krańców w przeciwne strony (**kształt litery S**) wskazuje na niezerową **kurtozę nadwyżkową**.',
         observation:
-          'Misja ukończona! Potrafisz już odczytać wykres Q–Q lepiej niż suchy wynik testu Shapira-Wilka.',
+          'Podsumowanie: wizualna ocena wykresu kwantylowego Q–Q dostarcza pełniejszej informacji diagnostycznej niż sama wartość $p$ w formalnym teście Shapira-Wilka.',
       },
     ],
   },
@@ -282,96 +282,96 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     labNumber: 2,
     labBadge: 'Laboratorium 2',
     labTitle: 'Centralne twierdzenie graniczne (CTG)',
-    caseTitle: 'Misja: Jak ze skośnych i dwumodalnych populacji rodzi się krzywa Gaussa',
+    caseTitle: 'Studium przypadku: Kształtowanie się rozkładu średnich z populacji skośnej i dwumodalnej',
     caseContext:
-      'Czas reakcji pojedynczych ludzi w zadaniu poznawczym jest silnie prawoskośny (μ = 50, σ = 10). Prześledźmy krok po kroku, dlaczego mimo to średnie z prób losowych układają się w symetryczny rozkład normalny i jak kurczy się błąd standardowy SE!',
+      'Rozkład czasu reakcji pojedynczych osób w zadaniach poznawczych jest zazwyczaj wyraźnie prawoskośny (μ = 50, σ = 10). Prześledźmy krok po kroku, dlaczego mimo asymetrii populacji rozkład średnich z niezależnych prób losowych dąży do rozkładu normalnego oraz jak zmienia się błąd standardowy SE.',
     estimatedMinutes: 3,
     steps: [
       {
         stepNumber: 1,
         shortTabLabel: '1. Pojedyncza próba',
-        title: 'Zrzut pierwszej próby: od pojedynczych osób do jednej średniej',
+        title: 'Losowanie pojedynczej próby: od obserwacji indywidualnych do średniej x̄',
         hudControlBadge: 'Przycisk: Losuj 1 próbę (lub klawisz Spacja)',
-        kpiReadout: 'Populacja (góra): σ = 10  →  1 kulka średniej x̄ ląduje na dole',
+        kpiReadout: 'Populacja (góra): σ = 10  →  1 średnia z próby x̄ na dolnej osi',
         visualKind: 'clt-skewed-pop',
         presetId: 'normal-n10',
         userAction:
-          'Kliknij przycisk „Losuj 1 próbę” (lub naciśnij Spację na klawiaturze) i obejrzyj animację uśredniania punktów.',
+          'Kliknij przycisk „Losuj 1 próbę” (lub naciśnij klawisz Spacja) i zaobserwuj animację obliczania średniej z wylosowanych obserwacji.',
         caseNarrative:
-          'Na górnym wykresie losowanych jest $n = 10$ pojedynczych osób badanych (niebieskie punkty). Zauważ, jak punkty te zbiegają się do swojej **średniej z próby ($\\bar{x}$)**, która spada na dolną oś! Dolny wykres nie przedstawia już pojedynczych ludzi — każda pomarańczowa cegiełka na dole to **całe jedno niezależne badanie**!',
+          'Na górnym wykresie losowanych jest $n = 10$ pojedynczych osób badanych (punkty niebieskie). Wartości te ulegają uśrednieniu, a wynikowa **średnia z próby ($\\bar{x}$)** zostaje naniesiona na dolną oś. Dolny wykres nie przedstawia już pojedynczych uczestników — każdy element na dolnym histogramie reprezentuje **wynik jednego niezależnego badania**.',
         observation:
-          'Rozkład pojedynczych osób (góra, szerokość $\\sigma$) i **rozkład średnich z prób** (dół, szerokość $SE$) to dwa zupełnie różne byty statystyczne!',
+          'Rozkład wyników indywidualnych w populacji (górny panel, rozrzut $\\sigma$) oraz **rozkład z próby dla średniej** (dolny panel, rozrzut $SE$) to dwa odrębne pojęcia statystyczne.',
       },
       {
         stepNumber: 2,
-        shortTabLabel: '2. Małe n = 2',
+        shortTabLabel: '2. Mała próba (n = 2)',
         title: 'Bardzo mała próba (n = 2): duży błąd losowania próby',
         hudControlBadge: 'Scenariusz 1: n = 2  →  Kliknij „+100 prób”',
         kpiReadout: 'n = 2  →  Błąd standardowy SE = 10 / √2 = 7,07',
         visualKind: 'clt-small-n2',
         presetId: 'normal-n2',
         userAction:
-          'Wybierz scenariusz „1. Bardzo mała próba: n = 2”, a następnie kliknij przycisk szybkiego losowania „+100 prób” (lub „+1000”).',
+          'Wybierz scenariusz „1. Bardzo mała próba: n = 2”, a następnie kliknij przycisk wielokrotnego losowania „+100 prób” (lub „+1000”).',
         caseNarrative:
-          'Gdy w każdym badaniu mierzymy tylko $n = 2$ osoby, średnia ze wszystkich prób nadal celuje bezbłędnie w $\\mu = 50$ (średnia jest **estymatorem nieobciążonym**), ale pojedyncze średnie rozrzucane są szeroko od ok. $35$ do $65$, ponieważ błąd standardowy wynosi aż $SE = 7{,}07$!',
+          'Gdy każda próba liczy zaledwie $n = 2$ obserwacje, średnia ze wszystkich prób nadal zbiega do prawdziwego parametru $\\mu = 50$ (co ilustruje nieobciążoność średniej jako estymatora), jednak pojedyncze średnie wykazują bardzo duży rozrzut (od ok. $35$ do $65$), ponieważ błąd standardowy wynosi $SE = 7{,}07$.',
         observation:
-          'Pojedyncze badanie na garstce osób może przez czysty przypadek dać wynik bardzo odległy od prawdy populacyjnej.',
+          'Badanie oparte na bardzo małej próbie obarczone jest dużym błędem losowania próby, przez co uzyskana średnia może znacznie odbiegać od wartości w populacji.',
       },
       {
         stepNumber: 3,
-        shortTabLabel: '3. Skok do n = 30',
-        title: 'Zwiększamy próbę do n = 30: pierwiastkowe zwężenie błędu SE',
+        shortTabLabel: '3. Próba n = 30',
+        title: 'Wzrost liczebności do n = 30: pierwiastkowa redukcja błędu standardowego SE',
         hudControlBadge: 'Scenariusz 3: n = 30  →  Kliknij „+1000 prób”',
-        kpiReadout: 'n = 30  →  SE = 10 / √30 = 1,83 (prawie 4× węższy dzwon!)',
+        kpiReadout: 'n = 30  →  SE = 10 / √30 = 1,83 (prawie czterokrotnie mniejszy rozrzut)',
         visualKind: 'clt-rule-n30',
         presetId: 'normal-n30',
         userAction:
-          'Wybierz scenariusz „3. Konwencja metodologiczna: n = 30” i kliknij „+1000 prób”. Spójrz na szerokość dolnego histogramu względem górnej populacji!',
+          'Wybierz scenariusz „3. Konwencja metodologiczna: n = 30” i kliknij „+1000 prób”. Porównaj szerokość dolnego rozkładu z rozkładem populacji.',
         caseNarrative:
-          'Górna populacja nadal ma odchylenie $\\sigma = 10$ (ludzie w populacji nie stali się do siebie bardziej podobni!), ale dolny rozkład średnich zwęził się dramatycznie do błędu standardowego **$SE = 1{,}83$**! Niemal wszystkie średnie lądują teraz ciasno między $46{,}5$ a $53{,}5$.',
+          'Zróżnicowanie pojedynczych jednostek w populacji pozostaje niezmienione ($\\sigma = 10$), natomiast dolny rozkład średnich próbowych wyraźnie się zawęża, osiągając błąd standardowy **$SE = 1{,}83$**. Zdecydowana większość średnich mieści się wówczas w wąskim przedziale od $46{,}5$ do $53{,}5$.',
         observation:
-          'Aby zmniejszyć $SE$ jeszcze dwukrotnie (z $1{,}83$ do ok. $0{,}91$), musielibyśmy zwiększyć próbę czterokrotnie — do $n = 120$!',
+          'Dalsze dwukrotne zmniejszenie błędu standardowego (z $1{,}83$ do ok. $0{,}91$) wymagałoby czterokrotnego zwiększenia liczebności próby — do $n = 120$.',
         checkpoint: {
           prompt:
-            'Co stanie się z odchyleniem standardowym pojedynczej próby (SD) oraz błędem standardowym średniej (SE), gdy zwiększymy próbę z n = 25 do n = 100?',
+            'W jaki sposób zmienią się odchylenie standardowe pojedynczej próby (SD) oraz błąd standardowy średniej (SE) po zwiększeniu próby z n = 25 do n = 100?',
           options: [
-            'Zarówno SD, jak i SE zmaleją dwukrotnie',
-            'SD w próbie pozostanie bliskie σ populacji (~10), natomiast SE zmaleje dwukrotnie (z 2,0 do 1,0)',
+            'Zarówno SD, jak i SE zmniejszą się dwukrotnie.',
+            'SD próby pozostanie zbliżone do parametru σ populacji (~10), natomiast SE zmniejszy się dwukrotnie (z 2,0 do 1,0).',
           ],
           correctIndex: 1,
           feedback:
-            'Znakomicie! SD mierzy zróżnicowanie ludzi (nie kurczy się ze wzrostem n), natomiast SE = σ/√n mierzy precyzję średniej i maleje dwukrotnie przy czterokrotnym wzroście n.',
+            'Poprawna odpowiedź. Odchylenie standardowe SD opisuje zróżnicowanie osób w próbie i stabilizuje się wokół σ, natomiast SE = σ/√n określa precyzję estymacji średniej i maleje dwukrotnie przy czterokrotnym wzroście n.',
         },
       },
       {
         stepNumber: 4,
-        shortTabLabel: '4. Skośna populacja',
-        title: 'Sedno CTG: silnie skośna populacja → symetryczny dzwon średnich!',
+        shortTabLabel: '4. Populacja skośna',
+        title: 'Istota CTG: rozkład normalny średnich z silnie skośnej populacji',
         hudControlBadge: 'Scenariusz 5: Populacja skośna (n = 30)  →  „+1000 prób”',
-        kpiReadout: 'Populacja: silnie prawoskośna  |  Rozkład średnich: Normalny N(50; 1,83)!',
+        kpiReadout: 'Populacja: silnie prawoskośna  |  Rozkład średnich: przybliżenie N(50; 1,83)',
         visualKind: 'clt-medium-n10',
         presetId: 'skewed-n30',
         userAction:
           'Wczytaj scenariusz „5. Populacja skośna (asymetryczna) -> normalny rozkład średnich” i wylosuj „+1000 prób”.',
         caseNarrative:
-          'Spójrz na górny wykres: rozkład badanej cechy w populacji jest mocno przekrzywiony w lewo z długim prawym ogonem. A teraz spójrz na dół: średnie z 30-osobowych prób idealnie wypełniają gładką, symetryczną krzywą Gaussa! Dzieje się tak, bo skrajne wartości wewnątrz 30-osobowej próby uśredniają się z typowymi obserwacjami.',
+          'Mimo wyraźnej asymetrii prawostronnej cechy w populacji (górny wykres), rozkład średnich obliczonych dla 30-osobowych prób (dolny wykres) bardzo dokładnie przybliża symetryczną krzywą Gaussa. Wartości skrajne wewnątrz większych prób zostają zrównoważone przez pozostałe obserwacje podczas uśredniania.',
         observation:
-          'Właśnie dzięki CTG testy parametryczne (jak test $t$) działają poprawnie w umiarkowanych i dużych próbach nawet wtedy, gdy badana zmienna jest umiarkowanie skośna!',
+          'Dzięki centralnemu twierdzeniu granicznemu parametryczne testy dotyczące średnich (np. test $t$) zachowują odporność na umiarkowaną skośność zmiennej przy odpowiednio dużych próbach.',
       },
       {
         stepNumber: 5,
-        shortTabLabel: '5. Dwumodalna magia',
-        title: 'Finałowy eksperyment: dwa szczyty na górze, jeden szczyt pośrodku na dole!',
+        shortTabLabel: '5. Populacja dwumodalna',
+        title: 'Populacja dwumodalna: dwa skupiska obserwacji a jeden wierzchołek średnich',
         hudControlBadge: 'Scenariusz 7: Populacja dwumodalna (n = 30)  →  „+1000 prób”',
-        kpiReadout: 'Góra: pusto przy 50  |  Dół: szczyt średnich dokładnie w μ = 50!',
+        kpiReadout: 'Populacja: minimum gęstości przy 50  |  Średnie: maksimum dokładnie w μ = 50',
         visualKind: 'clt-bimodal-magic',
         presetId: 'bimodal-n30',
         userAction:
           'Wybierz scenariusz „7. Populacja dwumodalna (bimodalna) -> jeden dzwon średnich” i kliknij „+1000 prób”.',
         caseNarrative:
-          'To najbardziej zaskakująca demonstracja w całej statystyce: w populacji na górze niemal nikt nie ma wyniku $50$ (są dwie oddzielne grupy po bokach). Mimo to średnie z 30-osobowych prób tworzą **jeden smukły dzwon dokładnie wokół $50$**!',
+          'W populacji przedstawionej na górnym wykresie obserwacje wokół wartości $50$ niemal nie występują (rozkład ma dwa skrajne skupiska). Mimo to średnie z 30-osobowych prób losowych tworzą **jeden symetryczny, jednomodalny rozkład skupiony wokół $\\mu = 50$**.',
         observation:
-          'Misja ukończona! Rozumiesz już matematyczny fundament wnioskowania z próby o populacji.',
+          'Podsumowanie: centralne twierdzenie graniczne uzasadnia stosowanie rozkładu normalnego i rozkładu $t$ Studenta do wnioskowania o średniej populacyjnej niezależnie od wyjściowego kształtu rozkładu w populacji.',
       },
     ],
   },
@@ -380,97 +380,97 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     id: 'lab-4',
     labNumber: 4,
     labBadge: 'Laboratorium 4',
-    labTitle: 'Przedziały ufności i taniec wartości p',
-    caseTitle: 'Misja: 20 zespołów bada tę samą populację (μ = 50) — taniec przedziałów ufności',
+    labTitle: 'Przedziały ufności i zmienność wartości p',
+    caseTitle: 'Studium przypadku: Wielokrotne powtórzenia badania (μ = 50) i częstościowa interpretacja 95% CI',
     caseContext:
-      'Wiemy jako „wszechwiedzący symulator”, że prawdziwa średnia w populacji wynosi dokładnie μ = 50 (σ = 10). Zobaczmy, co się dzieje, gdy kolejni badacze pobierają niezależne próby losowe i wyznaczają 95% przedziały ufności.',
+      'W symulacji przyjmujemy znany parametr populacji μ = 50 (σ = 10). Prześledźmy zachowanie 95% przedziałów ufności oraz wartości p, gdy kolejne niezależne zespoły badawcze pobierają próby losowe z tej samej populacji.',
     estimatedMinutes: 3,
     steps: [
       {
         stepNumber: 1,
-        shortTabLabel: '1. Jeden przedział',
-        title: 'Pojedyncze badanie: średnia z próby i wąsy 95% przedziału ufności',
+        shortTabLabel: '1. Pojedynczy przedział',
+        title: 'Estymacja punktowa i wyznaczenie 95% przedziału ufności',
         hudControlBadge: 'Scenariusz 1 (95% CI, n = 10) → Kliknij „Losuj 1 próbę”',
-        kpiReadout: 'Prawdziwe μ = 50  |  Twój przedział: x̄ ± t · SE',
+        kpiReadout: 'Parametr populacji: μ = 50  |  Przedział ufności: x̄ ± t · SE',
         visualKind: 'ci-single-draw',
         presetId: 'ci-95-n10',
         userAction:
-          'Kliknij „Losuj 1 próbę” (lub Spację) i sprawdź na dolnym wykresie wodospadowym, czy poziomy odcinek Twojego przedziału przeciął pionową przerywaną linię μ = 50.',
+          'Kliknij przycisk „Losuj 1 próbę” (lub Spację) i sprawdź na dolnym wykresie, czy poziomy odcinek przedziału ufności przecina pionową linię parametru μ = 50.',
         caseNarrative:
-          'Punktowa średnia z Twojej próby ($\\bar{x}$) prawie nigdy nie trafia idealnie w $50{,}00$. Dodając z obu stron margines błędu $t_{\\alpha/2,\\, df}\\cdot SE$, rozpinamy „sieć” — **przedział ufności**. Jeśli przecina on linię $\\mu = 50$, zabarwia się na zielono/granatowo (sukces procedury!).',
+          'Średnia obliczona z pojedynczej próby ($\\bar{x}$) rzadko pokrywa się dokładnie z wartością $\\mu = 50{,}00$. Wyznaczając wokół niej margines błędu $t_{\\alpha/2,\\, df}\\cdot SE$, konstruujemy **przedział ufności**. Przecięcie pionowej linii $\\mu = 50$ oznacza, że przedział pokrył nieznany parametr populacji.',
         observation:
-          'Zauważ, że stała linia $\\mu = 50$ stoi nieruchomo — w kolejnych badaniach skaczą wyłącznie granice przedziałów obliczanych z losowych prób!',
+          'Linia prawdziwego parametru $\\mu = 50$ pozostaje stała — w kolejnych badaniach zmianie ulegają wyłącznie granice przedziałów obliczane na podstawie losowych prób.',
       },
       {
         stepNumber: 2,
-        shortTabLabel: '2. Czerwony alarm (5%)',
-        title: 'Wodospad prób: dlaczego ok. 1 na 20 przedziałów świeci na czerwono?',
-        hudControlBadge: 'Przycisk: Autolosowanie [Play ▶] (wylosuj ok. 40–60 prób)',
-        kpiReadout: 'Pokrycie empiryczne → dąży do 95%  |  Czerwone (chybienia) → ~5%',
+        shortTabLabel: '2. Pokrycie 95% i błędy',
+        title: 'Seria powtórzeń: dlaczego około 1 na 20 przedziałów nie pokrywa μ?',
+        hudControlBadge: 'Przycisk: Autolosowanie [Play ▶] (ok. 40–60 prób)',
+        kpiReadout: 'Pokrycie empiryczne → dąży do 95%  |  Przedziały chybiające (czerwone) → ~5%',
         visualKind: 'ci-waterfall-95',
         presetId: 'ci-95-n10',
         userAction:
-          'Włącz przycisk ciągłego losowania „Start (Play ▶)” na kilkanaście sekund i obserwuj licznik pokrycia oraz pojawiające się co pewien czas czerwone przedziały!',
+          'Uruchom ciągłe losowanie przyciskiem „Start (Play ▶)” na kilkanaście sekund, obserwując wskaźnik pokrycia empirycznego oraz udział przedziałów oznaczonych na czerwono.',
         caseNarrative:
-          'Średnio **1 na 20 przedziałów ($5\\%$)** wylosowuje pechową próbę skupioną daleko w ogonie i w całości mija prawdziwe $\\mu = 50$, barwiąc się na **czerwono**! Dla tego pechowego badacza test $H_0\\colon \\mu = 50$ daje $p < 0{,}05$ — popełnia on **błąd I rodzaju (fałszywy alarm)** wyłącznie przez zmienność próbkowania!',
+          'Przeciętnie **1 na 20 przedziałów ($5\\%$)** powstaje na podstawie skrajnej próby losowej i nie obejmuje wartości $\\mu = 50$ (zostaje wyróżniony kolorem **czerwonym**). Dla takiej próby test weryfikujący prawdziwą hipotezę $H_0\\colon \\mu = 50$ daje wynik $p < 0{,}05$, co odpowiada **błędowi I rodzaju** wynikającemu wyłącznie ze zmienności próbkowania.',
         observation:
-          'Właśnie to oznacza „95% poziom ufności”: w długiej serii niezależnych badań procedura ta daje przedziały trafiające w $\\mu$ w $95\\%$ przypadków.',
+          'Częstościowy sens pojęcia „95% poziom ufności” dotyczy niezawodności samej procedury estymacji w długim szeregu powtórzeń — około $95\%$ tak konstruowanych przedziałów pokrywa stały parametr $\\mu$.',
         checkpoint: {
           prompt:
-            'Badacz obliczył w swoim badaniu 95% CI równy [47,2; 53,8]. Która interpretacja jest poprawna w statystyce częstościowej?',
+            'W pojedynczym badaniu uzyskano 95% przedział ufności równy [47,2; 53,8]. Która interpretacja jest poprawna w statystyce częstościowej?',
           options: [
-            'Stały parametr μ skacze losowo i przez 95% czasu przebywa między 47,2 a 53,8',
-            'Przedział wyznaczono procedurą, która w 95% powtórzeń pokrywa stałe μ; przedział ten przedstawia zakres wartości parametru zgodnych z danymi',
+            'Parametr μ zmienia losowo swoją wartość i w 95% przypadków przyjmuje wartości z zakresu od 47,2 do 53,8.',
+            'Przedział wyznaczono procedurą, która w 95% powtórzeń badania pokrywa stały parametr μ; wyznacza on zakres wartości parametru zgodnych z zebranymi danymi.',
           ],
           correctIndex: 1,
           feedback:
-            'Dokładnie! Parametr μ w populacji jest stałą liczbą — losowa jest próba, a więc losowe są końce konstruowanego przedziału.',
+            'Poprawna odpowiedź. Parametr populacyjny μ jest stałą wielkością — losowa jest próba, a w konsekwencji granice konstruowanego przedziału ufności.',
         },
       },
       {
         stepNumber: 3,
-        shortTabLabel: '3. Większe n = 50',
-        title: 'Wzrost próby z n = 10 do n = 50: węższe przedziały, to samo 95% pokrycia!',
+        shortTabLabel: '3. Większa próba (n = 50)',
+        title: 'Zwiększenie próby z n = 10 do n = 50: wyższa precyzja przy stałym pokryciu 95%',
         hudControlBadge: 'Scenariusz 5: Duża próba 95% CI przy n = 50',
-        kpiReadout: 'SE spada z 3,16 do 1,41  |  Pokrycie nadal wynosi 95%!',
+        kpiReadout: 'SE maleje z 3,16 do 1,41  |  Nominalne pokrycie nadal wynosi 95%',
         visualKind: 'ci-narrow-n50',
         presetId: 'ci-95-n50',
         userAction:
-          'Wczytaj scenariusz „5. Duża próba: 95% CI przy n = 50” i wylosuj kilkadziesiąt prób.',
+          'Wczytaj scenariusz „5. Duża próba: 95% CI przy n = 50” i wygeneruj kilkadziesiąt kolejnych prób.',
         caseNarrative:
-          'Przedziały stały się ponad dwukrotnie **węższe** (znacznie wyższa precyzja oszacowania!), ale odsetek czerwonych przedziałów wciąż oscyluje wokół **$5\\%$**! Dlaczego? Ponieważ węższe przedziały idą w parze z mniejszym rozrzutem samych średnich $\\bar{x}$ wokół $\\mu$.',
+          'Zwiększenie liczebności próby ponad dwukrotnie zawęża szerokość przedziałów ufności (znacznie poprawiając precyzję oszacowania), podczas gdy odsetek przedziałów niepokrywających $\\mu$ nadal oscyluje wokół **$5\\%$**. Wynika to z równoczesnego zmniejszenia rozrzutu samych średnich $\\bar{x}$ wokół parametru $\\mu$.',
         observation:
-          'Większa próba daje nam o wiele precyzyjniejszą odpowiedź (węższy przedział ufności) przy tym samym poziomie bezpieczeństwa $95\\%$.',
+          'Zwiększenie liczebności próby $n$ podnosi precyzję estymacji (zwęża przedział ufności) przy zachowaniu tego samego nominalnego poziomu ufności $95\\%$.',
       },
       {
         stepNumber: 4,
-        shortTabLabel: '4. Kompromis 80% vs 99%',
-        title: 'Suwak poziomu ufności: cena za 99% pewności',
-        hudControlBadge: 'Suwak Poziom ufności: przełącz 80% ↔ 99% na tych samych próbach!',
-        kpiReadout: '80% CI: wąskie (20% czerwonych!)  |  99% CI: szerokie (tylko 1% czerwonych)',
+        shortTabLabel: '4. Poziom 80% a 99%',
+        title: 'Kompromis między poziomem ufności (1 − α) a szerokością przedziału',
+        hudControlBadge: 'Suwak Poziom ufności: porównaj 80%, 95% i 99% na tych samych danych',
+        kpiReadout: '80% CI: węższe (ok. 20% chybień)  |  99% CI: szersze (ok. 1% chybień)',
         visualKind: 'ci-tradeoff-80-99',
         presetId: 'ci-99-n10',
         userAction:
-          'Przesuwaj suwak „Poziom ufności (1 − α)” między 80%, 95% i 99% — zobacz, jak już wylosowane przedziały natychmiast rozszerzają się i zmieniają kolor z czerwonego na zielony!',
+          'Zmieniaj położenie suwaka „Poziom ufności (1 − α)” między wartościami 80%, 95% i 99%, obserwując natychmiastową zmianę szerokości i statusu pokrycia już wylosowanych przedziałów.',
         caseNarrative:
-          'Przy **stałej liczebności próby $n$** zachodzi nieuchronny kompromis: chcąc rzadziej się mylić ($99\\%$ ufności, tylko $1\\%$ chybień), musisz zaakceptować szerszy, mniej precyzyjny przedział. Jedynym sposobem, by mieć **jednocześnie** wysoką ufność i wąski przedział, jest zwiększenie liczebności próby $n$!',
+          'Przy **stałej liczebności próby $n$** występuje ścisły kompromis: ograniczenie ryzyka błędu (np. do $1\\%$ przy $99\\%$ przedziale ufności) wymaga poszerzenia przedziału, czyli zmniejszenia precyzji oszacowania. Jednoczesne uzyskanie wysokiego poziomu ufności i wąskiego przedziału jest możliwe wyłącznie poprzez zwiększenie liczebności próby $n$.',
         observation:
-          'Standard $95\\%$ stanowi przyjęty w nauce kompromis między precyzją (szerokością przedziału) a ryzykiem chybienia ($5\\%$).',
+          'Konwencjonalny poziom $95\\%$ stanowi przyjęty w naukach behawioralnych kompromis pomiędzy precyzją oszacowania a akceptowalnym ryzykiem błędu ($5\\%$).',
       },
       {
         stepNumber: 5,
-        shortTabLabel: '5. Taniec wartości p',
-        title: 'Dlaczego wartość p skacze od 0,01 do 0,94 między identycznymi badaniami?',
-        hudControlBadge: 'Dolna karta: Podsumowanie i rozkład wartości p',
-        kpiReadout: 'Czerwony 95% CI (brak 50 w przedziale)  ⇔  p < 0,05!',
+        shortTabLabel: '5. Zmienność wartości p',
+        title: 'Związek przedziału ufności z wartością p („taniec wartości p”)',
+        hudControlBadge: 'Panel dolny: Podsumowanie i rozkład wartości p',
+        kpiReadout: '95% CI nie zawiera μ₀ = 50  ⇔  p < 0,05',
         visualKind: 'ci-pvalue-dance',
         presetId: 'ci-95-n10',
         userAction:
-          'Spójrz w dolnym panelu podsumowania na wartość p kolejnych losowanych prób (kiedy H₀: μ = 50 jest prawdziwa).',
+          'Przeanalizuj w dolnym panelu podsumowania rozkład wartości p uzyskiwanych w kolejnych losowanych próbach przy prawdziwej hipotezie H₀: μ = 50.',
         caseNarrative:
-          'W kolejnych próbach z tej samej populacji wartość $p$ tańczy chaotycznie po całym przedziale od $0{,}00$ do $1{,}00$! Zauważ przy tym żelazną równoważność matematyczną: **95% przedział ufności nie zawiera wartości $\\mu_0 = 50$ dokładnie wtedy i tylko wtedy, gdy $p < 0{,}05$**.',
+          'W kolejnych replikacjach badania prowadzonych na tej samej populacji wartość $p$ podlega bardzo dużej zmienności próbowej (przy prawdziwej $H_0$ ma rozkład jednostajny na przedziale $[0, 1]$). Jednocześnie zachodzi ścisła równoważność matematyczna: **dwustronny 95% przedział ufności wyklucza wartość $\\mu_0 = 50$ wtedy i tylko wtedy, gdy dwustronny test daje wynik $p < 0{,}05$**.',
         observation:
-          'Misja ukończona! Widzisz już, dlaczego raportowanie samego „p < 0,05” bez przedziału ufności ukrywa rzeczywistą niepewność badania.',
+          'Podsumowanie: raportowanie przedziału ufności obok wartości $p$ (standard APA 7) dostarcza kluczowej informacji o precyzji pomiaru, której brakuje w samej decyzji dychotomicznej $p < 0{,}05$.',
       },
     ],
   },
@@ -480,96 +480,96 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     labNumber: 5,
     labBadge: 'Laboratorium 5',
     labTitle: 'Porównanie dwóch średnich i moc statystyczna',
-    caseTitle: 'Misja: Projektujemy eksperyment terapeutyczny — walka z błędem I i II rodzaju',
+    caseTitle: 'Studium przypadku: Projektowanie eksperymentu klinicznego i kontrola błędów α oraz β',
     caseContext:
-      'Testujemy nową terapię poznawczo-behawioralną lęku egzaminacyjnego, której rzeczywista skuteczność w populacji wynosi d = 0,50 (efekt umiarkowany). Zobaczmy na żywo grę między H₀, H₁, poziomem α, błędem β i mocą testu!',
+      'Rozważmy eksperyment oceniający skuteczność nowej interwencji poznawczo-behawioralnej w redukcji lęku egzaminacyjnego, przy założeniu umiarkowanego efektu populacyjnego d = 0,50. Prześledźmy wzajemne relacje między rozkładami H₀ i H₁, poziomem istotności α, błędem II rodzaju β oraz mocą statystyczną testu.',
     estimatedMinutes: 4,
     steps: [
       {
         stepNumber: 1,
-        shortTabLabel: '1. Dwa dzwony (H₀ i H₁)',
-        title: 'Punkt wyjścia: d = 0,50 i typowa studencka próba n = 30 na grupę',
+        shortTabLabel: '1. Rozkłady H₀ i H₁',
+        title: 'Punkt wyjścia: umiarkowany efekt (d = 0,50) przy próbie n = 30 na grupę',
         hudControlBadge: 'Scenariusz: Średni efekt (d = 0,50), n = 30 na grupę',
-        kpiReadout: 'α = 5,0%  |  Błąd II rodzaju β ≈ 52%  |  Moc (1 − β) ≈ 48%!',
+        kpiReadout: 'α = 5,0%  |  Błąd II rodzaju β ≈ 52%  |  Moc statystyczna (1 − β) ≈ 48%',
         visualKind: 'ttest-signal-noise',
         presetId: 'standard-power',
         userAction:
-          'Wczytaj pierwszy scenariusz „Średni efekt (d = 0,50), n = 30 na grupę” i przyjrzyj się dwóm nakładającym się krzywym oraz Macierzy Decyzji poniżej.',
+          'Wczytaj scenariusz „Średni efekt (d = 0,50), n = 30 na grupę” i przeanalizuj oba nakładające się rozkłady oraz Macierz Decyzji pod wykresem.',
         caseNarrative:
-          'Szara krzywa po lewej to świat **hipotezy zerowej ($H_0$, brak efektu)**; kolorowa krzywa po prawej to świat **hipotezy alternatywnej ($H_1$, nasz prawdziwy efekt $d = 0{,}50$)**. Pionowe linie progów krytycznych $t_{\\text{kryt}}$ odcinają $5\\%$ w ogonach $H_0$. Ale spójrz na moc: przy $n = 30$ osób na grupę moc wynosi zaledwie **$48\\%$** — rzut monetą ma większą szansę sukcesu niż Twoje badanie!',
+          'Krzywa szara po lewej przedstawia rozkład statystyki przy prawdziwej **hipotezie zerowej ($H_0$, brak efektu)**, natomiast krzywa kolorowa po prawej odpowiada **hipotezie alternatywnej ($H_1$, rzeczywisty efekt $d = 0{,}50$)**. Pionowe linie wyznaczają wartości krytyczne $t_{\\text{kryt}}$ odcinające łącznie $5\\%$ w ogonach $H_0$. Przy liczebności $n = 30$ osób na grupę moc statystyczna wynosi zaledwie **$48\\%$**, co oznacza prawdopodobieństwo wykrycia efektu niższe niż $0{,}50$.',
         observation:
-          'Ponad połowa ($\\beta \\approx 52\\%$) rzetelnie przeprowadzonych eksperymentów przy $n = 30$ zakończy się wynikiem $p \\ge 0{,}05$ i fałszywym wnioskiem, że terapia nie działa!',
+          'W tak zaprojektowanym badaniu ponad połowa ($\\beta \\approx 52\\%$) poprawnie przeprowadzonych eksperymentów zakończy się wynikiem $p \\ge 0{,}05$ i błędnym wnioskiem o braku skuteczności interwencji.',
       },
       {
         stepNumber: 2,
-        shortTabLabel: '2. Gdy H₀ jest prawdą',
-        title: 'Co jeśli terapia w ogóle nie działa (d = 0,00)? Ryzyko fałszywego alarmu',
+        shortTabLabel: '2. Prawdziwa H₀ (d = 0)',
+        title: 'Brak rzeczywistego efektu (d = 0,00): mechanizm błędu I rodzaju',
         hudControlBadge: 'Scenariusz: Hipoteza zerowa jest prawdziwa (d = 0,00)',
-        kpiReadout: 'd = 0,00  →  Obie krzywe pokrywają się  |  Szansa p < 0,05 wynosi dokładnie α = 5%',
+        kpiReadout: 'd = 0,00  →  Rozkłady H₀ i H₁ pokrywają się  |  P(p < 0,05 | H₀) = α = 5%',
         visualKind: 'ttest-alpha-trap',
         presetId: 'null-effect',
         userAction:
-          'Wybierz scenariusz „Hipoteza zerowa jest prawdziwa (d = 0,00)” i kliknij kilkanaście razy przycisk „Wylosuj nową próbę empiryczną”.',
+          'Wybierz scenariusz „Hipoteza zerowa jest prawdziwa (d = 0,00)” i kilkukrotnie użyj przycisku „Wylosuj nową próbę empiryczną”.',
         caseNarrative:
-          'Gdy $d = 0$, krzywa $H_1$ pokrywa się idealnie z $H_0$. Mimo całkowitego braku działania terapii, średnio raz na 20 kliknięć wylosowana próba przekracza próg krytyczny $|t| > t_{\\text{kryt}}$, dając $p < 0{,}05$ (**błąd I rodzaju — $\\alpha$**)!',
+          'W sytuacji braku różnicy w populacji ($d = 0$) rozkład $H_1$ pokrywa się z rozkładem $H_0$. Mimo braku działania interwencji przeciętnie w $5\\%$ niezależnych powtórzeń (1 na 20 badań) losowa próba przekroczy wartość krytyczną $|t| > t_{\\text{kryt}}$, generując wynik $p < 0{,}05$ — jest to **błąd I rodzaju ($\\alpha$)**.',
         observation:
-          'Gdyby 20 grup studenckich badało niedziałający amulet, średnio jedna grupa uzyskałaby „istotny statystycznie efekt” ($p < 0{,}05$) przez czysty przypadek.',
+          'Jeżeli 20 niezależnych zespołów przetestuje nieskuteczną interwencję przy $\\alpha = 0{,}05$, przeciętnie jedno badanie wykaże wynik istotny statystycznie wyłącznie wskutek zmienności losowej.',
       },
       {
         stepNumber: 3,
         shortTabLabel: '3. Zaostrzenie α = 0,01',
-        title: 'Pułapka surowego progu α = 0,01: chronimy przed α, ale tracimy moc!',
-        hudControlBadge: 'Scenariusz: Rygorystyczne α = 0,01 (przy d = 0,50, n = 40)',
-        kpiReadout: 'α spada do 1%  →  Próg krytyczny ucieka w prawo  →  β rośnie!',
+        title: 'Konsekwencje przyjęcia progu α = 0,01: spadek α kosztem wzrostu β',
+        hudControlBadge: 'Scenariusz: Rygorystyczne α = 0,01 (d = 0,50, n = 40)',
+        kpiReadout: 'α maleje do 1%  →  Wartość krytyczna przesuwa się w prawo  →  β wzrasta',
         visualKind: 'ttest-strict-alpha',
         presetId: 'strict-alpha',
         userAction:
-          'Wybierz scenariusz „Rygorystyczne α = 0,01” (lub przełącz przycisk poziomu α z 0,05 na 0,01 w lewym panelu).',
+          'Wybierz scenariusz „Rygorystyczne α = 0,01” (lub zmień poziom istotności α z 0,05 na 0,01 w panelu sterowania).',
         caseNarrative:
-          'Przesunięcie poziomu istotności z $\\alpha = 0{,}05$ na rygorystyczne $\\alpha = 0{,}01$ odsuwa linie wartości krytycznych daleko w ogony. Chronisz się świetnie przed fałszywym alarmem, ale zobacz, jak ogromna część rozkładu $H_1$ została po lewej stronie progu — **błąd II rodzaju ($\\beta$) gwałtownie wzrósł**!',
+          'Obniżenie poziomu istotności z $\\alpha = 0{,}05$ do $\\alpha = 0{,}01$ przesuwa progi krytyczne dalej w ogony rozkładu $H_0$. Ogranicza to ryzyko błędu I rodzaju, jednak znaczna część rozkładu $H_1$ znajduje się wówczas poniżej progu krytycznego — co powoduje wyraźny **wzrost ryzyka błędu II rodzaju ($\\beta$)** i spadek mocy testu.',
         observation:
-          'Przy stałej liczebności próby $\\alpha$ i $\\beta$ działają jak huśtawka: zmniejszając jedno ryzyko, automatycznie powiększasz drugie.',
+          'Przy ustalonej liczebności próby między ryzykiem błędu I rodzaju ($\\alpha$) a ryzykiem błędu II rodzaju ($\\beta$) zachodzi ścisła zależność odwrotna.',
         checkpoint: {
           prompt:
-            'Który zabieg pozwala JEDNOCZEŚNIE utrzymać niskie ryzyko błędu I rodzaju (α = 0,05) ORAZ obniżyć błąd II rodzaju (β ≤ 0,10)?',
+            'Która metoda pozwala jednocześnie utrzymać niski poziom błędu I rodzaju (α = 0,05) oraz ograniczyć błąd II rodzaju (β ≤ 0,10)?',
           options: [
-            'Zwiększenie liczebności próby n w obu grupach (co zwęża rozkłady i rozsuwa sygnał od szumu)',
-            'Ukrycie wartości odstających po obejrzeniu wyników',
+            'Zwiększenie liczebności próby n w obu grupach, co zmniejsza błąd standardowy i rozdziela rozkłady H₀ oraz H₁.',
+            'Selektywne wykluczenie części obserwacji po sprawdzeniu wyników testu.',
           ],
           correctIndex: 0,
           feedback:
-            'Tak jest! Zwiększenie liczebności próby N to jedyna uczciwa dźwignia zwiększająca precyzję i rozdzielająca rozkład H₀ od H₁.',
+            'Poprawna odpowiedź. Zwiększenie liczebności próby N (obok poprawy rzetelności pomiaru) jest metodologicznie uprawnionym sposobem jednoczesnego zwiększenia precyzji i mocy testu.',
         },
       },
       {
         stepNumber: 4,
         shortTabLabel: '4. Moc > 90% (n = 86)',
-        title: 'Wzorcowo zaplanowany eksperyment: n = 86 na grupę daje ponad 90% mocy!',
+        title: 'Badanie o wysokiej mocy statystycznej: n = 86 osób na grupę',
         hudControlBadge: 'Scenariusz: Wysoka moc statystyczna (n = 86 na grupę)',
-        kpiReadout: 'd = 0,50, n = 86 (N = 172)  →  Moc (1 − β) = 90,3%!',
+        kpiReadout: 'd = 0,50, n = 86 (N = 172)  →  Moc statystyczna (1 − β) = 90,3%',
         visualKind: 'ttest-power-n86',
         presetId: 'high-power',
         userAction:
-          'Wczytaj scenariusz „Wysoka moc statystyczna (1 − β > 90%): n = 86 na grupę”, a następnie przełącz na górze wykresu oś między „Skala statystyki t” a „Skala wielkości efektu d”!',
+          'Wczytaj scenariusz „Wysoka moc statystyczna (1 − β > 90%): n = 86 na grupę”, a następnie przełącz oś poziomą między widokiem „Skala statystyki t” a „Skala wielkości efektu d”.',
         caseNarrative:
-          'Zobacz na dwóch widokach osi, co naprawdę się wydarzyło: na **skali $d$** oba dzwony (wokół $0$ i wokół $0{,}50$) stały się niezwykle smukłe, dzięki czemu przestały na siebie nachodzić! Z kolei na **skali statystyki $t$** cały rozkład $H_1$ przesunął się daleko w prawo za wartość krytyczną $t_{\\text{kryt}} = 1{,}97$.',
+          'Porównanie obu skal osi ilustruje mechanizm działania dużej próby: na **skali wielkości efektu $d$** oba rozkłady (wokół $0$ i wokół $0{,}50$) ulegają wyraźnemu zawężeniu, niemal całkowicie przestając się nakładać. Na **skali statystyki $t$** cały rozkład $H_1$ przesuwa się znacznie powyżej progu krytycznego $t_{\\text{kryt}} = 1{,}97$.',
         observation:
-          'Teraz masz ponad $90\\%$ pewności, że Twój eksperyment wykryje skuteczność terapii, jeśli naprawdę wynosi ona $d = 0{,}50$!',
+          'Przy liczebności $n = 86$ osób na grupę badanie zapewnia ponad $90\\%$ prawdopodobieństwa wykrycia efektu populacyjnego wielkości $d = 0{,}50$.',
       },
       {
         stepNumber: 5,
         shortTabLabel: '5. Test jednostronny',
-        title: 'Hipoteza kierunkowa (test jednostronny): kiedy i dlaczego podnosi moc?',
+        title: 'Hipoteza kierunkowa (test jednostronny): warunki stosowania i wpływ na moc',
         hudControlBadge: 'Scenariusz: Hipoteza kierunkowa (test jednostronny)',
-        kpiReadout: 'Całe α = 5% w prawym ogonie  →  Niższe t_kryt (1,67 zamiast 2,00)',
+        kpiReadout: 'Obszar α = 5% w jednym ogonie  →  Niższe t_kryt (1,67 wobec 2,00)',
         visualKind: 'ttest-one-sided',
         presetId: 'one-sided-advantage',
         userAction:
-          'Wybierz scenariusz „Hipoteza kierunkowa (test jednostronny)” i przełącz w lewym panelu kierunkowość z powrotem na „Dwustronny”, porównując moc!',
+          'Wybierz scenariusz „Hipoteza kierunkowa (test jednostronny)”, a następnie przełącz tryb na „Dwustronny” w lewym panelu, porównując uzyskiwaną moc testu.',
         caseNarrative:
-          'Skupienie całego budżetu błędu $\\alpha = 0{,}05$ w jednym (przewidywanym teoretycznie) ogonie obniża próg krytyczny z ok. $2{,}00$ do $1{,}67$, podnosząc moc testu o kilkanaście punktów procentowych — **pod warunkiem**, że decyzję tę podjęto i zapisano w prerejestracji *przed* zebraniem danych!',
+          'Skoncentrowanie całego poziomu istotności $\\alpha = 0{,}05$ w jednym, teoretycznie uzasadnionym ogonie obniża wartość krytyczną z ok. $2{,}00$ do $1{,}67$, zwiększając moc statystyczną testu. Zastosowanie testu jednostronnego jest jednak metodologicznie dopuszczalne wyłącznie pod warunkiem zadeklarowania kierunku hipotezy *a priori* (przed zebraniem danych).',
         observation:
-          'Misja ukończona! Rozwiń na dole symulatora kartę „Procedura obliczeniowa krok po kroku”, aby zobaczyć pełne podstawienie do wzorów dla wylosowanej próby.',
+          'Podsumowanie: w dolnej części symulatora karta „Procedura obliczeniowa krok po kroku” prezentuje pełne podstawienie do wzorów statystycznych dla bieżącej wylosowanej próby.',
       },
     ],
   },
@@ -578,71 +578,71 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     id: 'lab-5-power',
     labNumber: 5,
     labBadge: 'Laboratorium 5 (Analiza mocy)',
-    labTitle: 'Planowanie wielkości próby i pułapka niskiej mocy',
-    caseTitle: 'Misja specjalna: Dlaczego badania na małych próbach rodzą kryzys replikacyjny?',
+    labTitle: 'Planowanie wielkości próby i konsekwencje niskiej mocy statystycznej',
+    caseTitle: 'Studium przypadku: Niewystarczająca moc statystyczna i przeszacowanie wielkości efektu',
     caseContext:
-      'W psychologii wiele subtelnych efektów ma wielkość rzędu d = 0,30. Sprawdźmy w symulatorze, co dzieje się, gdy badacz rekrutuje tylko po n = 14 osób na grupę — i dlaczego nawet „istotny” wynik z takiego badania jest pułapką!',
+      'W badaniach psychologicznych wiele istotnych teoretycznie efektów ma niewielką lub umiarkowaną wielkość (np. d = 0,30). Zbadajmy w symulatorze konsekwencje przeprowadzenia eksperymentu na zbyt małej próbie (n = 14 na grupę) — zarówno dla ryzyka błędu II rodzaju, jak i dla obciążenia publikowanych wielkości efektu.',
     estimatedMinutes: 3,
     steps: [
       {
         stepNumber: 1,
-        shortTabLabel: '1. Pułapka n = 14',
-        title: 'Badanie o niewystarczającej mocy (n = 14 przy d = 0,30)',
+        shortTabLabel: '1. Próba n = 14',
+        title: 'Badanie o niewystarczającej mocy statystycznej (n = 14 przy d = 0,30)',
         hudControlBadge: 'Scenariusz: Niewystarczająca moc (n = 14, d = 0,30)',
-        kpiReadout: 'Moc (1 − β) ≈ 12%!  |  Ryzyko przeoczenia efektu β ≈ 88%!',
+        kpiReadout: 'Moc (1 − β) ≈ 12%  |  Ryzyko błędu II rodzaju β ≈ 88%',
         visualKind: 'power-underpowered-n14',
         presetId: 'underpowered',
         userAction:
           'W Laboratorium 5 wybierz scenariusz „Niewystarczająca moc: mała próba (n = 14) przy małym efekcie (d = 0,30)”.',
         caseNarrative:
-          'Przy $n = 14$ osób na grupę ($N = 28$ łącznie) rozkłady $H_0$ i $H_1$ niemal całkowicie się pokrywają! Szansa wykrycia prawdziwego efektu wynosi zaledwie ok. **$12\\%$** — niemal 9 na 10 badaczy marnuje czas osób badanych, skazując eksperyment z góry na wynik nieistotny.',
+          'Przy liczebności $n = 14$ osób na grupę ($N = 28$ łącznie) rozkłady $H_0$ i $H_1$ pokrywają się w przeważającej części. Prawdopodobieństwo wykrycia istniejącego w populacji efektu wynosi zaledwie około **$12\\%$** — niemal dziewięć na dziesięć badań zakończy się wynikiem fałszywie negatywnym ($p \\ge 0{,}05$).',
         observation:
-          'Prowadzenie badań o tak niskiej mocy jest błędem nie tylko statystycznym, ale i etycznym.',
+          'Realizacja badań o skrajnie niskiej mocy statystycznej jest nie tylko błędem metodologicznym, lecz również naruszeniem zasad etyki badawczej (nieefektywne angażowanie uczestników).',
       },
       {
         stepNumber: 2,
-        shortTabLabel: '2. Klątwa zwycięzcy',
-        title: 'Przekleństwo zwycięzcy (inflacja efektu): jakie próby przekraczają p < 0,05?',
-        hudControlBadge: 'Widok osi: Skala wielkości efektu d + klikaj „Wylosuj nową próbę”',
-        kpiReadout: 'Prawdziwe δ = 0,30  |  Aby uzyskać p < 0,05 przy n=14, próba musi mieć d_obs > 0,78!',
+        shortTabLabel: '2. Przeszacowanie efektu',
+        title: 'Zjawisko przeszacowania efektu (tzw. klątwa zwycięzcy, ang. winner’s curse)',
+        hudControlBadge: 'Widok osi: Skala wielkości efektu d + losowanie prób',
+        kpiReadout: 'Prawdziwe δ = 0,30  |  Próg istotności przy n = 14: d_obs > 0,78',
         visualKind: 'power-winner-curse',
         presetId: 'underpowered',
         userAction:
-          'Przełącz widok osi wykresu na „Skala wielkości efektu d” i spójrz, gdzie leży pionowa linia progu krytycznego dla n = 14!',
+          'Przełącz widok osi poziomej na „Skala wielkości efektu d” i odczytaj położenie pionowej linii progu istotności dla n = 14.',
         caseNarrative:
-          'Spójrz na oś poziomą na skali $d$: przy $n = 14$ próg istotności $p < 0{,}05$ leży dopiero powyżej **$d_{\\text{obs}} \\approx 0{,}78$**! Oznacza to, że jedyne badania na małej próbie, które uzyskają $p < 0{,}05$ i trafią do druku (przez efekt szuflady), **muszą przeszacować prawdziwy efekt ($0{,}30$) ponad dwuipółkrotnie**!',
+          'Na skali $d$ próg istotności $p < 0{,}05$ przy $n = 14$ przypada dopiero na wartość **$d_{\\text{obs}} \\approx 0{,}78$**. Oznacza to, że jedyne badania na tak małej próbie, które przekroczą próg istotności i zostaną opublikowane (wskutek błędu publikacyjnego), **muszą przeszacować prawdziwy efekt populacyjny ($\\delta = 0{,}30$) ponad dwuipółkrotnie** (błąd wielkości, ang. *Type M error*).',
         observation:
-          'To właśnie dlatego w projekcie *Open Science Collaboration* (2015) wielkości efektów w dużych replikacjach były średnio o połowę mniejsze niż w oryginalnych publikacjach!',
+          'Mechanizm ten tłumaczy, dlaczego w wieloośrodkowych replikacjach wysokiej mocy (np. *Open Science Collaboration*, 2015) obserwowane wielkości efektów były przeciętnie o połowę mniejsze niż w pierwotnych publikacjach.',
       },
       {
         stepNumber: 3,
-        shortTabLabel: '3. Szukamy mocy 80%',
-        title: 'Analiza mocy a priori suwakiem: ile osób naprawdę potrzebujemy dla d = 0,30?',
-        hudControlBadge: 'Suwak Liczebność grupy (n): przesuwaj w prawo aż Moc ≥ 80%',
-        kpiReadout: 'Dla d = 0,30 i mocy 80% potrzeba aż n = 176 osób na grupę (N = 352)!',
+        shortTabLabel: '3. Analiza mocy a priori',
+        title: 'Wyznaczanie wymaganej liczebności próby dla mocy 80% przy d = 0,30',
+        hudControlBadge: 'Suwak Liczebność grupy (n): zwiększaj aż Moc ≥ 80%',
+        kpiReadout: 'Dla d = 0,30 i mocy 80% wymagane jest n = 176 na grupę (N = 352)',
         visualKind: 'power-sesoi-target',
         presetId: 'underpowered',
         userAction:
-          'Zostaw d = 0,30 i przesuwaj suwak „Liczebność pojedynczej grupy (n)” w prawo, obserwując pasek Mocy (1 − β), aż przekroczy 80%.',
+          'Pozostaw wartość d = 0,30 i przesuwaj suwak „Liczebność pojedynczej grupy (n)” w prawo, obserwując wskaźnik mocy statystycznej (1 − β) aż do przekroczenia 80%.',
         caseNarrative:
-          'Dopiero w okolicach **$n = 176$ osób na grupę** ($N = 352$ uczestników!) dwustronny test $t$ osiąga standardowe $80\\%$ mocy dla efektu $d = 0{,}30$. Jeśli dysponujesz budżetem tylko na $n = 50$ osób na grupę, analiza czułości pokaże Ci uczciwie, że możesz wiarygodnie wykrywać wyłącznie efekty $d \\ge 0{,}57$.',
+          'Minimalny zalecany standard mocy $80\\%$ dla dwustronnego testu $t$ przy efekcie $d = 0{,}30$ zostaje osiągnięty dopiero przy **$n = 176$ osobach na grupę** ($N = 352$ łącznie). Jeżeli ograniczenia organizacyjne pozwalają zrekrutować wyłącznie np. $n = 50$ osób na grupę, analiza czułości wskazuje, że badanie posiada moc $80\\%$ jedynie dla efektów $d \\ge 0{,}57$.',
         observation:
-          'Analizę mocy wykonujemy zawsze PRZED badaniem (a priori), a nie po zebraniu danych!',
+          'Analizę mocy przeprowadza się zawsze *a priori* (przed rozpoczęciem zbierania danych) w oparciu o uzasadnioną teoretycznie najmniejszą interesującą wielkość efektu (SESOI).',
       },
       {
         stepNumber: 4,
-        shortTabLabel: '4. Standard replikacji',
-        title: 'Dlaczego współczesne replikacje celują w moc 90%–95%?',
+        shortTabLabel: '4. Standard 90%–95%',
+        title: 'Uzasadnienie standardu mocy 90%–95% w badaniach replikacyjnych',
         hudControlBadge: 'Scenariusz: Wysoka moc (n = 86 dla d = 0,50 → moc 90%)',
-        kpiReadout: 'Moc 80% → 20% szans na fałszywy brak efektu  |  Moc 90% → tylko 10% ryzyka β',
+        kpiReadout: 'Moc 80% → β = 20%  |  Moc 90% → β = 10% (dwukrotnie niższe ryzyko przeoczenia)',
         visualKind: 'power-80-vs-90',
         presetId: 'high-power',
         userAction:
-          'Wczytaj scenariusz „Wysoka moc statystyczna (n = 86 na grupę)” i sprawdź wąski rozrzut losowanych prób wokół d = 0,50.',
+          'Wczytaj scenariusz „Wysoka moc statystyczna (n = 86 na grupę)” i przeanalizuj niewielkie rozproszenie estymatorów d wokół parametru 0,50.',
         caseNarrative:
-          'Przy mocy $80\\%$ nawet w dwóch idealnych badaniach prawdziwego efektu szansa, że jedno z nich da wynik nieistotny, wynosi ponad $30\\%$! Podniesienie mocy do **$90\\%\\text{–}95\\%$** sprawia, że oszacowanie $d$ jest precyzyjne, a ryzyko przeoczenia efektu spada poniżej $10\\%$.',
+          'W serii dwóch niezależnych badań o mocy $80\\%$ prawdopodobieństwo uzyskania wyniku istotnego w obu powtórzeniach wynosi jedynie $0{,}80^2 = 64\\%$ (ponad jedna trzecia serii daje rozbieżne rezultaty). Podniesienie mocy do **$90\\%\\text{–}95\\%$** redukuje ryzyko błędu II rodzaju poniżej $10\\%$ i zwiększa stabilność oszacowania wielkości efektu.',
         observation:
-          'Misja ukończona! Potrafisz już zaplanować liczebność próby do własnego projektu i pracy dyplomowej.',
+          'Podsumowanie: planowanie liczebności próby *a priori* stanowi podstawowy warunek rzetelnego projektowania badań empirycznych i prac dyplomowych.',
       },
     ],
   },
@@ -652,96 +652,96 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     labNumber: 6,
     labBadge: 'Laboratorium 6',
     labTitle: 'Korelacja liniowa i wspólna wariancja',
-    caseTitle: 'Misja: Lęk egzaminacyjny, koła Venna (R²) i sabotaż jednej obserwacji odstającej',
+    caseTitle: 'Studium przypadku: Korelacja r Pearsona, współczynnik determinacji R² i wpływ obserwacji odstających',
     caseContext:
-      'Prześledzimy związek dwóch zmiennych ilościowych, nauczymy się odróżniać wartość r od procentu wspólnej wariancji R² na kołach Venna oraz sprawdzimy własnoręcznie, jak jedna skrajna osoba potrafi sfabrykować istotną korelację z czystego szumu!',
+      'Prześledzimy interpretację kierunku i siły korelacji liniowej, relację między współczynnikiem r a udziałem wspólnej wariancji R² na diagramie Venna oraz wrażliwość współczynnika r Pearsona na pojedynczą wartość odstającą.',
     estimatedMinutes: 3,
     steps: [
       {
         stepNumber: 1,
-        shortTabLabel: '1. Kierunek i chmura',
-        title: 'Silna korelacja ujemna (r = −0,75): jak czytać nachylenie chmury punktów',
+        shortTabLabel: '1. Kierunek i siła r',
+        title: 'Silna korelacja ujemna (r = −0,75): interpretacja wykresu rozrzutu',
         hudControlBadge: 'Scenariusz 3: Silna korelacja ujemna (r = −0,75, n = 35)',
-        kpiReadout: 'r = −0,75  |  p < 0,001  |  Opadająca prosta najmniejszych kwadratów',
+        kpiReadout: 'r = −0,75  |  p < 0,001  |  Opadająca prosta regresji MNK',
         visualKind: 'corr-negative-amas',
         presetId: 'strong-negative',
         userAction:
-          'Wybierz scenariusz „3. Silna korelacja ujemna (r = -0,75, n = 35)” i włącz w lewym panelu „Pokaż odcinki reszt (błędów)”.',
+          'Wybierz scenariusz „3. Silna korelacja ujemna (r = -0,75, n = 35)” i włącz w lewym panelu opcję „Pokaż odcinki reszt (błędów)”.',
         caseNarrative:
-          'Tak właśnie wygląda zależność między lękiem matematycznym ($X$) a wynikiem kolokwium ($Y$): wyższym wartościom na osi poziomej towarzyszą niższe wartości na osi pionowej ($r < 0$). Pionowe odcinki reszt pokazują odległość każdego studenta od linii trendu.',
+          'Analogicznie do relacji między lękiem matematycznym ($X$) a wynikiem testu ze statystyki ($Y$), wyższym wartościom zmiennej na osi poziomej towarzyszą przeciętnie niższe wartości na osi pionowej ($r < 0$). Pionowe odcinki reszt obrazują odchylenie każdej obserwacji od prostej regresji.',
         observation:
-          'Znak korelacji ($+$ lub $-$) mówi wyłącznie o kierunku nachylenia, a nie o sile związku — korelacja $r = -0{,}75$ jest silniejsza niż $r = +0{,}60$!',
+          'Znak współczynnika korelacji ($+$ lub $-$) określa wyłącznie kierunek zależności, natomiast o jej sile decyduje wartość bezwzględna $|r|$ — zatem korelacja $r = -0{,}75$ jest silniejsza niż $r = +0{,}60$.',
       },
       {
         stepNumber: 2,
-        shortTabLabel: '2. Koła Venna i R²',
-        title: 'Pułapka intuicji: czy r = 0,70 oznacza 70% wspólnej zmienności?',
-        hudControlBadge: 'Scenariusz 1 (r = 0,70)  →  Spójrz na Diagram Venna R² po prawej',
-        kpiReadout: 'r = 0,70  →  Wspólna wariancja R² = 0,70² = 49% (a dla r = 0,50 tylko 25%!)',
+        shortTabLabel: '2. Diagram Venna i R²',
+        title: 'Współczynnik determinacji R²: różnica między r a odsetkiem wspólnej wariancji',
+        hudControlBadge: 'Scenariusz 1 (r = 0,70)  →  Diagram Venna R² po prawej',
+        kpiReadout: 'r = 0,70  →  Wspólna wariancja R² = 49%  |  r = 0,50  →  R² = 25%',
         visualKind: 'corr-venn-r2',
         presetId: 'strong-positive',
         userAction:
-          'Wczytaj scenariusz „1. Silna korelacja dodatnia (r = 0,70)” i przesuń suwak „Docelowa korelacja r” na 0,50, obserwując nakładanie się dwóch kół Venna!',
+          'Wczytaj scenariusz „1. Silna korelacja dodatnia (r = 0,70)” i ustaw suwak „Docelowa korelacja r” na 0,50, obserwując pole części wspólnej na diagramie Venna.',
         caseNarrative:
-          'Ludzki umysł przecenia siłę korelacji! Przy umiarkowanie wysokiej korelacji $r = 0{,}50$ część wspólna dwóch kół wariancji (**współczynnik determinacji $R^2 = r^2$**) wynosi zaledwie **$25\\%$**, co oznacza, że aż $75\\%$ zmienności $Y$ wynika z zupełnie innych czynników!',
+          'Bezpośrednie utożsamianie wartości $r$ z odsetkiem wspólnej zmienności stanowi częsty błąd interpretacyjny. Przy korelacji $r = 0{,}50$ **współczynnik determinacji ($R^2 = r^2$)** wynosi zaledwie **$25\\%$** — pozostałe $75\\%$ wariancji zmiennej $Y$ pozostaje niewyjaśnione przez liniową relację z $X$.',
         observation:
-          'W każdym raporcie APA 7 obok współczynnika $r$ komentujemy jego kwadrat $R^2$ jako procent wspólnej wariancji.',
+          'W raportach zgodnych ze standardem APA 7 interpretację współczynnika $r$ warto uzupełniać o wartość $R^2$ wyrażoną w procentach wspólnej wariancji.',
       },
       {
         stepNumber: 3,
-        shortTabLabel: '3. Czysty szum (r = 0)',
-        title: 'Brak związku liniowego: okrągła chmura punktów i pozioma linia',
+        shortTabLabel: '3. Brak związku (r = 0)',
+        title: 'Brak zależności liniowej: bezkierunkowa chmura punktów i pozioma linia trendu',
         hudControlBadge: 'Scenariusz 4: Brak zależności liniowej (r = 0,00, n = 35)',
         kpiReadout: 'r = 0,00  |  R² = 0,0%  |  p = 1,000 (brak podstaw do odrzucenia H₀)',
         visualKind: 'corr-zero-cloud',
         presetId: 'zero-correlation',
         userAction:
-          'Wybierz scenariusz „4. Brak zależności liniowej (r = 0,00, n = 35)”. Przygotuj kursor myszy (lub palec) nad prawym górnym rogiem wykresu!',
+          'Wybierz scenariusz „4. Brak zależności liniowej (r = 0,00, n = 35)” i zwróć uwagę na poziomą linię regresji oraz rozdzielone koła wariancji na diagramie Venna.',
         caseNarrative:
-          'Znajomość zmiennej $X$ nie daje tu absolutnie żadnej informacji o zmiennej $Y$ — najlepszą prognozą dla każdego uczestnika jest po prostu średnia pozioma $\\bar{y}$, a koła Venna stoją całkowicie osobno ($R^2 = 0\\%$).',
+          'Przy $r = 0$ znajomość wartości zmiennej $X$ nie poprawia liniowej predykcji zmiennej $Y$ względem jej średniej arytmetycznej $\\bar{y}$, a pola wariancji obu zmiennych są całkowicie rozłączne ($R^2 = 0\\%$).',
         observation:
-          'Zaraz przekonasz się, jak łatwo zniszczyć ten stan jedną błędnie wpisaną liczbą w arkuszu danych!',
+          'Stan ten stanowi punkt odniesienia do analizy wrażliwości współczynnika $r$ Pearsona na pojedynczą obserwację skrajną w kolejnym etapie.',
       },
       {
         stepNumber: 4,
-        shortTabLabel: '4. Sabotaż (Outlier!)',
-        title: 'Kliknij w róg wykresu! Jedna obserwacja odstająca fabrykuje p < 0,01',
-        hudControlBadge: ' Kliknij na płótnie wykresu w prawym górnym rogu (X≈92, Y≈92)!',
-        kpiReadout: 'Chmura r = 0,00 + 1 punkt odstający  →  r skacze powyżej +0,50 (p < 0,005)!',
+        shortTabLabel: '4. Wartość odstająca',
+        title: 'Wpływ pojedynczej obserwacji odstającej na r Pearsona i wartość p',
+        hudControlBadge: 'Kliknij obszar wykresu w prawym górnym rogu (X ≈ 92, Y ≈ 92)',
+        kpiReadout: 'Chmura r = 0,00 + 1 obserwacja skrajna  →  r > +0,50 (p < 0,005)',
         visualKind: 'corr-outlier-sabotage',
         presetId: 'outlier-effect',
         userAction:
-          'Kliknij bezpośrednio w prawy górny róg wykresu przy r = 0 (lub wybierz „Scenariusz 5: Pozorna korelacja wywołana wartością odstającą”), a potem przeciągnij dodany pomarańczowy punkt w prawy dolny róg!',
+          'Kliknij w prawy górny róg wykresu rozrzutu (lub wybierz „Scenariusz 5: Pozorna korelacja wywołana wartością odstającą”), a następnie przeciągnij dodany punkt do prawego dolnego rogu.',
         caseNarrative:
-          'Niesamowite, prawda? Choć u $25$ badanych nie ma **żadnego** związku ($r = 0$), dodanie **jednej** skrajnej obserwacji $(92, 92)$ przyciąga jak magnes linię najmniejszych kwadratów i daje „wysoce istotną korelację dodatnią”! A gdy przeciągniesz ten sam jeden punkt do prawego dolnego rogu $(92, 8)$, korelacja natychmiast zmienia znak na silnie ujemną!',
+          'Mimo braku jakiejkolwiek zależności w głównej grupie $25$ obserwacji ($r = 0$), pojedynczy punkt skrajny o współrzędnych $(92, 92)$ silnie oddziałuje na równanie najmniejszych kwadratów, generując pozornie wysoce istotną korelację dodatnią. Przesunięcie tego samego punktu do współrzędnych $(92, 8)$ natychmiast odwraca znak współczynnika $r$ na ujemny.',
         observation:
-          'To dokładnie przypadek IV z Kwartetu Anscombe’a — dlatego obliczanie $r$ Pearsona w ciemno bez wykresu rozrzutu jest kardynalnym błędem.',
+          'Zjawisko to ilustruje czwarty zbiór Kwartetu Anscombe’a i uzasadnia bezwzględną konieczność inspekcji wykresu rozrzutu przed interpretacją współczynnika $r$ Pearsona.',
         checkpoint: {
           prompt:
-            'Co należy zrobić, gdy na wykresie rozrzutu zauważysz jedną silną obserwację odstającą, która nie jest błędem wpisania danych?',
+            'Jak należy postąpić, gdy na wykresie rozrzutu zidentyfikujemy pojedynczą obserwację odstającą, która nie wynika z błędu rejestracji danych?',
           options: [
-            'Po cichu skasować wiersz z arkusza i nikomu o tym nie wspominać w artykule',
-            'Przeprowadzić analizę wrażliwości (raportując wynik z punktem i bez niego) oraz zastosować odporną korelację rangową ρ Spearmana lub τ Kendalla',
+            'Usunąć obserwację ze zbioru danych bez odnotowania tej decyzji w raporcie badawczym.',
+            'Przeprowadzić analizę wrażliwości (raportując wyniki z obserwacją i bez niej) oraz rozważyć odporne współczynniki rangowe ρ Spearmana lub τ Kendalla.',
           ],
           correctIndex: 1,
           feedback:
-            'Wzorowo! Transparentna analiza wrażliwości oraz odporne współczynniki rangowe (Spearmana / Kendalla) chronią rzetelność wniosków.',
+            'Poprawna odpowiedź. Przejrzysta analiza wrażliwości oraz zastosowanie odpornych miar rangowych zabezpieczają rzetelność i odtwarzalność wnioskowania.',
         },
       },
       {
         stepNumber: 5,
-        shortTabLabel: '5. Małe r przy dużym N',
-        title: 'Słaby związek (r = 0,22), ale duża próba (n = 150): istotność ≠ siła!',
+        shortTabLabel: '5. Słabe r a duże N',
+        title: 'Słaba korelacja (r = 0,22) w dużej próbie (n = 150): istotność a siła efektu',
         hudControlBadge: 'Scenariusz 2: Słaby związek istotny statystycznie (r = 0,22, n = 150)',
-        kpiReadout: 'r(148) = 0,22; p = 0,007 (istotne!)  |  Ale R² = zaledwie 4,8%!',
+        kpiReadout: 'r(148) = 0,22; p = 0,007 (wynik istotny)  |  R² = 4,8%',
         visualKind: 'corr-weak-large-n',
         presetId: 'weak-large-n',
         userAction:
-          'Wczytaj scenariusz „2. Słaby związek istotny statystycznie (r = 0,22, n = 150)” i porównaj małą wartość p z niewielkim zazębieniem kół Venna.',
+          'Wczytaj scenariusz „2. Słaby związek istotny statystycznie (r = 0,22, n = 150)” i porównaj niską wartość p z niewielką częścią wspólną kół na diagramie Venna.',
         caseNarrative:
-          'Przy $N = 150$ osobach nawet bardzo rozproszona chmura punktów o korelacji $r = 0{,}22$ osiąga $p < 0{,}01$. Związek jest realny (nieprzypadkowy), ale wyjaśnia niespełna **$5\\%$ wariancji** ($R^2 = 0{,}048$).',
+          'W próbie liczącej $N = 150$ osób nawet silnie rozproszony układ punktów o korelacji $r = 0{,}22$ osiąga istotność statystyczną na poziomie $p < 0{,}01$. Związek jest wprawdzie nieprzypadkowy, jednak wyjaśnia poniżej **$5\\%$ wspólnej wariancji** ($R^2 = 0{,}048$).',
         observation:
-          'Misja ukończona! Zawsze oddzielaj pewność istnienia związku (wartość $p$) od jego siły praktycznej ($r$ oraz $R^2$).',
+          'Podsumowanie: w interpretacji analiz korelacyjnych należy wyraźnie oddzielać istotność statystyczną ($p$) od wielkości efektu i znaczenia praktycznego ($r$ oraz $R^2$).',
       },
     ],
   },
@@ -751,96 +751,96 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     labNumber: 7,
     labBadge: 'Laboratorium 7',
     labTitle: 'Regresja liniowa prosta (2D) i wielokrotna (3D)',
-    caseTitle: 'Misja: Od prostej 2D do płaszczyzny 3D, wybuchu VIF i odległości Cooka',
+    caseTitle: 'Studium przypadku: Od prostej MNK (2D) do płaszczyzny 3D, współliniowości (VIF) i odległości Cooka',
     caseContext:
-      'Przewidujemy wynik egzaminu (Y) na podstawie godzin snu (X₁) oraz poziomu stresu (X₂). Zobaczymy geometrycznie, czym jest regresja wielokrotna w 3D, jak współliniowość chwieje płaszczyzną i jak odczytać gotową tabelę APA 7!',
+      'Modelujemy przewidywany wynik egzaminu (Y) na podstawie średniej długości snu (X₁) oraz poziomu stresu (X₂). Prześledzimy interpretację geometryczną regresji w 2D i 3D, wpływ współliniowości predyktorów i obserwacji wpływowych oraz strukturę tabeli wyników w standardzie APA 7.',
     estimatedMinutes: 4,
     steps: [
       {
         stepNumber: 1,
         shortTabLabel: '1. Prosta MNK (2D)',
-        title: 'Regresja prosta 2D: minimalizacja kwadratów pionowych reszt',
+        title: 'Regresja liniowa prosta (2D): minimalizacja sumy kwadratów reszt',
         hudControlBadge: 'Scenariusz 2: Czas nauki → Średnia ocen (2D, 1 predyktor)',
         kpiReadout: 'Tryb 2D  |  Ŷ = b₀ + b₁X₁  |  β₁ = r (dla jednego predyktora)',
         visualKind: 'reg-2d-ols',
         presetId: 'study-grades-simple',
         userAction:
-          'Wczytaj scenariusz „2. Czas nauki → Średnia ocen (2D, 1 predyktor)” i zwróć uwagę na pionowe odcinki reszt łączące punkty z prostą regresji.',
+          'Wczytaj scenariusz „2. Czas nauki → Średnia ocen (2D, 1 predyktor)” i zwróć uwagę na pionowe odcinki reszt między obserwacjami a prostą regresji.',
         caseNarrative:
-          'W modelu z jednym predyktorem **metoda najmniejszych kwadratów (MNK)** dobiera wyraz wolny $b_0$ i nachylenie $b_1$ tak, aby suma kwadratów pionowych błędów prognozy ($\\sum e_i^2$) była najmniejsza z możliwych. Spójrz na górny pasek KPI: w regresji prostej standaryzowana waga $\\beta_1$ jest co do setnej równa korelacji $r$!',
+          'W modelu z jednym predyktorem **metoda najmniejszych kwadratów (MNK)** wyznacza wyraz wolny $b_0$ oraz współczynnik nachylenia $b_1$ tak, aby zminimalizować sumę kwadratów błędów predykcji ($\\sum e_i^2$). W przypadku regresji prostej standaryzowany współczynnik regresji $\\beta_1$ jest dokładnie równy współczynnikowi korelacji $r$ Pearsona.',
         observation:
-          'Błąd standardowy estymacji ($s_e$) mówi Ci wprost, o ile punktów przeciętnie myli się prognoza modelu $\\hat{Y}$ względem rzeczywistych wyników studentów.',
+          'Błąd standardowy estymacji ($s_e$) określa przeciętną wielkość błędu prognozy modelu $\\hat{Y}$ wyrażoną w oryginalnych jednostkach zmiennej wyjaśnianej.',
       },
       {
         stepNumber: 2,
         shortTabLabel: '2. Płaszczyzna 3D',
-        title: 'Przejście w 3D: dwa predyktory rozpinają płaszczyznę regresji!',
-        hudControlBadge: 'Scenariusz 1: Sen i stres → Wynik egzaminu (3D)  →  Obróć scenę myszą!',
-        kpiReadout: 'Ŷ = b₀ + b₁(Sen) + b₂(Stres)  |  b₁ > 0 (wznosi), b₂ < 0 (opada)',
+        title: 'Regresja wielokrotna w 3D: płaszczyzna regresji dla dwóch predyktorów',
+        hudControlBadge: 'Scenariusz 1: Sen i stres → Wynik egzaminu (3D)  →  Obróć scenę',
+        kpiReadout: 'Ŷ = b₀ + b₁(Sen) + b₂(Stres)  |  b₁ > 0 (dodatnie), b₂ < 0 (ujemne)',
         visualKind: 'reg-3d-plane',
         presetId: 'sleep-stress-exam',
         userAction:
-          'Wybierz scenariusz „1. Sen i stres → Wynik egzaminu (3D)”, chwyć lewym przyciskiem myszy (lub palcem) scenę 3D i obróć ją, oglądając nachylenie płaszczyzny wzdłuż obu osi!',
+          'Wybierz scenariusz „1. Sen i stres → Wynik egzaminu (3D)”, a następnie obróć scenę 3D za pomocą myszy (lub dotyku), obserwując nachylenie płaszczyzny wzdłuż osi obu predyktorów.',
         caseNarrative:
-          'To geometryczna istota **regresji wielokrotnej**! Gdy patrzysz wzdłuż krawędzi osi `Godziny snu` (przy stałym poziomie stresu!), płaszczyzna wznosi się w górę ($b_1 > 0$). Gdy obrócisz kamerę wzdłuż krawędzi `Poziom stresu` (przy stałej liczbie godzin snu!), płaszczyzna opada w dół ($b_2 < 0$).',
+          'W **regresji wielokrotnej** prosta regresji uogólnia się do płaszczyzny w przestrzeni trójwymiarowej. Wzdłuż osi `Godziny snu` (przy stałym poziomie stresu) płaszczyzna wznosi się ku górze ($b_1 > 0$), natomiast wzdłuż osi `Poziom stresu` (przy stałej długości snu) opada w dół ($b_2 < 0$).',
         observation:
-          'Właśnie dlatego współczynnik $b_1$ oznacza zmianę $\\hat{Y}$ przy wzroście $X_1$ o 1 jednostkę *pod warunkiem utrzymania $X_2$ na stałym poziomie*!',
+          'Geometrycznie objaśnia to kluczową zasadę interpretacji: współczynnik $b_1$ oznacza oczekiwaną zmianę $\\hat{Y}$ przy wzroście $X_1$ o 1 jednostkę *przy statystycznej kontroli (stałej wartości) zmiennej $X_2$*.',
       },
       {
         stepNumber: 3,
-        shortTabLabel: '3. Wybuch VIF!',
-        title: 'Pułapka współliniowości (r_X1X2 = 0,90): dlaczego płaszczyzna traci równowagę?',
-        hudControlBadge: 'Scenariusz 3: Efekt współliniowości (Wysoki VIF > 5)  →  Obróć od góry!',
-        kpiReadout: 'r(X₁, X₂) = 0,90  →  VIF = 5,26 (czerwony alarm!)  →  Ogromne SE(b)',
+        shortTabLabel: '3. Współliniowość (VIF)',
+        title: 'Współliniowość predyktorów (r_X1X2 = 0,90): niestabilność płaszczyzny i wzrost VIF',
+        hudControlBadge: 'Scenariusz 3: Efekt współliniowości (VIF > 5)  →  Widok z góry',
+        kpiReadout: 'r(X₁, X₂) = 0,90  →  VIF = 5,26  →  Zawyżone błędy standardowe SE(b)',
         visualKind: 'reg-vif-explosion',
         presetId: 'multicollinearity-demo',
         userAction:
-          'Wczytaj scenariusz „3. Efekt współliniowości (Wysoki VIF > 5)” i obróć scenę 3D tak, by spojrzeć z góry na podstawę (X₁, X₂). Następnie przesuń suwak „Korelacja predyktorów” do 0,95!',
+          'Wczytaj scenariusz „3. Efekt współliniowości (Wysoki VIF > 5)” i obróć wykres 3D do widoku z góry na płaszczyznę (X₁, X₂). Następnie zwiększ suwak „Korelacja predyktorów” do 0,95.',
         caseNarrative:
-          'Spójrz na podstawę wykresu 3D: ponieważ `Praca własna` i `Czas z podręcznikiem` są niemal identyczne ($r = 0{,}90$), wszystkie punkty ułożyły się w wąską „deskę” na przekątnej! Płaszczyzna regresji opiera się jak blat stołu na jednej cienkiej listwie — lekki szum chwieje jej bokami na wszystkie strony! W tabeli APA zobaczysz skutek: **czynnik rozdęcia wariancji $VIF > 5$**, napompowane błędy standardowe $SE(b)$ i nieistotne wartości $p$ pojedynczych predyktorów mimo wysokiego $R^2$ całego modelu!',
+          'Widok na podstawę wykresu 3D pokazuje, że silnie skorelowane predyktory `Praca własna` i `Czas z podręcznikiem` ($r = 0{,}90$) skupiają obserwacje w wąskim paśmie wzdłuż przekątnej. W konsekwencji estymacja nachylenia płaszczyzny w kierunku prostopadłym staje się wysoce niestabilna. W tabeli wyników objawia się to wysokim **czynnikiem rozdęcia wariancji ($VIF > 5$)**, zawyżonymi błędami standardowymi $SE(b)$ oraz brakiem istotności pojedynczych predyktorów mimo wysokiego $R^2$ całego modelu.',
         observation:
-          'Nigdy nie wrzucaj do jednego modelu dwóch miar mierzących niemal ten sam konstrukt — zawsze sprawdzaj kolumnę $VIF$ ($< 5$).',
+          'Do jednego modelu regresji nie należy włączać redundantnych wskaźników mierzących ten sam konstrukt — diagnostyka współliniowości ($VIF < 5$) powinna zawsze poprzedzać interpretację współczynników.',
         checkpoint: {
           prompt:
-            'Model regresji jako całość jest wysoce istotny (F ma p < 0,001, R² = 0,48), ale w tabeli współczynników żaden z dwóch predyktorów nie jest istotny (oba mają p > 0,20), a VIF = 11,2. Co się stało?',
+            'Cały model regresji jest wysoce istotny (F ma p < 0,001, R² = 0,48), jednak w tabeli współczynników żaden z dwóch predyktorów nie jest istotny (oba mają p > 0,20), a VIF = 11,2. Jaka jest najbardziej prawdopodobna przyczyna?',
           options: [
-            'Wystąpiła silna współliniowość (redundancja) predyktorów, która rozdęła błędy standardowe SE(b)',
-            'W próbie jest zbyt duża moc statystyczna',
+            'Silna współliniowość (redundancja) predyktorów, która zawyżyła błędy standardowe SE(b).',
+            'Nadmierna moc statystyczna w badanej próbie.',
           ],
           correctIndex: 0,
           feedback:
-            'Strzał w dziesiątkę! Wysokie R² całego modelu przy nieistotnych pojedynczych wagach i wysokim VIF to podręcznikowy objaw współliniowości.',
+            'Poprawna odpowiedź. Istotne dopasowanie całego modelu przy jednoczesnym braku istotności indywidualnych predyktorów i wysokim czynniku VIF jest charakterystycznym objawem współliniowości.',
         },
       },
       {
         stepNumber: 4,
         shortTabLabel: '4. Odległość Cooka',
-        title: 'Obserwacja wpływowa (Dᵢ > 0,50): jeden punkt wygina całą płaszczyznę!',
-        hudControlBadge: 'Scenariusz 5: Obserwacja wpływowa  →  Zakładka Diagnostyka (Cook’s D)',
-        kpiReadout: 'Czerwony punkt o dużej dźwigni i reszcie  →  Dᵢ > 0,50!',
+        title: 'Obserwacja wpływowa (Dᵢ > 0,50): zniekształcenie nachylenia płaszczyzny',
+        hudControlBadge: 'Scenariusz 5: Obserwacja wpływowa  →  Karta Diagnostyka (Cook’s D)',
+        kpiReadout: 'Obserwacja o dużej dźwigni i reszcie  →  Dᵢ > 0,50',
         visualKind: 'reg-cooks-outlier',
         presetId: 'influential-outlier',
         userAction:
-          'Wczytaj scenariusz „5. Obserwacja wpływowa (wysoka odległość Cooka Dᵢ)”, znajdź czerwony punkt w rogu 3D, a następnie kliknij w karcie diagnostycznej „Usuń punkt”, obserwując, jak płaszczyzna i równanie wracają na właściwe miejsce!',
+          'Wczytaj scenariusz „5. Obserwacja wpływowa (wysoka odległość Cooka Dᵢ)”, zlokalizuj wyróżniony czerwony punkt w przestrzeni 3D, a następnie użyj w karcie diagnostycznej przycisku „Usuń punkt”, aby porównać nachylenie płaszczyzny i parametry modelu.',
         caseNarrative:
-          'Osoba o skrajnej kombinacji predyktorów (wysoka **dźwignia $h_i$**) i jednocześnie nietypowym wyniku $Y$ (duża **reszta $e_i$**) osiąga wysoką **odległość Cooka ($D_i > 0{,}50$)**, samodzielnie wyginając nachylenie płaszczyzny MNK!',
+          'Obserwacja łącząca nietypową konfigurację predyktorów (wysoka **dźwignia $h_i$**) z dużym błędem prognozy (duża **reszta $e_i$**) charakteryzuje się wysoką **odległością Cooka ($D_i > 0{,}50$)** i pojedynczo istotnie zmienia nachylenie płaszczyzny regresji MNK.',
         observation:
-          'W karcie „Diagnostyka założeń” pod wykresem sprawdzisz również animację układania się reszt w krzywą Gaussa oraz wzorce heteroskedastyczności („lejek”) i nieliniowości („U”).',
+          'Karta „Diagnostyka założeń” umożliwia ponadto ocenę normalności rozkładu reszt oraz wykrywanie wzorców heteroskedastyczności (kształt lejka) i nieliniowości (kształt litery U).',
       },
       {
         stepNumber: 5,
         shortTabLabel: '5. Tabela APA 7 i sr²',
-        title: 'Generator tabeli APA 7 oraz udział unikalny predyktorów (ΔR² = sr²)',
-        hudControlBadge: 'Karta pod wykresem: Tabela wyników w standardzie APA 7',
-        kpiReadout: 'Porównanie siły: |β₁| vs |β₂|  |  Unikalny wkład do R²: sr² = ΔR²',
+        title: 'Interpretacja tabeli wyników w standardzie APA 7 oraz udziału unikalnego (sr²)',
+        hudControlBadge: 'Panel dolny: Tabela wyników w standardzie APA 7',
+        kpiReadout: 'Relatywna siła: |β₁| wobec |β₂|  |  Unikalny przyrost wariancji: sr² = ΔR²',
         visualKind: 'reg-apa-report',
         presetId: 'sleep-stress-exam',
         userAction:
-          'Wróć do scenariusza „1. Sen i stres → Wynik egzaminu” i przewiń do karty „Tabela wyników regresji w standardzie APA 7” oraz zakładki „Wagi β, sr² i przyrost ΔR²”.',
+          'Powróć do scenariusza „1. Sen i stres → Wynik egzaminu” i przejdź do sekcji „Tabela wyników regresji w standardzie APA 7” oraz zakładki „Wagi β, sr² i przyrost ΔR²”.',
         caseNarrative:
-          'Pod wykresem symulator na żywo składa kompletną tabelę publikacyjną APA 7 wraz z gotowym akapitem interpretacji po polsku! Porównaj w niej kolumny $b$ (do podstawiania do równania predykcji), $\\beta$ (do porównania siły predyktorów) oraz $sr^2$ (unikalny przyrost $\\Delta R^2$).',
+          'Symulator generuje na bieżąco kompletną tabelę publikacyjną zgodną ze standardem APA 7 wraz z przykładowym opisem wyników. Zwróć uwagę na odmienne role kolumn: współczynniki niestandaryzowane $b$ służą do zapisu równania predykcji $\\hat{Y}$, standaryzowane wagi $\\beta$ pozwalają porównać relatywną siłę predyktorów, a $sr^2$ określa unikalny przyrost wyjaśnionej wariancji ($\\Delta R^2$).',
         observation:
-          'Misja ukończona! Opanowałeś wszystkie 7 interaktywnych laboratoriów kursu metodologii i statystyki.',
+          'Podsumowanie: rzetelne raportowanie regresji wymaga łącznego przedstawienia diagnostyki założeń, dopasowania całego modelu ($F$, $R^2$, skorygowane $R^2$) oraz parametrów indywidualnych predyktorów ($b$, $SE$, $95\\%\\text{ CI}$, $\\beta$, $t$, $p$, $sr^2$).',
       },
     ],
   },

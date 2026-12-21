@@ -74,7 +74,7 @@ Czytając artykuł naukowy lub projektując własne badanie, zadaj kolejno dwa p
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
 - Trzy warunki wnioskowania przyczynowego (kanon Milla): **współzmienność**, **następstwo czasowe** oraz **eliminacja alternatywnych wyjaśnień** (kanon jednej różnicy).
 - Sam fakt użycia testu $t$ lub analizy wariancji (ANOVA) **nie czyni badania eksperymentem**! O charakterze badania decyduje procedura (manipulacja + randomizacja), a nie użyty test statystyczny.

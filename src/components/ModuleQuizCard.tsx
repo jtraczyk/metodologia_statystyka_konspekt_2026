@@ -90,7 +90,7 @@ export const ModuleQuizCard: React.FC<ModuleQuizCardProps> = ({
           </div>
           <div>
             <h3 className="font-bold text-[#1f2d35] text-sm sm:text-base">
-              Sprawdź się! Pytania kontrolne do modułu
+              Pytania samokontrolne do modułu
             </h3>
             <p className="text-[11px] text-[#5a6c77]">
               Aktywne przypominanie (efekt testowania) utrwala pojęcia skuteczniej niż ponowne czytanie
@@ -192,8 +192,8 @@ export const ModuleQuizCard: React.FC<ModuleQuizCardProps> = ({
                 >
                   <div className="font-bold mb-1">
                     {isCorrect
-                      ? 'Świetnie! Poprawna odpowiedź.'
-                      : 'Sprawdź wyjaśnienie merytoryczne:'}
+                      ? 'Poprawna odpowiedź.'
+                      : 'Wyjaśnienie merytoryczne:'}
                   </div>
                   <InlineQuizMath text={q.explanation} />
                 </div>

@@ -82,7 +82,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
               Grupa A: Normalny
             </text>
             <text x="232" y="24" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="700">
-              Grupa B: Dwumodalny!
+              Grupa B: Dwumodalny
             </text>
             {/* Unimodal violin left */}
             <path
@@ -102,7 +102,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
             />
             <circle cx="232" cy="95" r="14" fill="none" stroke="#f87171" strokeWidth="1.8" strokeDasharray="3 2" />
             <text x="232" y="170" textAnchor="middle" fill="#fca5a5" fontSize="9.5" fontWeight="700">
-              Przewężenie pośrodku!
+              Przewężenie w środku
             </text>
           </g>
         );
@@ -168,7 +168,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
             </text>
             <line x1="152" y1="44" x2="152" y2="152" stroke="#f87171" strokeWidth="2.2" strokeDasharray="4 2" />
             <text x="166" y="36" textAnchor="start" fill="#fca5a5" fontSize="10" fontWeight="800">
-              M = 48 (ciągnięta w prawo →)
+              M = 48 (przesunięta w prawo →)
             </text>
           </g>
         );
@@ -239,7 +239,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
               strokeWidth="2.5"
             />
             <text x="160" y="22" textAnchor="middle" fill="#fbbf24" fontSize="10" fontWeight="800">
-              Leptokurtyczny (γ₂ &gt; 0): smukły szczyt + grube ogony!
+              Leptokurtyczny (γ₂ &gt; 0): smukły szczyt i grube ogony
             </text>
             <circle cx="48" cy="142" r="7" fill="none" stroke="#f87171" strokeWidth="1.6" />
             <circle cx="272" cy="142" r="7" fill="none" stroke="#f87171" strokeWidth="1.6" />
@@ -353,7 +353,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
                   <circle cx={mid} cy={y} r="3.8" fill={col} />
                   {r.miss && (
                     <text x={x2 + 6} y={y + 3} fill="#fca5a5" fontSize="9" fontWeight="800">
-                      Chybienie (p &lt; 0,05)!
+                      Chybienie (p &lt; 0,05)
                     </text>
                   )}
                 </g>
@@ -445,7 +445,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
               <>
                 <circle cx="264" cy="36" r="6" fill="#ef9421" stroke="#fff" strokeWidth="2" />
                 <text x="252" y="34" textAnchor="end" fill="#fbbf24" fontSize="9.5" fontWeight="800">
-                  1 wartość odstająca! →
+                  1 wartość odstająca →
                 </text>
               </>
             )}
@@ -498,7 +498,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
               <line x1="34" y1="60" x2="286" y2="60" stroke="#84c5ba" strokeWidth="1.5" />
               <line x1="34" y1="122" x2="286" y2="122" stroke="#475569" />
               <text x="46" y="51" fill="#84c5ba" fontSize="9.5" fontWeight="800">Predyktor</text>
-              <text x="135" y="51" fill="#84c5ba" fontSize="9.5" fontWeight="800">b ( równanie )</text>
+              <text x="135" y="51" fill="#84c5ba" fontSize="9.5" fontWeight="800">b (równanie)</text>
               <text x="212" y="51" fill="#fbbf24" fontSize="9.5" fontWeight="800">β (siła)</text>
               <text x="260" y="51" fill="#38bdf8" fontSize="9.5" fontWeight="800">sr²</text>
               <text x="46" y="82" fill="#e2e8f0" fontSize="9.5">Sen (X₁)</text>
@@ -510,7 +510,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
               <text x="212" y="106" fill="#fbbf24" fontSize="9.5" fontWeight="700">−0,39</text>
               <text x="256" y="106" fill="#38bdf8" fontSize="9.5">0,14</text>
               <text x="160" y="139" textAnchor="middle" fill="#cbd5e1" fontSize="9" fontWeight="700">
-                Gotowa tabela APA 7 aktualizowana na żywo!
+                Tabela APA 7 aktualizowana na bieżąco
               </text>
             </g>
           );
@@ -532,7 +532,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
               <>
                 <line x1="88" y1="142" x2="238" y2="62" stroke="#fbbf24" strokeWidth="3.5" strokeDasharray="5 3" />
                 <text x="160" y="30" textAnchor="middle" fill="#fca5a5" fontSize="10" fontWeight="800">
-                  VIF &gt; 5: punkty na jednej linii — chwiejna płaszczyzna!
+                  VIF &gt; 5: współliniowość — niestabilna płaszczyzna
                 </text>
               </>
             ) : (
@@ -549,7 +549,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
                 <circle cx="248" cy="134" r="6.5" fill="#ef4444" stroke="#fff" strokeWidth="2" />
                 <line x1="248" y1="112" x2="248" y2="134" stroke="#ef4444" strokeWidth="2" strokeDasharray="3 2" />
                 <text x="240" y="156" textAnchor="end" fill="#fca5a5" fontSize="9.5" fontWeight="800">
-                  Dᵢ &gt; 0,50 ciągnie róg w dół!
+                  Dᵢ &gt; 0,50 zniekształca nachylenie
                 </text>
               </>
             )}

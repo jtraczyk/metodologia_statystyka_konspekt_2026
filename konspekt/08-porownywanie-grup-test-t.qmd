@@ -61,7 +61,7 @@ Test $t$ dla grup niezależnych stanowi szczególny przypadek **Ogólnego Modelu
 1. **Skala pomiarowa i trafność operacjonalizacji:** zmienna zależna mierzona na skali ilościowej (interwałowej lub ilorazowej), a zmienna grupująca dzieli próbę na dwie rozłączne grupy.
 2. **Niezależność obserwacji (w planie międzygrupowym):** wynik jednego uczestnika nie wpływa na wynik innego uczestnika (zapewniana przez procedurę indywidualnego badania).
 3. **Normalność rozkładu reszt modelu ($e_{ij} = Y_{ij} - \bar{Y}_j$):** założenie normalności dotyczy **rozkładu wyników wewnątrz każdej z porównywanych grup z osobna**, a nie łącznego rozkładu zmiennej zależnej po zmieszaniu obu grup! Weryfikujemy ją za pomocą **wykresu kwantylowego Q–Q**, skośności/kurtozy oraz pomocniczo **testu Shapira-Wilka** ($p > 0{,}05$ oznacza brak istotnego odchylenia od normalności; przy $n_1, n_2 \ge 30$ test $t$ jest dzięki CTG odporny na umiarkowaną skośność).
-4. **Homogeniczność (równość) wariancji w grupach ($\sigma_1^2 = \sigma_2^2$):** weryfikowana **testem Levene’a** ($p < 0{,}05$ sygnalizuje naruszenie równości wariancji). Przy **nierównolicznych grupach ($n_1 \neq n_2$)** naruszenie tego założenia drastycznie przekłamuje poziom błędu I rodzaju klasycznego testu $t$ Studenta!
+4. **Homogeniczność (równość) wariancji w grupach ($\sigma_1^2 = \sigma_2^2$):** weryfikowana **testem Levene’a** ($p < 0{,}05$ sygnalizuje naruszenie równości wariancji). Przy **nierównolicznych grupach ($n_1 \neq n_2$)** naruszenie tego założenia istotnie zniekształca rzeczywisty poziom błędu I rodzaju klasycznego testu $t$ Studenta.
 
 ### Drzewo wyboru procedury przy naruszeniu założeń
 
@@ -69,7 +69,7 @@ Test $t$ dla grup niezależnych stanowi szczególny przypadek **Ogólnego Modelu
 | :--- | :--- | :--- |
 | **Normalność zachowana + równe wariancje** *(Levene $p \ge 0{,}05$)* | **Test $t$ Studenta** *(lub domyślnie test $t$ Welcha)* | $M$ i $SD$ w każdej grupie + **$d$ Cohena** z $95\%\text{ CI}$ |
 | **Normalność zachowana + NIERÓWNE wariancje** *(Levene $p < 0{,}05$)* | **Test $t$ Welcha** *(koryguje błąd standardowy i ułamkowe $df$; zalecany przez metodologów także domyślnie — Delacre i in., 2017)* | $M$ i $SD$ w każdej grupie + **$d$ Cohena** z $95\%\text{ CI}$ |
-| **Silna skośność w małych próbach**, ostre wartości odstające lub **skala porządkowa** | **Test $U$ Manna-Whitneya** *(dla prób niezależnych)* / **test znaków rangowanych Wilcoxona** *(dla prób zależnych)*. *(Uwaga: test $U$ ogólnie weryfikuje dominację stochastyczną — czy wartości w jednej grupie bywają systematycznie wyższe niż w drugiej — a formalnym testem równości median staje się przy zbliżonym kształcie obu rozkładów).* | **Mediana ($Me$)** i **rozstęp międzykwartylowy ($IQR$)** w każdej grupie + **korelacja rangowo-dwuseryjna ($r_{rb}$)** |
+| **Silna skośność w małych próbach**, skrajne wartości odstające lub **skala porządkowa** | **Test $U$ Manna-Whitneya** *(dla prób niezależnych)* / **test znaków rangowanych Wilcoxona** *(dla prób zależnych)*. *(Uwaga: test $U$ ogólnie weryfikuje dominację stochastyczną — czy wartości w jednej grupie są systematycznie wyższe niż w drugiej — a formalnym testem równości median staje się przy zbliżonym kształcie obu rozkładów).* | **Mediana ($Me$)** i **rozstęp międzykwartylowy ($IQR$)** w każdej grupie + **korelacja rangowo-dwuseryjna ($r_{rb}$)** |
 
 ---
 
@@ -92,7 +92,7 @@ Prześledźmy kompletną, wzorcową ścieżkę analizy na zbiorze [`dane/interwe
 
 ### Krok 2. Eksploracja danych, statystyki opisowe i wizualizacja grup
 
-Zanim klikniemy jakikolwiek test istotności, obliczamy statystyki opisowe z podziałem na grupy (`Exploration → Descriptives` w jamovi) oraz generujemy wykres łączący **wykres skrzynkowy, wykres wiolinowy (gęstość) oraz punkty z losowym rozproszeniem (*jitter*)**:
+Przed wykonaniem jakiegokolwiek testu istotności obliczamy statystyki opisowe z podziałem na grupy (`Exploration → Descriptives` w jamovi) oraz generujemy wykres łączący **wykres skrzynkowy, wykres wiolinowy (gęstość) oraz punkty z losowym rozproszeniem (*jitter*)**:
 
 | Grupa (`warunek`) | $n$ | $M$ ($\text{kg}$) | $SD$ ($\text{kg}$) | $SE$ ($\text{kg}$) | $Me$ ($\text{kg}$) | $IQR$ ($\text{kg}$) | Skośność ($g_1$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -119,8 +119,8 @@ W oknie `Independent Samples T-Test` zaznaczamy sekcję **Assumption Checks**:
 ::: {.callout-warning}
 ### Jak poprawnie odczytać $p$ w teście Levene’a i teście Shapira-Wilka?
 W testach założeń hipoteza zerowa ($H_0$) mówi o **spełnieniu założenia** (np. $H_0\colon \sigma_1^2 = \sigma_2^2$ — wariancje są równe; $H_0\colon$ rozkład jest normalny). Dlatego:
-- **$p \ge 0{,}05$** oznacza **brak naruszenia założenia** („zielone światło” dla testu klasycznego),
-- **$p < 0{,}05$** oznacza **istotne złamanie założenia**! W naszym zbiorze wynik $F(1, 78) = 4{,}07$; $p = 0{,}047$ informuje, że grupa FIT ma istotnie większą wariancję niż grupa kontrolna, zatem zamiast klasycznego testu $t$ Studenta odczytujemy w kolejnym kroku odporny **test $t$ Welcha**!
+- **$p \ge 0{,}05$** oznacza **brak podstaw do odrzucenia założenia** (uprawniający do zastosowania testu klasycznego),
+- **$p < 0{,}05$** oznacza **istotne naruszenie założenia**. W naszym zbiorze wynik $F(1, 78) = 4{,}07$; $p = 0{,}047$ informuje, że grupa FIT ma istotnie większą wariancję niż grupa kontrolna, zatem zamiast klasycznego testu $t$ Studenta odczytujemy w kolejnym kroku odporny **test $t$ Welcha**.
 :::
 
 ---
@@ -135,11 +135,11 @@ Zaznaczenie w pakiecie `jamovi` trzech wariantów testu daje następującą zbio
 | **Test $t$ Welcha** *(wybrany!)* | **$3{,}65$** | **$67{,}27$** | **$< 0{,}001$** | **$4{,}00$** | **$1{,}10$** | **$[1{,}81;\; 6{,}19]$** | **$d = 0{,}82$** | **$[0{,}36;\; 1{,}27]$** |
 | **Test $U$ Manna-Whitneya** | $429{,}00$ | — | $< 0{,}001$ | — | — | — | $r_{rb} = 0{,}46$ | $[0{,}24;\; 0{,}64]$ |
 
-**Rozszyfrujmy każdą kolumnę wybranego wiersza (Test $t$ Welcha):**
+**Omówienie poszczególnych kolumn wybranego wiersza (Test $t$ Welcha):**
 1. **Różnica średnich ($\bar{X}_1 - \bar{X}_2 = 4{,}00\text{ kg}$):** surowy efekt manipulacji w naturalnych jednostkach pomiaru ($4{,}50 - 0{,}50 = 4{,}00\text{ kg}$).
 2. **$SE$ różnicy ($1{,}10\text{ kg}$):** błąd standardowy różnicy średnich ($\sqrt{s_1^2/n_1 + s_2^2/n_2} = \sqrt{5{,}80^2/40 + 3{,}80^2/40} = 1{,}10\text{ kg}$). Określa przeciętne wahanie różnicy średnich między próbami.
 3. **Statystyka $t$ ($3{,}65$):** iloraz sygnału i szumu ($4{,}00 / 1{,}10 = 3{,}65$) — zaobserwowana różnica między grupami jest aż **$3{,}65$ raza większa** od swojego błędu standardowego! *(Zauważ: ponieważ grupy były równoliczne $n_1 = n_2 = 40$, sama wartość $t = 3{,}65$ w teście Studenta i Welcha jest identyczna, natomiast zmieniły się stopnie swobody!).*
-4. **Stopnie swobody ($df = 67{,}27$):** w teście Welcha liczba stopni swobody jest korygowana wzorem Welcha-Satterthwaite’a w dół z $78$ do ułamkowej wartości $67{,}27$ jako „kara ostrożnościowa” za nierówne wariancje. W raporcie APA 7 zapisujemy ją z dokładnością do dwóch miejsc po przecinku: `$t(67,27)$`.
+4. **Stopnie swobody ($df = 67{,}27$):** w teście Welcha liczba stopni swobody jest korygowana w dół wzorem Welcha-Satterthwaite’a z $78$ do ułamkowej wartości $67{,}27$ (korekta konserwatywna uwzględniająca nierówność wariancji). W raporcie APA 7 zapisujemy ją z dokładnością do dwóch miejsc po przecinku: `$t(67,27)$`.
 5. **Wartość $p$ ($p = 0{,}00052$, raportowana jako $p < 0{,}001$):** gdyby w populacji trening FIT działał dokładnie tak samo jak brak interwencji ($H_0$ prawdziwa), szansa wylosowania różnicy co najmniej $4{,}00\text{ kg}$ wynosiłaby około pięciu dziesięciotysięcznych ($0{,}05\%$). Ponieważ $p < 0{,}05$, **odrzucamy $H_0$ na rzecz $H_1$**.
 6. **$95\%\text{ CI}$ różnicy średnich ($[1{,}81;\; 6{,}19]\text{ kg}$):** zakres wartości różnicy populacyjnej zgodnych z naszymi danymi wynosi od około $1{,}8\text{ kg}$ do $6{,}2\text{ kg}$ na korzyść grupy FIT (przedział nie zawiera zera, co potwierdza istotność na poziomie $\alpha = 0{,}05$).
 
@@ -246,7 +246,7 @@ Przejdź przez poniższy **interaktywny samouczek** oparty na badaniu treningu w
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista przed oddaniem raportu z testu $t$)
+## Podsumowanie: lista kontrolna przed przygotowaniem raportu z testu $t$
 
 - **Nigdy nie pomijaj Kroku 2 i 3:** zawsze sprawdź rozkłady na wykresie oraz wynik testu Levene’a — przy $p < 0{,}05$ w teście Levene’a (szczególnie przy $n_1 \neq n_2$) obowiązkowo raportuj **test $t$ Welcha** z ułamkowymi stopniami swobody.
 - **Nie myl $p$ z testu założeń z $p$ z testu głównego:** $p = 0{,}047$ w teście Levene’a mówi o nierówności wariancji, a dopiero $p < 0{,}001$ w teście $t$ Welcha rozstrzyga hipotezę o różnicy średnich!

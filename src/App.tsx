@@ -311,7 +311,7 @@ export default function App() {
                 onClick={() => handleOpenKonspektChapter('apa7-sciagawka')}
                 className="text-[#344b57] hover:text-[#e28b1f] font-semibold hover:underline cursor-pointer"
               >
-                Ściągawka APA 7
+                Kompendium APA 7
               </button>
               <span className="text-[#cfd8dd]" aria-hidden="true">
                 ·

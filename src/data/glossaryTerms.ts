@@ -255,7 +255,7 @@ export const GLOSSARY_SECTIONS: GlossarySection[] = [
       {
         "termPl": "centyl (percentyl) i kwantyl",
         "termEn": "percentile & quantile",
-        "definition": "Wartość zmiennej poniżej której pada zadany odsetek (np. $25\\%$, $50\\%$, $90\\%$) uporządkowanych obserwacji."
+        "definition": "Wartość zmiennej, poniżej której znajduje się zadany odsetek (np. $25\\%$, $50\\%$, $90\\%$) uporządkowanych obserwacji."
       },
       {
         "termPl": "wartość odstająca (obserwacja odstająca)",
@@ -444,7 +444,7 @@ export const GLOSSARY_SECTIONS: GlossarySection[] = [
       {
         "termPl": "prerejestracja i raport rejestrowany",
         "termEn": "preregistration & Registered Report",
-        "definition": "Zamrożenie planu hipotez i analiz przed zebraniem danych (prerejestracja — pisownia łączna, nie „przerejestrowanie”) oraz recenzowanie i akceptacja artykułu przed zebraniem danych (raport rejestrowany), co eliminuje błąd publikacyjny (efekt szuflady)."
+        "definition": "Utrwalenie (zapisanie ze znacznikiem czasu) planu hipotez i analiz przed zebraniem danych (prerejestracja — pisownia łączna, nie „przerejestrowanie”) oraz recenzowanie i akceptacja artykułu przed zebraniem danych (raport rejestrowany), co eliminuje błąd publikacyjny (efekt szuflady)."
       },
       {
         "termPl": "świadoma zgoda, wprowadzenie w błąd (decepcja) i procedura odkłamania",

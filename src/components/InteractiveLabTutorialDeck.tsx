@@ -256,7 +256,7 @@ export const InteractiveLabTutorialDeck: React.FC<InteractiveLabTutorialDeckProp
             <MousePointerClick className="w-4 h-4 text-[#e28b1f] shrink-0 mt-0.5" />
             <div>
               <strong className="text-[#9a5508] block mb-0.5">
-                Twój ruch w aplikacji:
+                Instrukcja wykonania w symulatorze:
               </strong>
               <span>{step.userAction}</span>
             </div>
@@ -281,7 +281,7 @@ export const InteractiveLabTutorialDeck: React.FC<InteractiveLabTutorialDeckProp
             <div className="p-3.5 rounded-xl bg-[#f4f6f7] border border-[#cfd8dd] space-y-2">
               <div className="flex items-center gap-1.5 text-xs font-bold text-[#1f2d35]">
                 <Sparkles className="w-3.5 h-3.5 text-[#ef9421]" />
-                <span>Szybkie wyzwanie: {step.checkpoint.prompt}</span>
+                <span>Pytanie sprawdzające: {step.checkpoint.prompt}</span>
               </div>
               <div className="space-y-1.5">
                 {step.checkpoint.options.map((opt, oIdx) => {
@@ -371,7 +371,7 @@ export const InteractiveLabTutorialDeck: React.FC<InteractiveLabTutorialDeckProp
             className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2a7b6f] hover:bg-[#1f5e54] text-white text-xs font-bold shadow-2xs active:scale-95 transition-all cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 fill-current" />
-            <span>Przetestuj w symulatorze →</span>
+            <span>Uruchom w symulatorze →</span>
           </button>
         )}
       </div>

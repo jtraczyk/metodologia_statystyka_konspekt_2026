@@ -1,6 +1,6 @@
 # Ćwiczenie 3: Eksperymenty symulacyjne (test $t$, moc statystyczna, korelacja i regresja) oraz raportowanie APA 7
 
-> **Powiązane moduły konspektu:** [Moduł 08 (Test $t$)](../konspekt/08-porownywanie-grup-test-t.qmd), [Moduł 09 (Korelacja)](../konspekt/09-korelacja-i-wspolzmiennosc.qmd), [Moduł 10 (Regresja)](../konspekt/10-regresja-liniowa-i-diagnostyka.qmd), [Moduł 11 (Wielkość efektu i moc)](../konspekt/11-wielkosc-efektu-moc-i-otwarta-nauka.qmd) oraz [Ściągawka APA 7](../zasoby/sciagawka-dobor-testu-i-apa7.md)
+> **Powiązane moduły konspektu:** [Moduł 08 (Test $t$)](../konspekt/08-porownywanie-grup-test-t.qmd), [Moduł 09 (Korelacja)](../konspekt/09-korelacja-i-wspolzmiennosc.qmd), [Moduł 10 (Regresja)](../konspekt/10-regresja-liniowa-i-diagnostyka.qmd), [Moduł 11 (Wielkość efektu i moc)](../konspekt/11-wielkosc-efektu-moc-i-otwarta-nauka.qmd) oraz [Kompendium APA 7](../zasoby/sciagawka-dobor-testu-i-apa7.md)
 
 ---
 
@@ -41,7 +41,7 @@ W **Laboratorium 5** ustaw bardzo małą wielkość efektu $d = 0{,}15$ (poniże
 <details>
 <summary>Sprawdź rozwiązanie i wniosek metodologiczny</summary>
 
-- Aby przy $d = 0{,}15$ osiągnąć moc $80\%$ ($\alpha = 0{,}05$, test dwustronny), potrzeba około **$n \approx 700$ osób na grupę** ($N \approx 1400$ łącznie; w suwaku symulatora już przy maksymalnym $n = 200$ widać wzrost szansy uzyskania $p < 0{,}05$). W próbach liczących kilka tysięcy osób nawet mikroskopijne różnice ($d = 0{,}05$) dają $p < 0{,}01$ — dlatego w każdym raporcie APA obowiązkowo komentujemy **wielkość efektu** i jej praktyczną wagę, a nie samo $p$.
+- Aby przy $d = 0{,}15$ osiągnąć moc $80\%$ ($\alpha = 0{,}05$, test dwustronny), potrzeba około **$n \approx 700$ osób na grupę** ($N \approx 1400$ łącznie; w suwaku symulatora już przy maksymalnym $n = 200$ widać wzrost prawdopodobieństwa uzyskania $p < 0{,}05$). W próbach liczących kilka tysięcy osób nawet znikome różnice ($d = 0{,}05$) dają $p < 0{,}01$ — dlatego w każdym raporcie APA obowiązkowo komentujemy **wielkość efektu** i jej praktyczną wagę, a nie samo $p$.
 </details>
 
 ---

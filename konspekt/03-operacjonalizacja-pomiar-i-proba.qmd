@@ -18,7 +18,7 @@ Ze względu na ciągłość dziedziny wartości wyróżniamy:
   - *Uwaga terminologiczna:* w planach nieeksperymentalnych (korelacyjnych), gdzie badacz nie manipuluje zmienną, zamiast terminu „zmienna niezależna” precyzyjniej używać określenia **predyktor** (zmienna wyjaśniająca, $X$).
 - **Zmienna zależna (ZZ, ang. *dependent variable*, DV):** zmienna poddawana pomiarowi, której wartości — zgodnie z hipotezą — zależą od oddziaływania zmiennej niezależnej (pełni rolę **skutku**, np. wynik w teście ze statystyki). W badaniach korelacyjnych jej odpowiednikiem jest **zmienna kryterialna** (zmienna wyjaśniana, $Y$).
 - **Zmienna zakłócająca (ang. *confounding variable* / *confounder*):** niekontrolowana zmienna uboczna, która jest jednocześnie powiązana ze zmienną niezależną (różnicuje porównywane grupy) oraz wpływa na zmienną zależną, tworząc fałszywe lub alternatywne wyjaśnienie zaobserwowanego efektu.
-- **Współzmienna (kowariata, ang. *covariate*):** zmienna ilościowa towarzyszaca (np. wiek lub pomiar początkowy w preteście), którą badacz mierzy przed manipulacją, aby statystycznie skontrolować jej wariancję (np. w analizie kowariancji ANCOVA lub regresji wielokrotnej).
+- **Współzmienna (kowariata, ang. *covariate*):** zmienna ilościowa towarzysząca (np. wiek lub pomiar początkowy w preteście), którą badacz mierzy przed manipulacją, aby statystycznie skontrolować jej wariancję (np. w analizie kowariancji ANCOVA lub regresji wielokrotnej).
 
 ---
 
@@ -30,7 +30,7 @@ Ze względu na ciągłość dziedziny wartości wyróżniamy:
 - **Wskaźniki samoopisowe (kwestionariuszowe):** np. wynik w Skróconej Skali Lęku Matematycznego (AMAS) lub Skali Satysfakcji z Życia (SWLS).
 - **Wskaźniki fizjologiczne i neuroobrazowe:** np. częstość akcji serca, przewodnictwo skórne, aktywacja ciała migdałowatego w badaniu fMRI.
 
-Ta sama właściwość (np. ciśnienie tętnicze krwi lub lęk) może zostać zmierzona na różnych poziomach precyzji: jako kategoria **nominalna** (*w normie / poza normą*), **porządkowa** (*niskie / umiarkowane / wysokie*) lub **ilościowa** (*$120\text{ mmHg}$*). Z reguły pomiar ilościowy zachowuje najwięcej informacji statystycznej — sztuczna dychotomizacja zmiennych ciągłych przed analizą (np. podział skali lęku po medianie na grupy „niski lęk” vs „wysoki lęk”) drastycznie obniża moc statystyczną i zaciera różnice wewnątrz grup!
+Ta sama właściwość (np. ciśnienie tętnicze krwi lub lęk) może zostać zmierzona na różnych poziomach precyzji: jako kategoria **nominalna** (*w normie / poza normą*), **porządkowa** (*niskie / umiarkowane / wysokie*) lub **ilościowa** (*$120\text{ mmHg}$*). Z reguły pomiar ilościowy zachowuje najwięcej informacji statystycznej — sztuczna dychotomizacja zmiennych ciągłych przed analizą (np. podział skali lęku według mediany na grupy „niski lęk” i „wysoki lęk”) istotnie obniża moc statystyczną i zaciera zróżnicowanie wewnątrz grup.
 
 ::: {.callout-note}
 ### Przykład projektowy: Wielopoziomowa operacjonalizacja konstruktu „stres egzaminacyjny”
@@ -50,7 +50,7 @@ Klasyfikacja zaproponowana przez Stanleya Smitha Stevensa (1946) porządkuje ska
 | :--- | :--- | :--- | :--- |
 | **1. Nominalna** *(ang. nominal)* | Równoważność ($A = B$ lub $A \neq B$). Liczby są jedynie etykietami kategorii. | Liczebności ($n$), procenty, **dominanta ($Mo$)**, test niezależności $\chi^2$. *Nie wolno liczyć mediany ani średniej.* | Kolor oczu, przydział do grupy badawczej, numer indeksu studenckiego, kategoria diagnostyczna ICD-11. |
 | **2. Porządkowa** *(ang. ordinal)* | Równoważność + porządkowanie ($A < B$). Odległości między rangami nie muszą być równe. | Dominanta, **mediana ($Me$)**, kwartyle, **centyle** (inaczej percentyle), rozstęp międzykwartylowy ($IQR$), $\rho$ Spearmana, $\tau$ Kendalla, test $U$ Manna-Whitneya. | Poziom wykształcenia, stopień zaawansowania objawów (*łagodny / umiarkowany / ciężki*), pojedyncza pozycja skali Likerta. |
-| **3. Interwałowa** *(ang. interval)* | Równe przedziały (stała jednostka miary: $A - B = C - D$), lecz **brak zera bezwzględnego** (zero jest umowne). | Dodawanie i odejmowanie, **średnia arytmetyczna ($M$)**, **odchylenie standardowe ($SD$)**, $r$ Pearsona, test $t$ Studenta, ANOVA, regresja. *Nie wolno tworzyć ilorazów („dwa razy więcej”).* | Wyniki wystandaryzowanych testów inteligencji (np. WAIS-R, gdzie różnica między IQ 100 a 115 odpowiada różnicy między 115 a 130, lecz IQ = 0 nie oznacza braku intelektu), temperatura w °C. |
+| **3. Interwałowa** *(ang. interval)* | Równe przedziały (stała jednostka miary: $A - B = C - D$), lecz **brak zera bezwzględnego** (zero jest umowne). | Dodawanie i odejmowanie, **średnia arytmetyczna ($M$)**, **odchylenie standardowe ($SD$)**, $r$ Pearsona, test $t$ Studenta, ANOVA, regresja. *Nie wolno tworzyć ilorazów („dwa razy więcej”).* | Wyniki wystandaryzowanych testów inteligencji (np. WAIS-R, gdzie różnica między IQ 100 a 115 odpowiada różnicy między 115 a 130, lecz IQ = 0 nie oznacza całkowitego braku inteligencji), temperatura w °C. |
 | **4. Ilorazowa** *(ang. ratio)* | Równe przedziały + **zero bezwzględne** oznaczające całkowity brak mierzonej cechy ($A / B$). | Pełen zakres operacji arytmetycznych (w tym mnożenie i dzielenie), średnia geometryczna, **współczynnik zmienności ($CV$)**. | Czas reakcji (ms), liczba poprawnych odpowiedzi, masa ciała (kg), dochód, temperatura w skali Kelvina. |
 
 ::: {.callout-note}
@@ -78,7 +78,7 @@ Ponieważ przebadanie całej **populacji** (ang. *population*, np. wszystkich do
 
 ### 1. Dobór losowy (probabilistyczny, ang. *probability sampling*)
 
-Wymaga posiadania **operatu losowania** (pełnej listy jednostek populacji), a każda jednostka ma znane i niezerowe prawdopodobieństwo trafienia do próby:
+Wymaga posiadania **operatu losowania** (pełnej listy jednostek populacji), a każda jednostka ma znane i niezerowe prawdopodobieństwo włączenia do próby:
 
 - **Losowanie proste (ang. *simple random sampling*):** każda jednostka losowana jest niezależnie ze stałym prawdopodobieństwem (jak w rzutach monetą Bernoulliego — w małych próbach faktyczna liczebność może się nieznacznie wahać) lub w wariancie **losowania pełnego** (ang. *complete random sampling*), gdzie losujemy dokładnie ustaloną liczbę $n$ elementów z $N$.
 - **Losowanie warstwowe (ang. *stratified sampling*):** populację dzielimy najpierw na jednorodne warstwy względem ważnej cechy (np. wiek, wielkość miejscowości), a następnie losujemy niezależnie wewnątrz każdej warstwy, gwarantując idealne odwzorowanie struktury populacji i mniejszy błąd standardowy.
@@ -98,17 +98,17 @@ Stosowany wtedy, gdy nie dysponujemy operatem losowania całej populacji — pow
 ### Kluczowe rozróżnienie egzaminacyjne: Losowy dobór próby $\neq$ Randomizacja!
 Studenci często mylą te dwa pojęcia, choć odpowiadają one za **zupełnie inne rodzaje trafności**:
 - **Losowy dobór próby z populacji** (*Jak uczestnicy trafili do badania?*) decyduje o reprezentatywności i **trafności zewnętrznej** (prawie do uogólnienia wyników na całą populację).
-- **Randomizacja — losowy przydział do warunków** (*Jak zrekrutowanych już uczestników rozdzielono między grupę eksperymentalną a kontrolną?*) decyduje o równoważności grup na starcie i **trafności wewnętrznej** (prawie do wnioskowania przyczynowo-skutkowego).
+- **Randomizacja — losowy przydział do warunków** (*Jak zrekrutowanych już uczestników rozdzielono między grupę eksperymentalną a kontrolną?*) decyduje o równoważności grup w punkcie wyjścia i **trafności wewnętrznej** (prawie do wnioskowania przyczynowo-skutkowego).
 Większość eksperymentów psychologicznych korzysta z **nielosowego (wygodnego) doboru próby**, ale stosuje rygorystyczną **randomizację** do warunków!
 :::
 
 ---
 
-## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+## Podsumowanie kluczowych wniosków z modułu
 
 - Terminów **zmienna niezależna (ZN)** i **zmienna zależna (ZZ)** używamy dla planów z manipulacją; w badaniach obserwacyjnych i regresyjnych posługujemy się pojęciami **predyktora ($X$)** i **zmiennej kryterialnej ($Y$)**.
 - Cztery skale Stevensa tworzą hierarchię: **nominalna** ($=$) $\rightarrow$ **porządkowa** ($<$) $\rightarrow$ **interwałowa** ($-$, stała jednostka bez zera bezwzględnego) $\rightarrow$ **ilorazowa** ($/$, z zerem bezwzględnym).
 - Nigdy nie kategoryzuj niepotrzebnie zmiennych ciągłych (np. dzieląc po medianie) — tracisz precyzję i moc testu.
 - Odróżniaj **losowy dobór próby z populacji** (trafność zewnętrzna) od **randomizacji do warunków** (trafność wewnętrzna).
 
-👉 *Sprawdź umiejętność rozpoznawania skal pomiarowych w 10 zadaniach praktycznych w pliku [`cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md`](../cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md).*
+*Umiejętność rozpoznawania skal pomiarowych można przećwiczyć na 10 zadaniach praktycznych w arkuszu [`cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md`](../cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md).*

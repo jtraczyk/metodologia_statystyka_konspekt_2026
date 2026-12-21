@@ -10,7 +10,7 @@ Materiał łączy treści wykładowe, przykłady empiryczne z literatury psychol
 
 W pracy psychologa — zarówno badacza, jak i praktyka (klinicysty, diagnosty, psychologa edukacji czy organizacji) — kompetencje metodologiczne i statystyczne pełnią podwójną funkcję:
 
-- **Znajomość czynna:** pozwala samodzielnie formułować pytania badawcze, projektować trafne i etyczne badania empiryczne, dobierać adekwatne metody analizy danych (np. w darmowych środowiskach **jamovi**, **R** lub **Python**), tworzyć czytelne wizualizacje oraz rzetelnie raportować uzyskane rezultaty zgodnie ze standardami APA 7 (zob. [Ściągawkę doboru testu i raportowania APA 7](../zasoby/sciagawka-dobor-testu-i-apa7.md)).
+- **Znajomość czynna:** pozwala samodzielnie formułować pytania badawcze, projektować trafne i etyczne badania empiryczne, dobierać adekwatne metody analizy danych (np. w darmowych środowiskach **jamovi**, **R** lub **Python**), tworzyć czytelne wizualizacje oraz rzetelnie raportować uzyskane rezultaty zgodnie ze standardami APA 7 (zob. [Kompendium doboru testu i raportowania APA 7](../zasoby/sciagawka-dobor-testu-i-apa7.md)).
 - **Znajomość bierna:** umożliwia krytyczną ocenę doniesień naukowych, odróżnianie praktyk opartych na dowodach (ang. *evidence-based practice*) od pseudonauki i chwytów marketingowych, a także prawidłową interpretację wskaźników psychometrycznych w testach diagnostycznych.
 
 ---
@@ -31,7 +31,7 @@ Układ rozdziałów odwzorowuje pełny cykl procesu badawczego — od postawieni
 | **[Moduł 08](08-porownywanie-grup-test-t.qmd)** | Test $t$ Studenta i Welcha, błędy I i II rodzaju, założenia GLM | **Laboratorium 5** (Test $t$ i moc) · [Ćwiczenie 3 (Część A)](../cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md) |
 | **[Moduł 09](09-korelacja-i-wspolzmiennosc.qmd)** | $r$ Pearsona, $\rho$ Spearmana, $\tau$ Kendalla, $\chi^2$, korelacja cząstkowa i $sr$ | **Laboratorium 6** (Korelacja) · [`sen-stres-koncentracja.csv`](../dane/sen-stres-koncentracja.csv) |
 | **[Moduł 10](10-regresja-liniowa-i-diagnostyka.qmd)** | Regresja prosta, wielokrotna i hierarchiczna, $VIF$, reszty, odległość Cooka | **Laboratorium 7** (Regresja 2D/3D) · [`covid-ryzyko-intencje.csv`](../dane/covid-ryzyko-intencje.csv) |
-| **[Moduł 11](11-wielkosc-efektu-moc-i-otwarta-nauka.qmd)** | $d$ Cohena, moc $1-\beta$, *p-hacking*, *HARKing*, replikacje, prerejestracja | **Laboratorium 5** (Analiza mocy) · [Ściągawka APA 7](../zasoby/sciagawka-dobor-testu-i-apa7.md) |
+| **[Moduł 11](11-wielkosc-efektu-moc-i-otwarta-nauka.qmd)** | $d$ Cohena, moc $1-\beta$, *p-hacking*, *HARKing*, replikacje, prerejestracja | **Laboratorium 5** (Analiza mocy) · [Kompendium APA 7](../zasoby/sciagawka-dobor-testu-i-apa7.md) |
 | **[Moduł 12](12-zrodla-danych-i-etyka-badan.qmd)** | Dane jakościowe, fMRI/EEG, *Big Data*, LLM, etyka PTP/APA, unikanie plagiatu | [Ćwiczenie 4 (Etyka i parafraza naukowa)](../cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md) |
 
 ---
@@ -40,6 +40,6 @@ Układ rozdziałów odwzorowuje pełny cykl procesu badawczego — od postawieni
 
 Badania psychologii poznawczej nad uczeniem się (m.in. Roediger i Karpicke, 2006; Dunlosky i in., 2013) jednoznacznie pokazują, że wielokrotne bierne czytanie notatek i zakreślanie tekstu daje złudzenie płynności (ang. *illusion of competence*), ale słabą trwałość pamięciową. Znacznie wyższą skuteczność zapewniają trzy strategie wbudowane bezpośrednio w tę aplikację:
 
-1. **Aktywne wydobywanie z pamięci — *efekt testowania* (ang. *testing effect*):** na końcu każdego z 12 modułów rozwiąż interaktywny mini-quiz **„Sprawdź się!”** i dopiero po udzieleniu odpowiedzi przeczytaj uzasadnienie merytoryczne.
-2. **Uczenie się przez interaktywny samouczek i symulację:** w modułach **04, 05, 08, 09, 10 i 11** znajdziesz wbudowane **interaktywne samouczki krok po kroku** (działające jak prezentacja i przewodnik z gier komputerowych na konkretnych przypadkach badawczych), a w każdym z **Laboratoriów 1–7** możesz jednym kliknięciem uruchomić żywy pasek **„Samouczek”**, który automatycznie przeprowadzi Cię przez kolejne ustawienia symulatora.
+1. **Aktywne wydobywanie z pamięci — *efekt testowania* (ang. *testing effect*):** na końcu każdego z 12 modułów rozwiąż interaktywne **pytania samokontrolne** i dopiero po udzieleniu odpowiedzi zapoznaj się z uzasadnieniem merytorycznym.
+2. **Uczenie się przez interaktywny samouczek i symulację:** w modułach **04, 05, 08, 09, 10 i 11** zamieszczono **interaktywne samouczki krok po kroku** oparte na konkretnych przykładach badawczych, a w każdym z **Laboratoriów 1–7** można uruchomić aktywny pasek **„Samouczek”**, który automatycznie przeprowadza przez kolejne etapy pracy z symulatorem.
 3. **Praca na rzeczywistych arkuszach danych:** w zakładce **Ćwiczenia i APA 7** oraz **Zbiory danych CSV** (w lewym panelu czytnika) pobierz pliki `.csv`, odtwórz analizy we własnym programie **jamovi** lub **R** i porównaj swoje wnioski z rozwijanymi rozwiązaniami wzorcowymi. Wszystkie pojęcia sprawdzisz w każdej chwili w podręcznym [Słowniku terminologicznym PL–EN](../SLOWNIK.md).

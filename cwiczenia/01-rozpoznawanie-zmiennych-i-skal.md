@@ -88,8 +88,8 @@ W systemie dziekanatowym widnieją oceny z przedmiotu: `2,0`, `3,0`, `3,5`, `4,0
 <details>
 <summary>Sprawdź rozwiązanie i uzasadnienie</summary>
 
-- **Skala pomiarowa:** formalnie **porządkowa**! Zwróć uwagę na dwie rzeczy: po pierwsze w polskiej skali akademickiej nie istnieje ocena `2,5` (przeskok między `2,0` a `3,0` wynosi całą jednostkę i często odpowiada progowi $51\%$ punktów, podczas gdy kolejne stopnie dzielą przedziały co $10\%$ punktów i pół oceny). Odległości merytoryczne między stopniami nie są równe.
-- **Właściwe statystyki opisowe:** dla pojedynczej oceny najbardziej adekwatna jest **mediana ($Me$)**, rozkład częstości i $IQR$ (choć administracyjnie uczelnie obliczają średnią ocen ze wielu przedmiotów jako wskaźnik quasi-interwałowy).
+- **Skala pomiarowa:** formalnie **porządkowa**. W polskiej skali akademickiej nie istnieje ocena `2,5` — przeskok między `2,0` a `3,0` wynosi całą jednostkę (i często odpowiada progowi $51\%$ punktów), podczas gdy kolejne stopnie dzielą przedziały co $10\%$ punktów i pół oceny. Odległości merytoryczne między stopniami nie są zatem równe.
+- **Właściwe statystyki opisowe:** dla pojedynczej oceny najbardziej adekwatna jest **mediana ($Me$)**, rozkład częstości i $IQR$ (choć administracyjnie uczelnie obliczają średnią ocen z wielu przedmiotów jako wskaźnik quasi-interwałowy).
 </details>
 
 ---
@@ -120,7 +120,7 @@ Każdy student posiada unikatowy pięciocyfrowy numer albumu (np. `54120`, `6189
 
 ### Zadanie 10. Pojedyncze pytanie ze skali Likerta vs łączny wynik kwestionariusza
 *(a)* Pojedyncze pytanie: *„Czy zrozumiałeś/aś klasyfikację zmiennych wg Stevensa?”* (`1 = Zdecydowanie nie`, `2 = Raczej nie`, `3 = Trudno powiedzieć`, `4 = Raczej tak`, `5 = Zdecydowanie tak`).
-*(b)* Suma punktów z 20-itemowego, zwalidowanego kwestionariusza lęku jako cechy.
+*(b)* Suma punktów z 20-pozycyjnego, zwalidowanego kwestionariusza lęku jako cechy.
 
 <details>
 <summary>Sprawdź rozwiązanie i uzasadnienie</summary>

@@ -195,14 +195,14 @@ const LAB_BUTTONS_BY_CALLOUT_ID = {
 };
 
 const TUTORIAL_DECK_BY_CALLOUT_ID = {
-  'lab-callout-1': { id: 'lab-1', tocLabel: '🎮 Samouczek: Lab 1 (Wykres skrzynkowy i wiolinowy)' },
-  'lab-callout-2': { id: 'lab-2', tocLabel: '🎮 Samouczek: Lab 2 (Centralne twierdzenie graniczne)' },
-  'lab-callout-3': { id: 'lab-3', tocLabel: '🎮 Samouczek: Lab 3 (Rozkłady, wynik z i Q–Q)' },
-  'lab-callout-4': { id: 'lab-4', tocLabel: '🎮 Samouczek: Lab 4 (Przedziały ufności i taniec p)' },
-  'lab-callout-5': { id: 'lab-5', tocLabel: '🎮 Samouczek: Lab 5 (Test t Studenta i błędy α/β)' },
-  'lab-callout-5-power': { id: 'lab-5-power', tocLabel: '🎮 Samouczek: Lab 5 (Analiza mocy i klątwa zwycięzcy)' },
-  'lab-callout-6': { id: 'lab-6', tocLabel: '🎮 Samouczek: Lab 6 (Korelacja r i wartości odstające)' },
-  'lab-callout-7': { id: 'lab-7', tocLabel: '🎮 Samouczek: Lab 7 (Regresja 2D/3D, VIF i Cook)' },
+  'lab-callout-1': { id: 'lab-1', tocLabel: 'Samouczek: Lab 1 (Wykres skrzynkowy i wiolinowy)' },
+  'lab-callout-2': { id: 'lab-2', tocLabel: 'Samouczek: Lab 2 (Centralne twierdzenie graniczne)' },
+  'lab-callout-3': { id: 'lab-3', tocLabel: 'Samouczek: Lab 3 (Rozkłady, wynik z i Q–Q)' },
+  'lab-callout-4': { id: 'lab-4', tocLabel: 'Samouczek: Lab 4 (Przedziały ufności i wartość p)' },
+  'lab-callout-5': { id: 'lab-5', tocLabel: 'Samouczek: Lab 5 (Test t Studenta i błędy α/β)' },
+  'lab-callout-5-power': { id: 'lab-5-power', tocLabel: 'Samouczek: Lab 5 (Analiza mocy i przeszacowanie efektu)' },
+  'lab-callout-6': { id: 'lab-6', tocLabel: 'Samouczek: Lab 6 (Korelacja r i wartości odstające)' },
+  'lab-callout-7': { id: 'lab-7', tocLabel: 'Samouczek: Lab 7 (Regresja 2D/3D, VIF i odległość Cooka)' },
 };
 
 function escapeHtml(str) {

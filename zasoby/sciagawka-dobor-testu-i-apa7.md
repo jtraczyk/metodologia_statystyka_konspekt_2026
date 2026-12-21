@@ -1,4 +1,4 @@
-# Ściągawka: Dobór testu statystycznego i raportowanie wyników wg standardu APA 7 (w języku polskim)
+# Kompendium: Dobór testu statystycznego i raportowanie wyników wg standardu APA 7 (w języku polskim)
 
 Niniejsze zestawienie stanowi podręczny przewodnik do samodzielnego prowadzenia analiz statystycznych (w pakiecie **jamovi**, **R** lub **Python**) oraz poprawnego opisywania wyników badań psychologicznych.
 
@@ -72,7 +72,7 @@ Predyktor: b = X,XX; SE = 0,XX; β = 0,XX; t = X,XX; p = 0,XXX; sr² = 0,XX
 
 ---
 
-## 4. Sześć najczęstszych błędów w pracach zaliczeniowych (Checklista przed oddaniem raportu)
+## 4. Sześć najczęstszych błędów w pracach zaliczeniowych (lista kontrolna przed oddaniem raportu)
 
 1. **Zapis `p = 0,000` lub `p < 0,000`:** prawdopodobieństwo w rozkładzie ciągłym nigdy nie wynosi dokładnie zero! Gdy program (np. jamovi) wyświetla `< .001` lub `0.000`, zawsze zapisujemy **`p < 0,001`**.
 2. **Podanie samej wartości $p$ bez statystyki testowej i stopni swobody:** zapis *(p < 0,05)* bez wartości $t(df)$, $F(df_1, df_2)$ lub $r(df)$ jest w standardzie APA 7 niekompletny.
