@@ -80,3 +80,50 @@ Uzyskanie wyniku $p < 0{,}05$ informuje jedynie, że zaobserwowana różnica jes
 ### Laboratorium interaktywne #5: Porównanie dwóch średnich, błędy I i II rodzaju oraz moc testu
 Otwórz **Laboratorium 5 (Porównanie dwóch średnich)** w portalu kursu. Przełączaj widok osi między skalą statystyki testowej $t$ a skalą wielkości efektu $d$, zmieniaj liczebność grup $n$, wielkość efektu $d$ Cohena, poziom $\alpha$ oraz kierunkowość hipotezy, obserwując na żywo zachowanie obszarów błędu $\alpha$, błędu $\beta$, mocy statystycznej ($1 - \beta$) i losowanych prób empirycznych. Zadania do tego symulatora znajdziesz w pliku [`cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md`](../cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md).
 :::
+
+::: {.callout-note}
+### Pełny przykład obliczeniowy krok po kroku i raport APA 7 (zbiór `interwencja-wyobrazeniowa-fit.csv`)
+W zbiorze [`dane/interwencja-wyobrazeniowa-fit.csv`](../dane/interwencja-wyobrazeniowa-fit.csv) porównujemy redukcję masy ciała po 6 miesiącach między grupą **treningu wyobrażeń funkcjonalnych FIT** ($n_1 = 40$, $\bar{X}_1 = 4{,}50\text{ kg}$, $s_1 = 5{,}80\text{ kg}$) a grupą **bez interwencji** ($n_2 = 40$, $\bar{X}_2 = 0{,}50\text{ kg}$, $s_2 = 3{,}80\text{ kg}$):
+
+1. **Łączone odchylenie standardowe ($s_p$, dla $df = 40 + 40 - 2 = 78$):**
+   $$s_p = \sqrt{\frac{39 \cdot 5{,}80^2 + 39 \cdot 3{,}80^2}{78}} = \sqrt{\frac{33{,}64 + 14{,}44}{2}} = \sqrt{24{,}04} = \mathbf{4{,}90\text{ kg}}$$
+2. **Błąd standardowy różnicy średnich ($SE$):**
+   $$SE_{\bar{X}_1 - \bar{X}_2} = 4{,}90 \cdot \sqrt{\frac{1}{40} + \frac{1}{40}} = 4{,}90 \cdot \sqrt{0{,}05} = \mathbf{1{,}10\text{ kg}}$$
+3. **Statystyka testowa $t$ oraz wielkość efektu $d$ Cohena:**
+   $$t(78) = \frac{4{,}50 - 0{,}50}{1{,}10} = \mathbf{3{,}65}\quad (p < 0{,}001), \qquad d = \frac{4{,}50 - 0{,}50}{4{,}90} = \mathbf{0{,}82}\;(\text{duży efekt})$$
+4. **Wzorcowy zapis w standardzie APA 7:**
+   > Test $t$ Welcha dla prób niezależnych (z uwagi na niejednorodność wariancji) wykazał, że uczestnicy treningu wyobrażeń funkcjonalnych uzyskali istotnie większą redukcję masy ciała ($M = 4{,}50\text{ kg}$; $SD = 5{,}80$) niż osoby z pasywnej grupy kontrolnej ($M = 0{,}50\text{ kg}$; $SD = 3{,}80$), $t(67{,}23) = 3{,}65$; $p < 0{,}001$; $d = 0{,}82$; 95% CI $[0{,}36;\; 1{,}27]$. *(Dla klasycznego testu $t$ Studenta: $t(78) = 3{,}65$; $p < 0{,}001$).*
+:::
+
+<details>
+<summary>Praktyka w pakiecie jamovi i języku R: Test t Studenta, test t Welcha i d Cohena</summary>
+
+```jamovi
+1. Otwórz zbiór dane/interwencja-wyobrazeniowa-fit.csv (i przefiltruj Data → Filters: warunek != 'aktywna_kontrola_mi')
+2. Przejdź do: Analyses → T-Tests → Independent Samples T-Test
+3. Dependent Variables: redukcja_masy_kg | Grouping Variable: warunek
+4. Tests: zaznacz Student's oraz Welch's (lub Mann-Whitney U przy naruszeniu normalności)
+5. Additional Statistics: zaznacz Mean difference (z Confidence Interval 95%), Effect size (z Confidence Interval 95%) oraz Descriptives
+6. Assumption Checks: zaznacz Homogeneity test (Levene's) oraz Normality test (Shapiro-Wilk) i Q-Q plot
+```
+
+```r
+dane_fit <- read.csv("dane/interwencja-wyobrazeniowa-fit.csv")
+podzbior <- subset(dane_fit, warunek != "aktywna_kontrola_mi")
+
+# Domyślnie R wykonuje odporny test t Welcha (var.equal = FALSE):
+t.test(redukcja_masy_kg ~ warunek, data = podzbior)
+
+# Klasyczny test t Studenta przy założeniu równych wariancji:
+t.test(redukcja_masy_kg ~ warunek, data = podzbior, var.equal = TRUE)
+```
+</details>
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- Statystyka $t$ mierzy **stosunek sygnału (różnicy średnich) do szumu (błędu standardowego różnicy)**. Rośnie, gdy zwiększa się różnica średnich lub liczebność próby $n$, a maleje, gdy rośnie wariancja wewnątrzgrupowa.
+- **Błąd I rodzaju ($\alpha$)** to fałszywy alarm (odrzucenie prawdziwej $H_0$); **błąd II rodzaju ($\beta$)** to przeoczenie prawdziwego efektu; **moc statystyczna ($1 - \beta$)** to szansa wykrycia istniejącego efektu.
+- Założenie normalności w teście $t$ dotyczy **reszt wewnątrz grup**, a nie połączonego rozkładu całej próby.
+- Przy nierównych liczebnościach grup ($n_1 \neq n_2$) naruszenie równości wariancji poważnie zniekształca klasyczny test $t$ Studenta — bezpiecznym wyborem domyślnym jest **test $t$ Welcha**.

@@ -30,7 +30,15 @@ Ze względu na ciągłość dziedziny wartości wyróżniamy:
 - **Wskaźniki samoopisowe (kwestionariuszowe):** np. wynik w Skróconej Skali Lęku Matematycznego (AMAS) lub Skali Satysfakcji z Życia (SWLS).
 - **Wskaźniki fizjologiczne i neuroobrazowe:** np. częstość akcji serca, przewodnictwo skórne, aktywacja ciała migdałowatego w badaniu fMRI.
 
-Ta sama właściwość (np. ciśnienie tętnicze krwi lub lęk) może zostać zmierzona na różnych poziomach precyzji: jako kategoria **nominalna** (*w normie / poza normą*), **porządkowa** (*niskie / umiarkowane / wysokie*) lub **ilościowa** (*$120\text{ mmHg}$*). Z reguły pomiar ilościowy zachowuje najwięcej informacji statystycznej — kategoryzowanie zmiennych ciągłych przed analizą prowadzi do utraty mocy statystycznej.
+Ta sama właściwość (np. ciśnienie tętnicze krwi lub lęk) może zostać zmierzona na różnych poziomach precyzji: jako kategoria **nominalna** (*w normie / poza normą*), **porządkowa** (*niskie / umiarkowane / wysokie*) lub **ilościowa** (*$120\text{ mmHg}$*). Z reguły pomiar ilościowy zachowuje najwięcej informacji statystycznej — sztuczna dychotomizacja zmiennych ciągłych przed analizą (np. podział skali lęku po medianie na grupy „niski lęk” vs „wysoki lęk”) drastycznie obniża moc statystyczną i zaciera różnice wewnątrz grup!
+
+::: {.callout-note}
+### Przykład projektowy: Wielopoziomowa operacjonalizacja konstruktu „stres egzaminacyjny”
+Projektując rzetelne badanie nad stresem przed kolokwium ze statystyki, ten sam konstrukt możemy uchwycić z trzech niezależnych perspektyw (tzw. **triangulacja wskaźników**):
+- **Poziom subiektywny (samoopisowy):** suma punktów w Inwentarzu Stanu i Cechy Lęku (STAI — podskala lęku-stanu, skala quasi-interwałowa `20`–`80`) mierzona 15 minut przed wejściem na salę.
+- **Poziom fizjologiczny / biochemiczny:** zmienność rytmu zatokowego serca ($HRV$ w $\text{ms}$, skala ilorazowa) lub stężenie wolnego kortyzolu w ślinie ($\text{nmol/l}$, skala ilorazowa).
+- **Poziom behawioralny:** czas latencji odpowiedzi na zadania numeryczne pod presją czasu ($\text{ms}$, skala ilorazowa) lub liczba poprawek/skreśleń na arkuszu.
+:::
 
 ---
 
@@ -85,5 +93,22 @@ Stosowany wtedy, gdy nie dysponujemy operatem losowania całej populacji — pow
 - **Dobór kwotowy (ang. *quota sampling*):** nielosowy odpowiednik doboru warstwowego — badacz określa z góry liczebności podgrup (np. $50\%$ kobiet i $50\%$ mężczyzn w określonych przedziałach wieku), ale wewnątrz kwot rekrutuje osoby w sposób nielosowy (np. ochotników).
 - **Metoda kuli śnieżnej (ang. *snowball sampling*):** pierwsi zrekrutowani uczestnicy polecają badanie kolejnym osobom ze swojego środowiska; niezastąpiona w badaniu populacji trudno dostępnych lub wrażliwych (np. pacjentów z rzadką chorobą).
 - **Dobór celowy (kryterialny, ang. *purposive sampling*):** celowa selekcja osób spełniających ściśle zdefiniowane kryteria merytoryczne (np. ekspertów w danej dziedzinie, wyczynowych szachistów lub osób po określonym uszkodzeniu neurologicznym).
+
+::: {.callout-warning}
+### Kluczowe rozróżnienie egzaminacyjne: Losowy dobór próby $\neq$ Randomizacja!
+Studenci często mylą te dwa pojęcia, choć odpowiadają one za **zupełnie inne rodzaje trafności**:
+- **Losowy dobór próby z populacji** (*Jak uczestnicy trafili do badania?*) decyduje o reprezentatywności i **trafności zewnętrznej** (prawie do uogólnienia wyników na całą populację).
+- **Randomizacja — losowy przydział do warunków** (*Jak zrekrutowanych już uczestników rozdzielono między grupę eksperymentalną a kontrolną?*) decyduje o równoważności grup na starcie i **trafności wewnętrznej** (prawie do wnioskowania przyczynowo-skutkowego).
+Większość eksperymentów psychologicznych korzysta z **nielosowego (wygodnego) doboru próby**, ale stosuje rygorystyczną **randomizację** do warunków!
+:::
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- Terminów **zmienna niezależna (ZN)** i **zmienna zależna (ZZ)** używamy dla planów z manipulacją; w badaniach obserwacyjnych i regresyjnych posługujemy się pojęciami **predyktora ($X$)** i **zmiennej kryterialnej ($Y$)**.
+- Cztery skale Stevensa tworzą hierarchię: **nominalna** ($=$) $\rightarrow$ **porządkowa** ($<$) $\rightarrow$ **interwałowa** ($-$, stała jednostka bez zera bezwzględnego) $\rightarrow$ **ilorazowa** ($/$, z zerem bezwzględnym).
+- Nigdy nie kategoryzuj niepotrzebnie zmiennych ciągłych (np. dzieląc po medianie) — tracisz precyzję i moc testu.
+- Odróżniaj **losowy dobór próby z populacji** (trafność zewnętrzna) od **randomizacji do warunków** (trafność wewnętrzna).
 
 👉 *Sprawdź umiejętność rozpoznawania skal pomiarowych w 10 zadaniach praktycznych w pliku [`cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md`](../cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md).*

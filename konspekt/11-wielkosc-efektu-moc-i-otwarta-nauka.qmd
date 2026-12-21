@@ -43,6 +43,40 @@ Rzetelne testowanie hipotez wymaga ustalenia i uzasadnienia docelowej wielkości
 - **Oszacowanie efektu z wcześniejszych metaanaliz** (z uwzględnieniem faktu, że pojedyncze publikacje często zawyżają efekty wskutek błędu publikacyjnego).
 - **Jawne uzasadnienie ograniczeniami zasobów (czas, budżet, dostępność populacji klinicznej)** połączone z tzw. analizą czułości (ang. *sensitivity power analysis*), określającą, jak duży efekt badanie jest w stanie wiarygodnie wykryć przy dostępnym $N$.
 
+### Orientacyjna tabela wymaganej wielkości próby (test $t$ dla prób niezależnych, $\alpha = 0{,}05$, dwustronny)
+
+Poniższe zestawienie uzmysławia, jak gwałtownie rośnie wymagana liczba uczestników, gdy badamy subtelne efekty psychologiczne:
+
+| Zakładana wielkość efektu ($d$ Cohena) | Moc $80\%$ *(standard minimum)* | Moc $90\%$ *(zalecana)* | Moc $95\%$ *(replikacje wysokiej mocy)* |
+| :--- | :---: | :---: | :---: |
+| **Efekt mały ($d = 0{,}20$)** | $n = 394$ na grupę (**$N = 788$**) | $n = 527$ (**$N = 1054$**) | $n = 651$ (**$N = 1302$**) |
+| **Efekt umiarkowany ($d = 0{,}50$)** | $n = 64$ na grupę (**$N = 128$**) | $n = 86$ (**$N = 172$**) | $n = 105$ (**$N = 210$**) |
+| **Efekt duży ($d = 0{,}80$)** | $n = 26$ na grupę (**$N = 52$**) | $n = 34$ (**$N = 68$**) | $n = 42$ (**$N = 84$**) |
+
+<details>
+<summary>Praktyka w języku R i jamovi (moduł jpower): Analiza mocy a priori oraz analiza czułości</summary>
+
+```jamovi
+1. Zainstaluj bezpłatny dodatek z biblioteki jamovi: Modules (+) → jamovi library → jpower
+2. Otwórz: Analyses → jpower → Independent Samples T-Test
+3. Wybierz cel obliczeń (Calculate):
+   - Sample size per group (analiza a priori): wpisz Minimally-interesting effect size δ = 0.50, Desired power = 0.80, α = 0.05 (Two-tailed) → wynik: n = 64 na grupę (N = 128)
+   - Effect size (analiza czułości przy ograniczonym budżecie, np. n = 30 na grupę): dowiesz się, że badanie ma 80% mocy dopiero dla dużych efektów δ ≥ 0,74!
+```
+
+```r
+# Wbudowana w podstawowy R funkcja power.t.test() (nie wymaga dodatkowych pakietów!):
+
+# 1. Analiza mocy a priori: ile osób na grupę dla d = 0,50 (sd = 1), mocy 80% i α = 0,05?
+power.t.test(delta = 0.50, sd = 1, sig.level = 0.05, power = 0.80,
+             type = "two.sample", alternative = "two.sided")
+
+# 2. Analiza czułości (sensitivity): jaki minimalny efekt d wykryjemy przy n = 40 na grupę?
+power.t.test(n = 40, sd = 1, sig.level = 0.05, power = 0.80,
+             type = "two.sample", alternative = "two.sided")
+```
+</details>
+
 ::: {.callout-tip #lab-callout-5-power}
 ### Eksperymentuj z analizą mocy w Laboratorium #5
 Wróć do **Laboratorium 5 (Porównanie dwóch średnich)** i wczytaj scenariusz badania o niewystarczającej mocy statystycznej ($n = 14$ na grupę przy $d = 0{,}30$). Zobacz, dlaczego w takim badaniu szansa przeoczenia prawdziwego efektu ($\beta$) przekracza $85\%$, a pojedyncze „istotne” próby wymuszają gigantyczne przeszacowanie wielkości efektu!
@@ -95,3 +129,24 @@ Odpowiedzią psychologii na kryzys replikacyjny stał się ruch **otwartej nauki
 1. **Otwarte dane, materiały i kod analityczny:** umożliwiają niezależną weryfikację obliczeń (odtwarzalność obliczeniowa) oraz wtórne metaanalizy, przy zachowaniu pełnej anonimowości osób badanych.
 2. **Prerejestracja badania (ang. *preregistration*; Simmons, Nelson i Simonsohn, 2021; Nosek i in., 2018):** opatrzony znacznikiem czasu, nieedytowalny dokument zdeponowany w publicznym rejestrze **przed zebraniem (lub przed odkodowaniem) danych**, określający hipotezy, procedurę, uzasadnienie wielkości próby, reguły wykluczania obserwacji oraz dokładny plan analiz statystycznych. Prerejestracja nie zabrania prowadzenia późniejszych analiz eksploracyjnych ani uzasadnionych odstępstw od planu (które należy transparentnie opisać; Lakens, 2024), lecz **wyraźnie oddziela weryfikację konfirmacyjną od eksploracji**, eliminując *p-hacking* oraz *HARKing*.
 3. **Raport rejestrowany (ang. *Registered Report*):** dwuetapowy format publikacji rozwiązujący u źródła **błąd publikacyjny (efekt szuflady, ang. *publication bias / file-drawer problem*)**. Redakcja i recenzenci oceniają najpierw sam wstęp teoretyczny, metodologię i plan analiz (Etap 1) — jeszcze **zanim badacz zbierze dane**. Po uzyskaniu tzw. wstępnej akceptacji (*In-Principle Acceptance*) czasopismo zobowiązuje się opublikować pracę niezależnie od tego, czy wyniki okażą się istotne statystycznie! Analiza Scheel i in. (2021) wykazała, że w tradycyjnych artykułach psychologicznych odsetek potwierdzonych hipotez przekraczał nienaturalne $90\%$, podczas gdy w formacie *Registered Reports* wyniósł realistyczne $44\%$ ($56\%$ wyników zerowych/negatywnych).
+
+::: {.callout-note}
+### Praktyczny wzorzec: Co wpisujemy do formularza prerejestracji (standard *AsPredicted* / OSF)?
+Przygotowując projekt badawczy lub pracę magisterską, przed rozpoczęciem zbierania danych odpowiedz zwięźle na 8 pytań:
+1. **Czy zebrano już jakiekolwiek dane do tego badania?** *(Musi brzmieć: „Nie”).*
+2. **Jaka jest główna hipoteza lub pytanie badawcze?** *(Precyzyjne przewidywanie kierunkowe lub bezkierunkowe).*
+3. **Jaka jest kluczowa zmienna zależna (kryterialna) i jak dokładnie jest obliczana?** *(Konkretny kwestionariusz, zakres punktowy, sposób agregacji).*
+4. **Ile warunków obejmuje badanie i do jakich grup przydzielani są uczestnicy?**
+5. **Jakie dokładnie analizy statystyczne przetestują główną hipotezę?** *(Konkretny test, np. dwustronny test $t$ Welcha porównujący warunek A z B).*
+6. **Jakie są dokładne kryteria wykluczania obserwacji (ang. *outliers / exclusions*)?** *(Np. nieukończenie procedury, błędna odpowiedź w pytaniu kontrolnym uwagi, czasy reakcji $< 150\text{ ms}$).*
+7. **Ile dokładnie obserwacji zostanie zebranych i jakie jest uzasadnienie tej liczby?** *(Analiza mocy, reguła zatrzymania rekrutacji).*
+8. **Analizy dodatkowe / eksploracyjne:** wyraźnie oddzielone od głównego testu konfirmacyjnego.
+:::
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- **Wielkość efektu** ($d$ Cohena, $g$ Hedgesa, $r$, $R^2$) informuje o sile i wadze praktycznej zjawiska niezależnie od wielkości próby $N$; sama wartość $p$ w ogromnej próbie staje się istotna nawet dla efektów bliskich zeru.
+- **Badania o niewystarczającej mocy statystycznej** nie tylko często przeoczają istniejące efekty (wysokie $\beta$), ale też sprawiają, że opublikowane wyniki „istotne” drastycznie zawyżają prawdziwą wielkość efektu w populacji.
+- **Prerejestracja** oddziela testowanie hipotez (*konfirmację*) od poszukiwania wzorców (*eksploracji*), chroniąc przed *p-hackingiem* i *HARKingiem*, a **raporty rejestrowane** eliminują efekt szuflady.

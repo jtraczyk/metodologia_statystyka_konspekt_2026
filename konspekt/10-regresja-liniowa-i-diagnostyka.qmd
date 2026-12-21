@@ -76,3 +76,47 @@ Zanim zinterpretujemy współczynniki $b$, błędy standardowe $SE$ i wartości 
 ### Laboratorium interaktywne #7: Regresja liniowa prosta (2D) i wielokrotna (3D), tabela APA 7 oraz diagnostyka
 Otwórz **Laboratorium 7 (Regresja liniowa)** w portalu kursu. Obracaj interaktywną płaszczyznę MNK w przestrzeni 3D, sprawdź, jak wzrost korelacji między predyktorami ($r_{X_1, X_2}$) podnosi $VIF$ i destabilizuje nachylenie płaszczyzny, prześledź animację układania się reszt w rozkład normalny, dodaj własną obserwację wpływową o wysokiej odległości Cooka ($D_i$) oraz wygeneruj gotową tabelę wyników w standardzie APA 7!
 :::
+
+<details>
+<summary>Praktyka w pakiecie jamovi i języku R: Regresja hierarchiczna i pełna diagnostyka założeń</summary>
+
+Na zbiorze [`dane/covid-ryzyko-intencje.csv`](../dane/covid-ryzyko-intencje.csv) wykonaj dwublokową regresję hierarchiczną z weryfikacją współliniowości i obserwacji wpływowych:
+
+```jamovi
+1. Otwórz zbiór dane/covid-ryzyko-intencje.csv
+2. Analyses → Regression → Linear Regression
+   - Dependent Variable: intencje_behawioralne
+   - Covariates: ocena_ryzyka, obawy_restrykcje
+3. Model Builder (regresja hierarchiczna):
+   - Block 1: ocena_ryzyka → kliknij "+ Add New Block" → Block 2: obawy_restrykcje
+4. Assumption Checks: zaznacz Collinearity statistics (VIF/Tolerance), Normality test (Shapiro-Wilk), Q-Q plot of residuals, Residual plots oraz Data Summary → Cook's distance
+5. Model Fit: zaznacz R, R², Adjusted R², Overall model test (F) oraz Model comparisons (ΔR², ΔF)
+6. Model Coefficients: zaznacz Confidence interval (95%) oraz Standardized estimate (β)
+```
+
+```r
+dane_cov <- read.csv("dane/covid-ryzyko-intencje.csv")
+
+# Blok 1: Regresja prosta | Blok 2: Regresja wielokrotna
+m1 <- lm(intencje_behawioralne ~ ocena_ryzyka, data = dane_cov)
+m2 <- lm(intencje_behawioralne ~ ocena_ryzyka + obawy_restrykcje, data = dane_cov)
+
+summary(m1)
+summary(m2)
+anova(m1, m2)  # Test F dla przyrostu wyjaśnionej wariancji ΔR²
+
+# Diagnostyka: czynnik rozdęcia wariancji VIF (dla 2 predyktorów) i odległość Cooka
+r_x1x2 <- cor(dane_cov$ocena_ryzyka, dane_cov$obawy_restrykcje)
+vif_val <- 1 / (1 - r_x1x2^2)
+max(cooks.distance(m2))  # sprawdzenie, czy żadna obserwacja nie przekracza progu D_i > 0,5
+```
+</details>
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- Współczynnik niestandaryzowany **$b$** wyraża oczekiwaną zmianę $\hat{Y}$ w oryginalnych jednostkach pomiaru na 1 jednostkę wzrostu predyktora (przy stałych pozostałych predyktorach), natomiast **$\beta$** pozwala porównać siłę predyktorów mierzonych na różnych skalach.
+- W **regresji hierarchicznej** o kolejności bloków decyduje **teoria badacza**, a miarą użyteczności nowego bloku jest istotność przyrostu **$\Delta R^2$** (dla jednego predyktora równego $sr^2$). Unikamy automatycznych metod krokowych (*stepwise*).
+- Założenie normalności i stałej wariancji (homoskedastyczności) w regresji dotyczy **reszt modelu ($e_i$)**, a nie samych predyktorów.
+- Zawsze kontroluj **współliniowość predyktorów ($VIF$)** oraz **odległość Cooka ($D_i$)** — nigdy nie usuwaj obserwacji odstających bez jawnego uzasadnienia i analizy wrażliwości.

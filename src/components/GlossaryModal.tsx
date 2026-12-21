@@ -3,13 +3,14 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo } from 'react';
-import { BookMarked, Search, X, Languages } from 'lucide-react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { BookMarked, Search, X, Languages, Copy, Check } from 'lucide-react';
 import { GLOSSARY_SECTIONS, GlossaryTerm } from '../data/glossaryTerms';
 import { MathFormula } from './MathFormula';
 
 interface GlossaryModalProps {
   isOpen: boolean;
+  initialQuery?: string;
   onClose: () => void;
 }
 
@@ -30,9 +31,33 @@ const RichGlossaryText: React.FC<{ text: string }> = ({ text }) => {
   );
 };
 
-export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose }) => {
-  const [query, setQuery] = useState<string>('');
+export const GlossaryModal: React.FC<GlossaryModalProps> = ({
+  isOpen,
+  initialQuery = '',
+  onClose,
+}) => {
+  const [query, setQuery] = useState<string>(initialQuery);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (isOpen && initialQuery) {
+      setQuery(initialQuery);
+      setSelectedCategory('all');
+    }
+  }, [isOpen, initialQuery]);
+
+  // Close on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   const filteredTerms = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -47,7 +72,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
           item.termEn.toLowerCase().includes(q) ||
           item.definition.toLowerCase().includes(q)
         ) {
-          results.push({ ...item, categoryTitle: sec.title });
+          results.push({ ...item, categoryTitle: sec.shortTitle });
         }
       }
     }
@@ -56,10 +81,22 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
 
   if (!isOpen) return null;
 
+  const handleCopyTerm = (idx: number, item: GlossaryTerm) => {
+    const plain = `${item.termPl} (ang. ${item.termEn}) — ${item.definition.replace(/\$/g, '')}`;
+    navigator.clipboard?.writeText(plain).catch(() => {});
+    setCopiedIdx(idx);
+    window.setTimeout(() => {
+      setCopiedIdx((prev) => (prev === idx ? null : prev));
+    }, 1800);
+  };
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-900/60 backdrop-blur-xs"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="Słownik terminologii PL–EN"
     >
       <div
         className="bg-white rounded-2xl border border-[#cfd8dd] shadow-2xl w-full max-w-4xl max-h-[88vh] flex flex-col overflow-hidden"
@@ -76,7 +113,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
                 Słownik terminologii metodologicznej i statystycznej (PL–EN)
               </h2>
               <p className="text-xs text-[#cfd8dd] truncate">
-                Ujednolicone polskie terminy akademickie z odpowiednikami angielskimi
+                Ujednolicone polskie terminy akademickie z odpowiednikami angielskimi (skrót: Alt + S / Esc)
               </p>
             </div>
           </div>
@@ -154,15 +191,35 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
                 key={`${item.termPl}-${idx}`}
                 className="p-3.5 rounded-xl border border-[#dfe5e8] hover:border-[#f4cc92] bg-[#fafbfc] transition-colors"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
-                  <div className="font-bold text-[#1f2d35] text-sm">
-                    <RichGlossaryText text={item.termPl} />
-                  </div>
-                  <div className="flex items-center gap-1.5 text-xs font-medium text-[#9a5508] bg-[#fef5e7] px-2 py-0.5 rounded-md border border-[#f4cc92]">
-                    <Languages className="w-3.5 h-3.5 text-[#e28b1f]" />
-                    <span className="italic">
-                      <RichGlossaryText text={item.termEn} />
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-bold text-[#1f2d35] text-sm">
+                      <RichGlossaryText text={item.termPl} />
                     </span>
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded bg-[#e8edf0] text-[#5a6c77]">
+                      {item.categoryTitle}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 text-xs font-medium text-[#9a5508] bg-[#fef5e7] px-2 py-0.5 rounded-md border border-[#f4cc92]">
+                      <Languages className="w-3.5 h-3.5 text-[#e28b1f]" />
+                      <span className="italic">
+                        <RichGlossaryText text={item.termEn} />
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyTerm(idx, item)}
+                      className="p-1 rounded-md text-[#6d7b83] hover:text-[#1f2d35] hover:bg-[#e8edf0] transition-colors cursor-pointer"
+                      title="Skopiuj hasło wraz z definicją"
+                    >
+                      {copiedIdx === idx ? (
+                        <Check className="w-3.5 h-3.5 text-[#2a7b6f]" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </button>
                   </div>
                 </div>
                 <p className="text-xs sm:text-[13px] text-[#344b57] leading-relaxed">
@@ -184,7 +241,7 @@ export const GlossaryModal: React.FC<GlossaryModalProps> = ({ isOpen, onClose })
             onClick={onClose}
             className="px-4 py-1.5 rounded-lg bg-[#344b57] hover:bg-[#253640] text-white font-semibold transition-colors cursor-pointer"
           >
-            Zamknij
+            Zamknij (Esc)
           </button>
         </div>
       </div>

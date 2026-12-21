@@ -39,6 +39,12 @@ Konieczność stosowania sformalizowanej metody naukowej wynika bezpośrednio z 
 
 - **Złudzenie pewności wstecznej (ang. *hindsight bias*):** tendencja do postrzegania zdarzeń przeszłych — gdy znamy już ich wynik — jako oczywistych i łatwych do przewidzenia (*„Od początku wiedziałem, że tak wyjdzie”*). Po zapoznaniu się z rezultatem eksperymentu studenci i laicy uznają go za intuicyjny niezależnie od tego, w którą stronę wskazują wyniki, co fałszywie utwierdza w przekonaniu, że metodologia nie jest potrzebna.
 - **Efekt potwierdzenia (ang. *confirmation bias*):** selektywne poszukiwanie, interpretowanie i zapamiętywanie informacji zgodnych z własną hipotezą przy jednoczesnym lekceważeniu lub racjonalizowaniu przypadków sprzecznych. Procedury metodologiczne (takie jak losowy przydział do warunków badawczych, podwójnie ślepa próba czy prerejestracja planu analizy) pełnią funkcję zinstytucjonalizowanej ochrony przed tym błędem.
+- **Błąd przeżywalności (ang. *survivorship bias*) i dostępności (ang. *availability heuristic*):** wyciąganie wniosków wyłącznie na podstawie przypadków widocznych, medialnych lub takich, które „przetrwały” selekcję (np. wnioskowanie o skuteczności alternatywnej metody terapii na podstawie trzech entuzjastycznych relacji ozdrowieńców przy całkowitym braku danych o osobach, którym stan się pogorszył).
+
+::: {.callout-tip}
+### Przykład z życia codziennego: Dlaczego bez tabeli $2 \times 2$ nie sposób ocenić skuteczności działania?
+Wyobraź sobie osobę przekonaną, że przyjmowanie dużych dawek witaminy C natychmiast leczy przeziębienie: *„Zażyłem witaminę C w poniedziałek i już w piątek byłem zdrowy!”*. Aby ocenić, czy zadziałała substancja, a nie naturalny czas ustępowania infekcji wirusowej (zwykle 4–7 dni), metoda naukowa wymaga zestawienia **czterech komórek informacji**: ile osób wyzdrowiało **oraz** nie wyzdrowiało zarówno w grupie przyjmującej preparat, jak i w grupie przyjmującej identycznie wyglądające placebo. Poznanie potoczne patrzy niemal wyłącznie w lewą górną komórkę („wziąłem $\rightarrow$ przeszło”), ignorując pozostałe trzy!
+:::
 
 ---
 
@@ -81,3 +87,12 @@ W praktyce psychologicznej szczególnie groźne są metody przybierające pozory
 - **Biorezonans, homeopatia, terapia misami tybetańskimi, ustawienia systemowe Hellingera** — oddziaływania pozbawione mechanizmów potwierdzonych biologicznie lub psychologicznie, bazujące na efekcie placebo, sugestii lub obarczone ryzykiem jatrogennym.
 - **Reklama podprogowa** — mit zapoczątkowany w 1957 r. przez Jamesa Vicary’ego (rzekomy wzrost sprzedaży napojów w kinie), który sam przyznał się później do sfabrykowania danych; laboratoryjne torowanie podprogowe (ang. *subliminal priming*) jest zjawiskiem krótkotrwałym i nie pozwala sterować wyborami konsumenckimi wbrew woli odbiorcy.
 - **Metody kontrowersyjnie stosowane w diagnozie i terapii:** np. projekcyjny **Test plam atramentowych Rorschacha** cechuje się niską rzetelnością i trafnością większości tradycyjnych wskaźników oraz tendencją do nadmiernego patologizowania osób zdrowych, a komercyjne zastosowania **terapii integracji sensorycznej (SI)** są krytykowane w przeglądach medycyny opartej na dowodach za brak spójnych dowodów skuteczności w leczeniu zaburzeń neurorozwojowych.
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- Wiedza naukowa odróżnia się od wiedzy potocznej **intersubiektywną komunikowalnością**, **intersubiektywną kontrolowalnością (replikowalnością)** oraz **samokorekcyjnością**.
+- Procedury metodologiczne nie są biurokratycznym wymogiem, lecz tarczą chroniącą badacza przed jego własnym **efektem potwierdzenia** i **złudzeniem pewności wstecznej**.
+- Sam spadek objawów po interwencji ani przewaga nad grupą bez żadnego kontaktu nie dowodzą specyficznego działania metody — rozstrzygającym testem jest porównanie z **aktywnym warunkiem kontrolnym** przy zastosowaniu **randomizacji**.
+- W psychologii edukacji i diagnozie należy odróżniać **bliski transfer** (poprawę w trenowanym zadaniu) od **dalekiego transferu** (poprawy ogólnych zdolności poznawczych), którego komercyjne gry „trenujące mózg” nie zapewniają.

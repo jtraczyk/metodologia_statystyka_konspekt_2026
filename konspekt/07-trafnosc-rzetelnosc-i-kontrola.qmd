@@ -78,3 +78,19 @@ W klasycznej teorii testów każdy zaobserwowany wynik ($X$) składa się z wyni
 4. **Rzetelność wersji równoległych (alternatywnych, ang. *parallel-forms reliability*):** korelacja między dwiema psychometrycznie równoważnymi wersjami testu (np. w badaniach pamięci przed i po terapii, co zapobiega wyuczeniu się konkretnych słów z pierwszego pomiaru).
 
 **Jak zwiększyć rzetelność badania?** Poprzez standaryzację instrukcji i warunków pomiaru, szkolenie eksperymentatorów, przeprowadzenie **badania pilotażowego** wychwytującego niejasne pozycje testowe oraz **agregację pomiarów** (zwiększenie liczby pozycji w skali lub uśrednienie kilkudziesięciu prób w zadaniu czasu reakcji redukuje losowy szum pomiarowy).
+
+::: {.callout-warning}
+### Pułapka kliniczna i edukacyjna: Regresja do średniej jako iluzja „skutecznej terapii”
+Załóżmy, że spośród $500$ studentów wybieramy $30$ osób, które uzyskały **najwyższy wynik lęku** w październikowym pomiarze przesiewowym, i zapraszamy je na warsztat relaksacyjny (bez grupy kontrolnej!). W listopadzie mierzymy lęk ponownie i obserwujemy istotny spadek średniej ($p < 0{,}01$). Czy dowodzi to skuteczności warsztatu? **Nie!**
+
+Ponieważ każdy pomiar zawiera składnik losowy ($X = T + E$), do grupy o skrajnie wysokich wynikach w październiku trafiły nieproporcjonalnie często osoby, które akurat tego dnia miały pechowy, zawyżony błąd pomiaru ($E > 0$, np. nieprzespaną noc). W drugim pomiarze składnik losowy oscyluje ponownie wokół zera, przez co średnia tej wyselekcjonowanej grupy **automatycznie przesuwa się w stronę średniej ogólnej** (**regresja do średniej**). Jedynym sposobem oddzielenia prawdziwego efektu terapii od regresji do średniej jest wylosowanie połowy osób z wysokim wynikiem do **grupy kontrolnej**!
+:::
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- **Rzetelność** (mały błąd losowy) jest warunkiem koniecznym, lecz **niewystarczającym** dla **trafności** (mierzenia właściwego konstruktu).
+- Cztery filary trafności badania: **teoretyczna** (*czy operacjonalizacja trafia w konstrukt?*), **wewnętrzna** (*czy zmiana ZZ wynika wyłącznie z manipulacji ZN?*), **zewnętrzna** (*czy wynik uogólnia się poza próbę WEIRD?*) oraz **ekologiczna** (*czy warunki przypominają życie codzienne?*).
+- **Randomizacja blokowa** chroni przed przypadkową nierównolicznością grup w małych próbach, a **podwójnie ślepa próba** neutralizuje zarówno oczekiwania badanych, jak i efekt oczekiwań eksperymentatora (Rosenthala).
+- Nierównomierna **utrata osób badanych** między warunkami oraz **regresja do średniej** po selekcji wyników skrajnych potrafią wytworzyć pozorny efekt interwencji przy całkowitym braku jej rzeczywistego działania.

@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import katex from 'katex';
 import {
   BookOpen,
@@ -15,42 +15,179 @@ import {
   Github,
   List,
   X,
+  CheckCircle2,
+  Circle,
+  Clock,
+  FlaskConical,
+  Database,
+  ClipboardList,
+  Share2,
+  Check,
+  Type,
 } from 'lucide-react';
 import { COURSE_CHAPTERS, CourseChapter } from '../data/courseChapters';
+import { MODULE_QUIZZES } from '../data/moduleQuizzes';
 import { PortalTabNumber } from '../types/appTab';
+import { ModuleQuizCard } from './ModuleQuizCard';
+import { DatasetsExplorerPanel } from './DatasetsExplorerPanel';
+
+export type ReaderSubView = 'chapter' | 'datasets';
 
 interface CourseMaterialsReaderProps {
+  activeSlug: string;
+  subView: ReaderSubView;
+  highlightedDatasetFile: string | null;
+  onChangeSlug: (slug: string) => void;
+  onOpenDatasets: (datasetFile: string | null) => void;
   onSelectTab: (tabNumber: PortalTabNumber) => void;
-  onOpenGlossary: () => void;
+  onOpenGlossary: (initialQuery?: string) => void;
 }
 
 const APP_NAVY = '#344B57';
+const COMPLETED_STORAGE_KEY = 'ms2026_completed_modules_v1';
+const FONTSIZE_STORAGE_KEY = 'ms2026_reader_large_font_v1';
+
+type SidebarSectionTab = 'modules' | 'practice' | 'datasets';
+
+/**
+ * Extracts a short contextual snippet around the search query and highlights the matched substring.
+ */
+function buildSearchSnippet(plainText: string, query: string): { before: string; match: string; after: string } | null {
+  const q = query.trim().toLowerCase();
+  if (!q) return null;
+  const lower = plainText.toLowerCase();
+  const idx = lower.indexOf(q);
+  if (idx < 0) return null;
+
+  const start = Math.max(0, idx - 48);
+  const end = Math.min(plainText.length, idx + q.length + 68);
+  const prefix = start > 0 ? '…' : '';
+  const suffix = end < plainText.length ? '…' : '';
+
+  return {
+    before: prefix + plainText.slice(start, idx),
+    match: plainText.slice(idx, idx + q.length),
+    after: plainText.slice(idx + q.length, end) + suffix,
+  };
+}
 
 export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
+  activeSlug,
+  subView,
+  highlightedDatasetFile,
+  onChangeSlug,
+  onOpenDatasets,
   onSelectTab,
   onOpenGlossary,
 }) => {
-  const [activeChapterIndex, setActiveChapterIndex] = useState<number>(0);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isMobileTocOpen, setIsMobileTocOpen] = useState<boolean>(false);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const [copiedLink, setCopiedLink] = useState<boolean>(false);
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+
+  const [completedSlugs, setCompletedSlugs] = useState<string[]>(() => {
+    try {
+      const raw = window.localStorage.getItem(COMPLETED_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [isLargeFont, setIsLargeFont] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(FONTSIZE_STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+
+  const contentRef = useRef<HTMLElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  const activeChapterIndex = useMemo(() => {
+    const idx = COURSE_CHAPTERS.findIndex((c) => c.slug === activeSlug || c.id === activeSlug);
+    return idx >= 0 ? idx : 0;
+  }, [activeSlug]);
 
   const activeChapter: CourseChapter =
     COURSE_CHAPTERS[activeChapterIndex] || COURSE_CHAPTERS[0];
 
-  const filteredChapters = useMemo(() => {
+  // Keep sidebar tab aligned with what the user is viewing
+  const [sidebarTab, setSidebarTab] = useState<SidebarSectionTab>(() => {
+    if (subView === 'datasets') return 'datasets';
+    return activeChapter.category === 'module' ? 'modules' : 'practice';
+  });
+
+  useEffect(() => {
+    if (subView === 'datasets') {
+      setSidebarTab('datasets');
+    } else if (activeChapter.category === 'module') {
+      setSidebarTab('modules');
+    } else {
+      setSidebarTab('practice');
+    }
+  }, [subView, activeChapter.category]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(COMPLETED_STORAGE_KEY, JSON.stringify(completedSlugs));
+    } catch {
+      // ignore storage errors
+    }
+  }, [completedSlugs]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(FONTSIZE_STORAGE_KEY, isLargeFont ? '1' : '0');
+    } catch {
+      // ignore storage errors
+    }
+  }, [isLargeFont]);
+
+  // Track window reading progress bar
+  useEffect(() => {
+    const onScroll = () => {
+      const el = contentRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const totalScrollable = Math.max(1, el.offsetHeight - window.innerHeight * 0.65);
+      const scrolled = Math.min(Math.max(0, -rect.top + 140), totalScrollable);
+      setScrollProgress(Math.round((scrolled / totalScrollable) * 100));
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [activeChapterIndex, subView]);
+
+  const coreModules = useMemo(
+    () => COURSE_CHAPTERS.filter((c) => c.category === 'module'),
+    []
+  );
+  const practiceAndRefItems = useMemo(
+    () => COURSE_CHAPTERS.filter((c) => c.category !== 'module'),
+    []
+  );
+
+  const completedCoreCount = useMemo(
+    () =>
+      coreModules.filter((m) => m.number >= 1 && completedSlugs.includes(m.slug)).length,
+    [coreModules, completedSlugs]
+  );
+
+  const searchResults = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return COURSE_CHAPTERS;
-    return COURSE_CHAPTERS.filter((ch) => ch.searchableText.includes(q));
+    if (!q) return null;
+    return COURSE_CHAPTERS.filter((ch) => ch.searchableText.includes(q)).map((ch) => ({
+      chapter: ch,
+      snippet: buildSearchSnippet(ch.plainText, q),
+    }));
   }, [searchQuery]);
 
-  // Render KaTeX formulas and scroll to top on chapter change
-  useEffect(() => {
-    const root = contentRef.current;
-    if (!root) return;
-    root.scrollTo({ top: 0, behavior: 'smooth' });
-
-    const mathNodes = root.querySelectorAll<HTMLElement>('[data-math]');
+  // Render KaTeX formulas whenever active chapter changes OR when <details> toggles
+  const renderMathInElement = useCallback((container: HTMLElement | null) => {
+    if (!container) return;
+    const mathNodes = container.querySelectorAll<HTMLElement>('[data-math]');
     mathNodes.forEach((node) => {
       const tex = node.getAttribute('data-math') || '';
       const isDisplay = node.getAttribute('data-display') === 'true';
@@ -64,14 +201,51 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
         node.textContent = tex;
       }
     });
-  }, [activeChapterIndex, activeChapter.htmlContent]);
+  }, []);
 
-  // Handle click on embedded laboratory callout buttons or chapter links
+  useEffect(() => {
+    if (subView !== 'chapter') return;
+    renderMathInElement(contentRef.current);
+  }, [activeChapterIndex, activeChapter.htmlContent, subView, renderMathInElement]);
+
+  // Keyboard shortcut: Escape closes mobile TOC
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isMobileTocOpen) {
+        setIsMobileTocOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileTocOpen]);
+
+  const toggleCompleted = (slug: string) => {
+    setCompletedSlugs((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
+    );
+  };
+
+  // Delegated click handler for interactive elements inside compiled HTML
   const handleContentClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
-    const button = target.closest('[data-switch-tab]') as HTMLElement | null;
-    if (button) {
-      const tabNum = Number(button.getAttribute('data-switch-tab'));
+
+    // 1. Copy code button
+    const copyBtn = target.closest('[data-copy-code]') as HTMLButtonElement | null;
+    if (copyBtn) {
+      const code = copyBtn.getAttribute('data-copy-code') || '';
+      navigator.clipboard?.writeText(code).catch(() => {});
+      const prevLabel = copyBtn.textContent;
+      copyBtn.textContent = 'Skopiowano ✓';
+      window.setTimeout(() => {
+        if (copyBtn) copyBtn.textContent = prevLabel || 'Kopiuj';
+      }, 1800);
+      return;
+    }
+
+    // 2. Switch to Laboratory tab (1..7)
+    const labBtn = target.closest('[data-switch-tab]') as HTMLElement | null;
+    if (labBtn) {
+      const tabNum = Number(labBtn.getAttribute('data-switch-tab'));
       if (tabNum >= 1 && tabNum <= 7) {
         onSelectTab(tabNum as PortalTabNumber);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -79,13 +253,31 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
       return;
     }
 
-    const chButton = target.closest('[data-goto-chapter]') as HTMLElement | null;
-    if (chButton) {
+    // 3. Open PL-EN Glossary Modal
+    const glossaryBtn = target.closest('[data-open-glossary]') as HTMLElement | null;
+    if (glossaryBtn) {
       e.preventDefault();
-      const chId = chButton.getAttribute('data-goto-chapter');
-      const idx = COURSE_CHAPTERS.findIndex((c) => c.slug === chId || c.id === chId);
-      if (idx >= 0) {
-        setActiveChapterIndex(idx);
+      onOpenGlossary();
+      return;
+    }
+
+    // 4. Open Datasets Explorer view
+    const dsLink = target.closest('[data-open-datasets]') as HTMLElement | null;
+    if (dsLink) {
+      e.preventDefault();
+      const fileAttr = dsLink.getAttribute('data-open-datasets');
+      onOpenDatasets(fileAttr && fileAttr !== 'all' ? fileAttr : null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    // 5. Navigate to another chapter / exercise / APA 7 cheat sheet
+    const chLink = target.closest('[data-goto-chapter]') as HTMLElement | null;
+    if (chLink) {
+      e.preventDefault();
+      const chSlug = chLink.getAttribute('data-goto-chapter');
+      if (chSlug) {
+        onChangeSlug(chSlug);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     }
@@ -93,14 +285,14 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
 
   const handlePrevChapter = () => {
     if (activeChapterIndex > 0) {
-      setActiveChapterIndex(activeChapterIndex - 1);
+      onChangeSlug(COURSE_CHAPTERS[activeChapterIndex - 1].slug);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   const handleNextChapter = () => {
     if (activeChapterIndex < COURSE_CHAPTERS.length - 1) {
-      setActiveChapterIndex(activeChapterIndex + 1);
+      onChangeSlug(COURSE_CHAPTERS[activeChapterIndex + 1].slug);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
@@ -113,6 +305,108 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
     }
   };
 
+  const handleCopyDirectLink = () => {
+    const hash =
+      subView === 'datasets'
+        ? highlightedDatasetFile
+          ? `#dane/${highlightedDatasetFile}`
+          : '#dane'
+        : `#konspekt/${activeChapter.slug}`;
+    const url = `${window.location.origin}${window.location.pathname}${hash}`;
+    navigator.clipboard?.writeText(url).catch(() => {});
+    setCopiedLink(true);
+    window.setTimeout(() => setCopiedLink(false), 2000);
+  };
+
+  const isCurrentModuleCompleted = completedSlugs.includes(activeChapter.slug);
+  const currentQuizQuestions = MODULE_QUIZZES[activeChapter.slug] || [];
+
+  const renderChapterListItem = (ch: CourseChapter, closeMobile = false) => {
+    const isSelected = subView === 'chapter' && ch.id === activeChapter.id;
+    const isDone = completedSlugs.includes(ch.slug);
+
+    return (
+      <div key={ch.id} className="rounded-xl overflow-hidden">
+        <button
+          type="button"
+          onClick={() => {
+            onChangeSlug(ch.slug);
+            if (closeMobile) setIsMobileTocOpen(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          className={`w-full flex items-start gap-2.5 p-2.5 text-left rounded-xl transition-all cursor-pointer ${
+            isSelected
+              ? 'text-[#1f2d35] shadow-2xs'
+              : 'text-[#5a6c77] hover:bg-[#f4f6f7] hover:text-[#1f2d35]'
+          }`}
+          style={
+            isSelected
+              ? {
+                  backgroundColor: 'rgba(52, 75, 87, 0.08)',
+                  borderLeft: `4px solid ${APP_NAVY}`,
+                }
+              : undefined
+          }
+        >
+          <div
+            className={`px-1.5 min-w-[26px] h-5 rounded-md flex items-center justify-center text-[10px] font-mono font-bold shrink-0 mt-0.5 ${
+              isSelected
+                ? 'text-white'
+                : ch.category === 'reference'
+                  ? 'bg-[#fef5e7] text-[#9a5508] border border-[#f4cc92]'
+                  : ch.category === 'practice'
+                    ? 'bg-[#ecf7f4] text-[#1f5e54] border border-[#84c5ba]'
+                    : 'bg-[#f4f6f7] text-[#5a6c77]'
+            }`}
+            style={isSelected ? { backgroundColor: APP_NAVY } : undefined}
+          >
+            {ch.badge}
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <div
+              className={`text-xs leading-snug line-clamp-2 ${
+                isSelected ? 'font-bold text-[#1f2d35]' : 'font-semibold'
+              }`}
+            >
+              {ch.title}
+            </div>
+            <div className="flex items-center gap-2 text-[10px] text-[#6d7b83] mt-0.5">
+              <span>~{ch.readingMinutes} min</span>
+              {ch.relatedLabs.length > 0 && (
+                <span className="text-[#9a5508] font-semibold">
+                  · Lab {ch.relatedLabs.map((l) => l.tab).join(', ')}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {ch.category === 'module' && ch.number >= 1 && isDone && (
+            <CheckCircle2
+              className="w-4 h-4 text-[#2a7b6f] shrink-0 mt-0.5"
+              aria-label="Moduł ukończony"
+            />
+          )}
+        </button>
+
+        {isSelected && !closeMobile && ch.subsections.length > 0 && (
+          <div className="pl-9 pr-2 py-1.5 space-y-1 bg-[#fafbfc] border-l border-[#dfe5e8] ml-4 my-1">
+            {ch.subsections.map((sub) => (
+              <button
+                key={sub.id}
+                type="button"
+                onClick={() => scrollToSubheading(sub.id)}
+                className="w-full text-left text-[11px] text-[#5a6c77] hover:text-[#1f2d35] truncate block py-0.5 cursor-pointer hover:underline"
+              >
+                • {sub.title}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    );
+  };
+
   return (
     <div className="flex flex-col min-h-[calc(100vh-120px)] bg-[#f7f7f7] text-[#344b57] antialiased font-sans">
       {/* Top Reader Context Bar */}
@@ -121,25 +415,43 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 min-w-0">
               <span className="text-[11px] font-bold text-[#9a5508] shrink-0 whitespace-nowrap">
-                Konspekt kursu
+                Konspekt i zasoby
               </span>
               <span className="text-[#cfd8dd]" aria-hidden="true">
                 ·
               </span>
               <h2 className="font-bold text-[#344b57] text-sm sm:text-base tracking-tight truncate">
-                Podręcznik metodologii badań psychologicznych i statystyki (Moduły 00–12)
+                Podręcznik, ćwiczenia z rozwiązaniami, ściągawka APA 7 i zbiory CSV
               </h2>
             </div>
 
             <div className="flex items-center gap-2 ml-auto">
               <button
                 type="button"
-                onClick={onOpenGlossary}
-                className="flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] transition-colors cursor-pointer"
-                title="Otwórz ujednolicony słownik pojęć PL–EN"
+                onClick={() => onOpenDatasets(null)}
+                className={`hidden md:flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
+                  subView === 'datasets'
+                    ? 'bg-[#2a7b6f] text-white border-[#1f5e54]'
+                    : 'bg-[#ecf7f4] hover:bg-[#d9f0ea] text-[#1f5e54] border-[#84c5ba]'
+                }`}
+                title="Przeglądaj i pobierz zbiory danych CSV do jamovi i R"
+              >
+                <Database className="w-3.5 h-3.5" />
+                <span>Zbiory CSV (4)</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onChangeSlug('apa7-sciagawka')}
+                className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg border transition-colors cursor-pointer ${
+                  subView === 'chapter' && activeChapter.slug === 'apa7-sciagawka'
+                    ? 'bg-[#344b57] text-white border-[#253640]'
+                    : 'bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92]'
+                }`}
+                title="Otwórz ściągawkę doboru testu statystycznego i raportowania APA 7"
               >
                 <BookMarked className="w-3.5 h-3.5 text-[#e28b1f]" />
-                <span>Słownik PL–EN</span>
+                <span>Ściągawka APA 7</span>
               </button>
 
               <a
@@ -150,19 +462,18 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                 title="Pobierz wersję PDF konspektu"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Pobierz PDF</span>
-                <span className="sm:hidden">PDF</span>
+                <span className="hidden sm:inline">PDF</span>
               </a>
 
               <a
                 href="https://github.com/jtraczyk/metodologia_statystyka_2026"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-semibold text-[#344b57] bg-white border border-[#cfd8dd] hover:bg-[#f4f6f7] rounded-lg transition-colors cursor-pointer"
-                title="Repozytorium GitHub kursu (ćwiczenia, zbiory CSV, slajdy PDF)"
+                className="hidden xl:flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] text-xs font-semibold text-[#344b57] bg-white border border-[#cfd8dd] hover:bg-[#f4f6f7] rounded-lg transition-colors cursor-pointer"
+                title="Repozytorium GitHub kursu"
               >
                 <Github className="w-3.5 h-3.5" />
-                <span className="hidden md:inline"> Materiały i dane (GitHub)</span>
+                <span>GitHub</span>
               </a>
 
               <button
@@ -172,9 +483,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                 style={{ backgroundColor: APP_NAVY }}
               >
                 <List className="w-4 h-4" />
-                <span>
-                  Moduły ({activeChapterIndex + 1}/{COURSE_CHAPTERS.length})
-                </span>
+                <span>Spis treści</span>
               </button>
             </div>
           </div>
@@ -184,14 +493,16 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
       {/* Main Reader Grid */}
       <div className="max-w-7xl w-full mx-auto p-3 sm:p-5 lg:p-6 flex-1 flex flex-col">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start flex-1">
-          {/* Left TOC & Search */}
-          <aside className="hidden lg:flex lg:col-span-4 flex-col bg-white rounded-2xl border border-[#dfe5e8] shadow-xs sticky top-32 max-h-[calc(100vh-160px)] overflow-hidden">
-            <div className="p-3.5 border-b border-[#e2e7ea] bg-[#f4f6f7]">
+          {/* Left TOC, Progress & Search */}
+          <aside className="hidden lg:flex lg:col-span-4 flex-col bg-white rounded-2xl border border-[#dfe5e8] shadow-xs sticky top-32 max-h-[calc(100vh-152px)] overflow-hidden">
+            {/* Search Input */}
+            <div className="p-3.5 border-b border-[#e2e7ea] bg-[#f4f6f7] space-y-2.5">
               <div className="relative">
                 <Search className="w-4 h-4 text-[#6d7b83] absolute left-3 top-2.5" />
                 <input
+                  ref={searchInputRef}
                   type="text"
-                  placeholder="Szukaj w konspekcie (np. d Cohena, HTZ, VIF)..."
+                  placeholder="Szukaj w całym kursie (np. Welch, Cook, HTZ, APA)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-9 pr-8 py-1.5 text-xs bg-white border border-[#cfd8dd] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#ef9421] text-[#1f2d35]"
@@ -206,185 +517,439 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                   </button>
                 )}
               </div>
-              {searchQuery && (
-                <div className="mt-1.5 text-[11px] text-[#5a6c77] font-medium">
-                  Pasujące moduły: {filteredChapters.length} z {COURSE_CHAPTERS.length}
+
+              {/* Section Mode Switcher (Modules | Practice & APA | CSV Datasets) */}
+              {!searchQuery && (
+                <div className="grid grid-cols-3 gap-1 p-1 bg-[#e8edf0] rounded-xl text-[11px] font-bold">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSidebarTab('modules');
+                      if (subView === 'datasets' || activeChapter.category !== 'module') {
+                        const firstMod =
+                          activeChapter.category === 'module' ? activeChapter.slug : 'index';
+                        onChangeSlug(firstMod);
+                      }
+                    }}
+                    className={`py-1.5 px-2 rounded-lg transition-colors cursor-pointer truncate ${
+                      sidebarTab === 'modules'
+                        ? 'bg-white text-[#1f2d35] shadow-2xs'
+                        : 'text-[#5a6c77] hover:text-[#1f2d35]'
+                    }`}
+                  >
+                    Moduły (0–12)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSidebarTab('practice');
+                      if (subView === 'datasets' || activeChapter.category === 'module') {
+                        onChangeSlug('apa7-sciagawka');
+                      }
+                    }}
+                    className={`py-1.5 px-2 rounded-lg transition-colors cursor-pointer truncate ${
+                      sidebarTab === 'practice'
+                        ? 'bg-white text-[#1f2d35] shadow-2xs'
+                        : 'text-[#5a6c77] hover:text-[#1f2d35]'
+                    }`}
+                  >
+                    Ćwiczenia i APA
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSidebarTab('datasets');
+                      onOpenDatasets(null);
+                    }}
+                    className={`py-1.5 px-2 rounded-lg transition-colors cursor-pointer truncate ${
+                      sidebarTab === 'datasets'
+                        ? 'bg-white text-[#1f5e54] shadow-2xs'
+                        : 'text-[#5a6c77] hover:text-[#1f2d35]'
+                    }`}
+                  >
+                    Dane CSV (4)
+                  </button>
+                </div>
+              )}
+
+              {/* Study Progress Bar (when viewing Modules) */}
+              {!searchQuery && sidebarTab === 'modules' && (
+                <div className="pt-0.5">
+                  <div className="flex items-center justify-between text-[11px] text-[#5a6c77] mb-1">
+                    <span className="font-semibold">Postęp nauki konspektu</span>
+                    <span className="font-mono font-bold text-[#1f2d35]">
+                      {completedCoreCount} / 12 modułów
+                    </span>
+                  </div>
+                  <div className="w-full h-1.5 bg-[#dfe5e8] rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#2a7b6f] transition-all duration-300"
+                      style={{ width: `${Math.round((completedCoreCount / 12) * 100)}%` }}
+                    />
+                  </div>
                 </div>
               )}
             </div>
 
+            {/* Sidebar Body */}
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
-              {filteredChapters.map((ch) => {
-                const origIdx = COURSE_CHAPTERS.findIndex((c) => c.id === ch.id);
-                const isSelected = ch.id === activeChapter.id;
-                const badgeLabel = ch.number === 0 ? '00' : String(ch.number).padStart(2, '0');
-
-                return (
-                  <div key={ch.id} className="rounded-xl overflow-hidden">
+              {searchResults ? (
+                searchResults.length === 0 ? (
+                  <div className="p-6 text-center text-xs text-[#6d7b83]">
+                    Brak trafień dla frazy „<strong>{searchQuery}</strong>”.
+                    <div className="mt-2">
+                      <button
+                        type="button"
+                        onClick={() => onOpenGlossary(searchQuery)}
+                        className="text-[#9a5508] font-semibold underline cursor-pointer"
+                      >
+                        Sprawdź w Słowniku PL–EN →
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <div className="px-2.5 py-1 text-[11px] font-semibold text-[#5a6c77]">
+                      Znaleziono w {searchResults.length} sekcjach:
+                    </div>
+                    {searchResults.map(({ chapter: ch, snippet }) => (
+                      <button
+                        key={ch.id}
+                        type="button"
+                        onClick={() => {
+                          onChangeSlug(ch.slug);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }}
+                        className="w-full text-left p-2.5 rounded-xl hover:bg-[#f4f6f7] border border-transparent hover:border-[#dfe5e8] transition-colors cursor-pointer space-y-1"
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="px-1.5 py-0.5 rounded bg-[#344b57] text-white font-mono text-[10px] font-bold">
+                            {ch.badge}
+                          </span>
+                          <span className="text-xs font-bold text-[#1f2d35] line-clamp-1">
+                            {ch.title}
+                          </span>
+                        </div>
+                        {snippet && (
+                          <p className="text-[11px] text-[#5a6c77] leading-snug line-clamp-2">
+                            {snippet.before}
+                            <mark className="bg-[#fde9cb] text-[#9a5508] font-semibold px-0.5 rounded">
+                              {snippet.match}
+                            </mark>
+                            {snippet.after}
+                          </p>
+                        )}
+                      </button>
+                    ))}
+                  </>
+                )
+              ) : sidebarTab === 'modules' ? (
+                coreModules.map((ch) => renderChapterListItem(ch))
+              ) : sidebarTab === 'practice' ? (
+                <div className="space-y-1">
+                  <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6d7b83]">
+                    Podręczne kompendium APA 7
+                  </div>
+                  {practiceAndRefItems
+                    .filter((i) => i.category === 'reference')
+                    .map((ch) => renderChapterListItem(ch))}
+                  <div className="px-2.5 pt-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#6d7b83]">
+                    Arkusze ćwiczeń z rozwiązaniami
+                  </div>
+                  {practiceAndRefItems
+                    .filter((i) => i.category === 'practice')
+                    .map((ch) => renderChapterListItem(ch))}
+                </div>
+              ) : (
+                <div className="p-2.5 space-y-2 text-xs text-[#344b57]">
+                  <p className="text-[11px] text-[#5a6c77] leading-relaxed">
+                    Wybierz zbiór danych, aby zobaczyć tabelę zmiennych, podgląd obserwacji, kod w R
+                    oraz pobrać plik <code className="font-mono">.csv</code>:
+                  </p>
+                  {[
+                    { file: 'interwencja-wyobrazeniowa-fit.csv', label: '1. Trening wyobrażeń FIT (N=120)' },
+                    { file: 'lek-matematyczny-amas.csv', label: '2. Lęk matematyczny AMAS (N=100)' },
+                    { file: 'sen-stres-koncentracja.csv', label: '3. Sen, stres i koncentracja (N=150)' },
+                    { file: 'covid-ryzyko-intencje.csv', label: '4. Ryzyko i intencje Covid-19 (N=245)' },
+                  ].map((d) => (
                     <button
+                      key={d.file}
                       type="button"
                       onClick={() => {
-                        setActiveChapterIndex(origIdx >= 0 ? origIdx : 0);
+                        onOpenDatasets(d.file);
+                        const el = document.getElementById(`dataset-${d.file}`);
+                        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                       }}
-                      className={`w-full flex items-start gap-2.5 p-2.5 text-left rounded-xl transition-all cursor-pointer ${
-                        isSelected
-                          ? 'text-[#1f2d35] shadow-2xs'
-                          : 'text-[#5a6c77] hover:bg-[#f4f6f7] hover:text-[#1f2d35]'
+                      className={`w-full text-left p-2.5 rounded-xl border transition-colors cursor-pointer ${
+                        highlightedDatasetFile === d.file
+                          ? 'bg-[#ecf7f4] border-[#2a7b6f] font-bold text-[#15453d]'
+                          : 'bg-[#fafbfc] hover:bg-[#f4f6f7] border-[#dfe5e8] font-semibold'
                       }`}
-                      style={
-                        isSelected
-                          ? {
-                              backgroundColor: 'rgba(52, 75, 87, 0.08)',
-                              borderLeft: `4px solid ${APP_NAVY}`,
-                            }
-                          : undefined
-                      }
                     >
-                      <div
-                        className={`w-6 h-5 rounded-md flex items-center justify-center text-[10px] font-mono font-bold shrink-0 mt-0.5 ${
-                          isSelected ? 'text-white' : 'bg-[#f4f6f7] text-[#5a6c77]'
-                        }`}
-                        style={isSelected ? { backgroundColor: APP_NAVY } : undefined}
-                      >
-                        {badgeLabel}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div
-                          className={`text-xs leading-snug line-clamp-2 ${
-                            isSelected ? 'font-bold text-[#1f2d35]' : 'font-semibold'
-                          }`}
-                        >
-                          {ch.title}
-                        </div>
-                        <div className="text-[10px] text-[#6d7b83] mt-0.5">
-                          {ch.subsections.length} sekcji
-                        </div>
-                      </div>
-                    </button>
-
-                    {isSelected && ch.subsections.length > 0 && (
-                      <div className="pl-9 pr-2 py-1.5 space-y-1 bg-[#fafbfc] border-l border-[#dfe5e8] ml-4 my-1">
-                        {ch.subsections.map((sub) => (
-                          <button
-                            key={sub.id}
-                            type="button"
-                            onClick={() => scrollToSubheading(sub.id)}
-                            className="w-full text-left text-[11px] text-[#5a6c77] hover:text-[#1f2d35] truncate block py-0.5 cursor-pointer hover:underline"
-                          >
-                            • {sub.title}
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-          </aside>
-
-          {/* Right Chapter Content */}
-          <article
-            ref={contentRef}
-            className="lg:col-span-8 bg-white rounded-2xl border border-[#dfe5e8] shadow-xs p-5 sm:p-8 flex flex-col min-h-[600px]"
-          >
-            <div className="pb-5 border-b border-[#dfe5e8] mb-6">
-              <div className="flex items-center justify-between gap-2 text-xs text-[#6d7b83] mb-2 font-mono">
-                <span className="font-semibold text-[#9a5508] uppercase tracking-wider">
-                  {activeChapter.number === 0
-                    ? 'Wprowadzenie do kursu'
-                    : `Moduł ${String(activeChapter.number).padStart(2, '0')} z 12`}
-                </span>
-                <span>Metodologia badań psychologicznych i statystyka</span>
-              </div>
-              <h1
-                className="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight"
-                style={{ color: APP_NAVY }}
-              >
-                {activeChapter.title}
-              </h1>
-
-              {activeChapter.subsections.length > 0 && (
-                <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-[#f4f6f7]">
-                  <span className="text-[11px] font-semibold text-[#6d7b83] mr-1">
-                    W module:
-                  </span>
-                  {activeChapter.subsections.map((sub) => (
-                    <button
-                      key={sub.id}
-                      type="button"
-                      onClick={() => scrollToSubheading(sub.id)}
-                      className="text-[11px] px-2 py-0.5 bg-[#f4f6f7] hover:bg-[#e8edf0] text-[#344b57] rounded-md transition-colors cursor-pointer"
-                    >
-                      {sub.title}
+                      <div>{d.label}</div>
+                      <div className="text-[10px] font-mono text-[#6d7b83] mt-0.5">{d.file}</div>
                     </button>
                   ))}
                 </div>
               )}
             </div>
+          </aside>
 
-            <div
-              onClick={handleContentClick}
-              className="konspekt-body max-w-none text-[#253640] text-sm sm:text-[15px] leading-relaxed space-y-4
-                [&_h2]:text-lg sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#1f2d35] [&_h2]:mt-8 [&_h2]:pb-1.5 [&_h2]:border-b [&_h2]:border-[#e2e7ea]
-                [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-[#344b57] [&_h3]:mt-6
-                [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
-                [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5
-                [&_blockquote]:border-l-4 [&_blockquote]:border-[#ef9421] [&_blockquote]:bg-[#fef5e7]/50 [&_blockquote]:py-2.5 [&_blockquote]:px-4 [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-[#344b57]
-                [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_table]:my-4
-                [&_th]:bg-[#f4f6f7] [&_th]:text-[#1f2d35] [&_th]:font-bold [&_th]:p-2.5 [&_th]:border [&_th]:border-[#cfd8dd] [&_th]:text-left
-                [&_td]:p-2.5 [&_td]:border [&_td]:border-[#dfe5e8] [&_td]:align-top
-                [&_code]:font-mono [&_code]:text-xs [&_code]:bg-[#f4f6f7] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[#1f2d35]
-                [&_hr]:border-[#e2e7ea] [&_hr]:my-6"
-              dangerouslySetInnerHTML={{ __html: activeChapter.htmlContent }}
-            />
+          {/* Right Content Card */}
+          <article
+            ref={contentRef}
+            className="lg:col-span-8 bg-white rounded-2xl border border-[#dfe5e8] shadow-xs overflow-hidden flex flex-col min-h-[620px]"
+          >
+            {/* Subtle Reading Scroll Progress Stripe */}
+            <div className="h-1 w-full bg-[#f4f6f7]">
+              <div
+                className="h-full bg-[#ef9421] transition-all duration-150"
+                style={{ width: `${subView === 'datasets' ? 100 : scrollProgress}%` }}
+              />
+            </div>
 
-            {/* Bottom Navigation */}
-            <div className="mt-12 pt-6 border-t border-[#dfe5e8] flex flex-wrap items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={handlePrevChapter}
-                disabled={activeChapterIndex === 0}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
-                  activeChapterIndex === 0
-                    ? 'opacity-40 border-[#dfe5e8] text-[#85868c] cursor-not-allowed'
-                    : 'bg-white hover:bg-[#f4f6f7] border-[#cfd8dd] text-[#344b57] shadow-2xs active:scale-95'
-                }`}
-              >
-                <ChevronLeft className="w-4 h-4" />
-                <span>Poprzedni moduł</span>
-              </button>
+            <div className="p-5 sm:p-8 flex-1 flex flex-col">
+              {subView === 'datasets' ? (
+                <DatasetsExplorerPanel
+                  highlightedDatasetFile={highlightedDatasetFile}
+                  onSelectChapterSlug={(slug) => {
+                    onChangeSlug(slug);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onSelectTab={onSelectTab}
+                />
+              ) : (
+                <>
+                  {/* Chapter Header */}
+                  <div className="pb-5 border-b border-[#dfe5e8] mb-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6d7b83] mb-2">
+                      <div className="flex items-center gap-2 font-mono">
+                        <span className="font-bold text-[#9a5508] uppercase tracking-wider">
+                          {activeChapter.category === 'reference'
+                            ? 'Kompendium praktyczne APA 7'
+                            : activeChapter.category === 'practice'
+                              ? `Arkusz ćwiczeń (${activeChapter.badge})`
+                              : activeChapter.number === 0
+                                ? 'Wprowadzenie do kursu'
+                                : `Moduł ${activeChapter.badge} z 12`}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="inline-flex items-center gap-1 text-[#5a6c77]">
+                          <Clock className="w-3 h-3" />
+                          <span>~{activeChapter.readingMinutes} min czytania</span>
+                        </span>
+                      </div>
 
-              <div className="text-xs font-medium text-[#6d7b83] font-mono">
-                {activeChapterIndex + 1} / {COURSE_CHAPTERS.length}
-              </div>
+                      {/* Reader Utility Buttons (Font size + Copy Link) */}
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setIsLargeFont((v) => !v)}
+                          className={`flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
+                            isLargeFont
+                              ? 'bg-[#344b57] text-white border-[#253640]'
+                              : 'bg-[#f4f6f7] hover:bg-[#e8edf0] text-[#5a6c77] border-[#cfd8dd]'
+                          }`}
+                          title="Przełącz większy rozmiar czcionki do czytania"
+                        >
+                          <Type className="w-3 h-3" />
+                          <span>{isLargeFont ? 'Czcionka: Duża' : 'Aa'}</span>
+                        </button>
 
-              <button
-                type="button"
-                onClick={handleNextChapter}
-                disabled={activeChapterIndex === COURSE_CHAPTERS.length - 1}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-white shadow-2xs active:scale-95 ${
-                  activeChapterIndex === COURSE_CHAPTERS.length - 1
-                    ? 'opacity-40 cursor-not-allowed'
-                    : 'hover:opacity-90'
-                }`}
-                style={{ backgroundColor: APP_NAVY }}
-              >
-                <span>Następny moduł</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
+                        <button
+                          type="button"
+                          onClick={handleCopyDirectLink}
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] text-[#344b57] border border-[#cfd8dd] text-[11px] font-semibold transition-colors cursor-pointer"
+                          title="Skopiuj bezpośredni link do tego modułu"
+                        >
+                          {copiedLink ? (
+                            <>
+                              <Check className="w-3 h-3 text-[#2a7b6f]" />
+                              <span className="text-[#1f5e54]">Skopiowano link</span>
+                            </>
+                          ) : (
+                            <>
+                              <Share2 className="w-3 h-3" />
+                              <span className="hidden sm:inline">Link</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    <h1
+                      className="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight"
+                      style={{ color: APP_NAVY }}
+                    >
+                      {activeChapter.title}
+                    </h1>
+
+                    {/* Quick Jump to Related Interactive Laboratories */}
+                    {activeChapter.relatedLabs.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-2 mt-3">
+                        <span className="text-[11px] font-bold text-[#9a5508] uppercase tracking-wide">
+                          Symulatory do tego modułu:
+                        </span>
+                        {activeChapter.relatedLabs.map((lab) => (
+                          <button
+                            key={lab.tab}
+                            type="button"
+                            onClick={() => {
+                              onSelectTab(lab.tab as PortalTabNumber);
+                              window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] text-xs font-bold transition-colors cursor-pointer"
+                          >
+                            <FlaskConical className="w-3.5 h-3.5 text-[#e28b1f]" />
+                            <span>{lab.label} →</span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Subsection Anchor Chips */}
+                    {activeChapter.subsections.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-[#f4f6f7]">
+                        <span className="text-[11px] font-semibold text-[#6d7b83] mr-1">
+                          Na tej stronie:
+                        </span>
+                        {activeChapter.subsections.map((sub) => (
+                          <button
+                            key={sub.id}
+                            type="button"
+                            onClick={() => scrollToSubheading(sub.id)}
+                            className="text-[11px] px-2 py-0.5 bg-[#f4f6f7] hover:bg-[#e8edf0] text-[#344b57] rounded-md transition-colors cursor-pointer"
+                          >
+                            {sub.title}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Compiled QMD / Markdown Body */}
+                  <div
+                    onClick={handleContentClick}
+                    className={`konspekt-body max-w-none text-[#253640] leading-relaxed space-y-4 ${
+                      isLargeFont ? 'text-base sm:text-[17px]' : 'text-sm sm:text-[15px]'
+                    }
+                      [&_h2]:text-lg sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#1f2d35] [&_h2]:mt-8 [&_h2]:pb-1.5 [&_h2]:border-b [&_h2]:border-[#e2e7ea] [&_h2]:scroll-mt-36
+                      [&_h3]:text-base [&_h3]:font-bold [&_h3]:text-[#344b57] [&_h3]:mt-6 [&_h3]:scroll-mt-36
+                      [&_h4]:text-sm [&_h4]:font-bold [&_h4]:text-[#344b57] [&_h4]:mt-4
+                      [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
+                      [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5
+                      [&_blockquote]:border-l-4 [&_blockquote]:border-[#ef9421] [&_blockquote]:bg-[#fef5e7]/50 [&_blockquote]:py-2.5 [&_blockquote]:px-4 [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-[#344b57]
+                      [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_table]:my-4
+                      [&_th]:bg-[#f4f6f7] [&_th]:text-[#1f2d35] [&_th]:font-bold [&_th]:p-2.5 [&_th]:border [&_th]:border-[#cfd8dd] [&_th]:text-left
+                      [&_td]:p-2.5 [&_td]:border [&_td]:border-[#dfe5e8] [&_td]:align-top
+                      [&_code]:font-mono [&_code]:text-xs [&_code]:bg-[#f4f6f7] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[#1f2d35]
+                      [&_hr]:border-[#e2e7ea] [&_hr]:my-6`}
+                    dangerouslySetInnerHTML={{ __html: activeChapter.htmlContent }}
+                  />
+
+                  {/* Interactive Self-Check Quiz at the end of Modules 01-12 */}
+                  {currentQuizQuestions.length > 0 && (
+                    <ModuleQuizCard
+                      chapterSlug={activeChapter.slug}
+                      questions={currentQuizQuestions}
+                    />
+                  )}
+
+                  {/* Mark Module as Completed Bar (for Modules 01-12) */}
+                  {activeChapter.category === 'module' && activeChapter.number >= 1 && (
+                    <div className="mt-8 p-4 rounded-2xl bg-[#f4f6f7] border border-[#dfe5e8] flex flex-wrap items-center justify-between gap-3">
+                      <div className="text-xs text-[#344b57]">
+                        <span className="font-bold">Śledzenie postępów nauki:</span> oznacz moduł
+                        jako przerobiony po zapoznaniu się z treścią i pytaniami kontrolnymi.
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => toggleCompleted(activeChapter.slug)}
+                        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                          isCurrentModuleCompleted
+                            ? 'bg-[#ecf7f4] border-[#2a7b6f] text-[#15453d]'
+                            : 'bg-white hover:bg-[#e8edf0] border-[#cfd8dd] text-[#344b57]'
+                        }`}
+                      >
+                        {isCurrentModuleCompleted ? (
+                          <>
+                            <CheckCircle2 className="w-4 h-4 text-[#2a7b6f]" />
+                            <span>Moduł ukończony ✓</span>
+                          </>
+                        ) : (
+                          <>
+                            <Circle className="w-4 h-4 text-[#6d7b83]" />
+                            <span>Oznacz jako ukończony</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Bottom Chapter Navigation */}
+                  <div className="mt-8 pt-6 border-t border-[#dfe5e8] flex flex-wrap items-center justify-between gap-4">
+                    <button
+                      type="button"
+                      onClick={handlePrevChapter}
+                      disabled={activeChapterIndex === 0}
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
+                        activeChapterIndex === 0
+                          ? 'opacity-40 border-[#dfe5e8] text-[#85868c] cursor-not-allowed'
+                          : 'bg-white hover:bg-[#f4f6f7] border-[#cfd8dd] text-[#344b57] shadow-2xs active:scale-95'
+                      }`}
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                      <span>
+                        {activeChapterIndex > 0
+                          ? `Poprzedni (${COURSE_CHAPTERS[activeChapterIndex - 1].badge})`
+                          : 'Poprzedni'}
+                      </span>
+                    </button>
+
+                    <div className="text-xs font-medium text-[#6d7b83] font-mono">
+                      {activeChapter.badge} · {activeChapterIndex + 1} / {COURSE_CHAPTERS.length}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleNextChapter}
+                      disabled={activeChapterIndex === COURSE_CHAPTERS.length - 1}
+                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-white shadow-2xs active:scale-95 ${
+                        activeChapterIndex === COURSE_CHAPTERS.length - 1
+                          ? 'opacity-40 cursor-not-allowed'
+                          : 'hover:opacity-90'
+                      }`}
+                      style={{ backgroundColor: APP_NAVY }}
+                    >
+                      <span>
+                        {activeChapterIndex < COURSE_CHAPTERS.length - 1
+                          ? `Następny (${COURSE_CHAPTERS[activeChapterIndex + 1].badge})`
+                          : 'Koniec'}
+                      </span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </article>
         </div>
       </div>
 
-      {/* Mobile TOC Sheet */}
+      {/* Mobile TOC Drawer */}
       {isMobileTocOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden bg-slate-900/60 backdrop-blur-xs">
-          <div className="w-full max-w-sm bg-white h-full flex flex-col shadow-2xl ml-auto">
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden bg-slate-900/60 backdrop-blur-xs"
+          onClick={() => setIsMobileTocOpen(false)}
+        >
+          <div
+            className="w-full max-w-sm bg-white h-full flex flex-col shadow-2xl ml-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="p-4 border-b border-[#dfe5e8] flex items-center justify-between bg-[#f4f6f7]">
               <div className="flex items-center gap-2">
                 <BookOpen className="w-4 h-4 text-[#344B57]" />
-                <h3 className="font-bold text-[#1f2d35] text-sm">Spis modułów konspektu</h3>
+                <h3 className="font-bold text-[#1f2d35] text-sm">Nawigacja konspektu i ćwiczeń</h3>
               </div>
               <button
                 type="button"
@@ -395,47 +960,56 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
               </button>
             </div>
 
-            <div className="p-3 border-b border-[#e2e7ea]">
+            <div className="p-3 border-b border-[#e2e7ea] space-y-2">
               <input
                 type="text"
-                placeholder="Szukaj pojęć..."
+                placeholder="Szukaj w kursie..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full px-3 py-2 text-xs bg-[#f4f6f7] border border-[#cfd8dd] rounded-lg text-[#1f2d35]"
               />
+              <div className="grid grid-cols-3 gap-1">
+                <button
+                  type="button"
+                  onClick={() => setSidebarTab('modules')}
+                  className={`py-1.5 text-[11px] font-bold rounded-lg ${
+                    sidebarTab === 'modules' ? 'bg-[#344b57] text-white' : 'bg-[#f4f6f7] text-[#5a6c77]'
+                  }`}
+                >
+                  Moduły
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSidebarTab('practice')}
+                  className={`py-1.5 text-[11px] font-bold rounded-lg flex items-center justify-center gap-1 ${
+                    sidebarTab === 'practice' ? 'bg-[#344b57] text-white' : 'bg-[#f4f6f7] text-[#5a6c77]'
+                  }`}
+                >
+                  <ClipboardList className="w-3 h-3" />
+                  <span>Ćwiczenia</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onOpenDatasets(null);
+                    setIsMobileTocOpen(false);
+                  }}
+                  className={`py-1.5 text-[11px] font-bold rounded-lg flex items-center justify-center gap-1 ${
+                    subView === 'datasets' ? 'bg-[#2a7b6f] text-white' : 'bg-[#ecf7f4] text-[#1f5e54]'
+                  }`}
+                >
+                  <Database className="w-3 h-3" />
+                  <span>CSV (4)</span>
+                </button>
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto p-2 space-y-1">
-              {filteredChapters.map((ch) => {
-                const origIdx = COURSE_CHAPTERS.findIndex((c) => c.id === ch.id);
-                const isSelected = ch.id === activeChapter.id;
-                const badgeLabel = ch.number === 0 ? '00' : String(ch.number).padStart(2, '0');
-                return (
-                  <button
-                    key={ch.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveChapterIndex(origIdx >= 0 ? origIdx : 0);
-                      setIsMobileTocOpen(false);
-                    }}
-                    className={`w-full flex items-center gap-2.5 p-3 text-left rounded-xl transition-colors min-h-[48px] ${
-                      isSelected
-                        ? 'bg-[#f4f6f7] font-bold text-[#1f2d35]'
-                        : 'text-[#344b57] hover:bg-[#fafbfc]'
-                    }`}
-                  >
-                    <div
-                      className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-mono font-bold shrink-0 ${
-                        isSelected ? 'text-white' : 'bg-[#e8edf0] text-[#5a6c77]'
-                      }`}
-                      style={isSelected ? { backgroundColor: APP_NAVY } : undefined}
-                    >
-                      {badgeLabel}
-                    </div>
-                    <span className="text-xs flex-1 truncate">{ch.title}</span>
-                  </button>
-                );
-              })}
+              {searchResults
+                ? searchResults.map(({ chapter: ch }) => renderChapterListItem(ch, true))
+                : sidebarTab === 'practice'
+                  ? practiceAndRefItems.map((ch) => renderChapterListItem(ch, true))
+                  : coreModules.map((ch) => renderChapterListItem(ch, true))}
             </div>
           </div>
         </div>

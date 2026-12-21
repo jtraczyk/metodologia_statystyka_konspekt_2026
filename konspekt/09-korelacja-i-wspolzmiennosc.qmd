@@ -52,7 +52,13 @@ Ograniczenie analizy wyłącznie do odczytania liczby $r$ bez spojrzenia na **wy
   - **Współczynnik $\tau$ Kendalla:** oparty na porównywaniu zgodnych i niezgodnych par obserwacji; cechuje się jeszcze większą odpornością na wartości odstające i lepszymi własnościami w małych próbach.
 - **Dane nominalne (tabele krzyżowe):** stosujemy **test niezależności $\chi^2$ (chi-kwadrat)** porównujący liczebności zaobserwowane ($O$) z oczekiwanymi przy założeniu niezależności ($E$):
   $$\chi^2 = \sum \frac{(O - E)^2}{E}$$
-  *Przykład (Rottenstreich i Hsee, 2001):* w badaniu afektywnej psychologii ryzyka przy pewnej nagrodzie ($100\%$) większość badanych wolała gotówkę ($14$ z $20$) niż pocałunek z ulubioną gwiazdą filmową ($6$ z $20$), lecz przy minimalnej szansie ($1\%$) proporcje odwracały się na korzyść bodźca silnie afektywnego ($13$ z $20$ wybrało szansę na pocałunek), $\chi^2(1, N = 40) = 4{,}91$; $p < 0{,}05$.
+  *Przykład (Rottenstreich i Hsee, 2001):* w badaniu afektywnej psychologii ryzyka przy pewnej nagrodzie ($100\%$) większość badanych wolała gotówkę ($14$ z $20$; liczebność oczekiwana przy niezależności $E = \frac{21 \cdot 20}{40} = 10{,}5$) niż pocałunek z ulubioną gwiazdą filmową ($6$ z $20$; $E = \frac{19 \cdot 20}{40} = 9{,}5$), lecz przy minimalnej szansie ($1\%$) proporcje odwracały się na korzyść bodźca silnie afektywnego ($13$ z $20$ wybrało szansę na pocałunek wobec $E = 9{,}5$), $\chi^2(1, N = 40) = 4{,}91$; $p = 0{,}027$; $V\text{ Craméra} = 0{,}35$.
+
+| Wybór badanego | Szansa $1\%$ *(zaobserwowane / oczekiwane)* | Pewność $100\%$ *(zaobserwowane / oczekiwane)* | Razem wiersz |
+| :--- | :---: | :---: | :---: |
+| **Pocałunek (bodziec afektywny)** | $13$ *(E = 9,5)* | $6$ *(E = 9,5)* | **$19$** |
+| **Gotówka \$50 (bodziec neutralny)** | $7$ *(E = 10,5)* | $14$ *(E = 10,5)* | **$21$** |
+| **Razem kolumna** | **$20$** | **$20$** | **$N = 40$** |
 
 ---
 
@@ -85,3 +91,50 @@ Gdy w badaniu nieeksperymentalnym mierzymy również potencjalną zmienną zakł
 ### Laboratorium interaktywne #6: Korelacja $r$ Pearsona, wartości odstające i diagram Venna $R^2$
 Otwórz **Laboratorium 6 (Korelacja)** w portalu kursu. Zmieniaj siłę korelacji i liczebność próby, włącz wizualizację reszt regresji, obserwuj diagram Venna wspólnej wariancji ($R^2$) oraz kliknij puste pole wykresu przy $r = 0$, aby dodać pojedynczą własną obserwację odstającą i sprawdzić, jak silnie potrafi ona zniekształcić $r$ oraz wartość $p$.
 :::
+
+::: {.callout-note}
+### Przykład liczbowy na zbiorze `sen-stres-koncentracja.csv`: Jak kontrola stresu demaskuje zawyżoną korelację?
+W zbiorze [`dane/sen-stres-koncentracja.csv`](../dane/sen-stres-koncentracja.csv) ($N = 150$) odczuwany stres ($Z$) działa jak klasyczna **zmienna zakłócająca**: skraca długość snu ($r_{XZ} = -0{,}65$) i jednocześnie obniża koncentrację uwagi ($r_{YZ} = -0{,}58$). Zobaczmy, jak zmienia się ocena związku długości snu ($X$) z koncentracją ($Y$):
+
+- **Korelacja prosta (zerowego rzędu):** $r_{XY} = \mathbf{0{,}54}$ ($p < 0{,}001$) — naiwna analiza sugerowałaby, że sam sen wyjaśnia aż $R^2 = 0{,}54^2 \approx \mathbf{29{,}6\%}$ zmienności koncentracji!
+- **Korelacja cząstkowa (po usunięciu wpływu stresu z obu zmiennych):**
+  $$r_{XY \cdot Z} = \frac{r_{XY} - r_{XZ}\cdot r_{YZ}}{\sqrt{(1 - r_{XZ}^2)(1 - r_{YZ}^2)}} = \frac{0{,}544 - (-0{,}650)(-0{,}580)}{\sqrt{(1 - 0{,}422)(1 - 0{,}337)}} = \mathbf{0{,}27}\quad (p < 0{,}001)$$
+- **Korelacja semicząstkowa (po usunięciu wpływu stresu wyłącznie z godzin snu):**
+  $$sr = \frac{r_{XY} - r_{XZ}\cdot r_{YZ}}{\sqrt{1 - r_{XZ}^2}} = \mathbf{0{,}22} \implies sr^2 = \Delta R^2 = \mathbf{0{,}048}\;(4{,}8\%)$$
+  Unikalny wkład samego snu ponad stres wynosi więc **$4{,}8\%$** całkowitej wariancji koncentracji — ponad sześciokrotnie mniej, niż sugerowała surowa korelacja prosta!
+:::
+
+<details>
+<summary>Praktyka w pakiecie jamovi i języku R: Macierz korelacji, korelacja cząstkowa i test chi-kwadrat</summary>
+
+```jamovi
+1. Korelacja r Pearsona / Spearmana / Kendalla:
+   Analyses → Regression → Correlation Matrix → zaznacz Pearson, Spearman, Kendall's tau-b, Confidence intervals oraz Plot (Correlation matrix)
+2. Korelacja cząstkowa i semicząstkowa (zbiór sen-stres-koncentracja.csv):
+   Analyses → Regression → Partial Correlation → Variables: godziny_snu, koncentracja_uwagi_pkt | Control Variables: poziom_stresu_pss → zaznacz Semipartial
+3. Test niezależności chi-kwadrat dla zmiennych nominalnych:
+   Analyses → Frequencies → Independent Samples (χ² test of association) → Statistics: zaznacz χ² oraz Phi and Cramer's V
+```
+
+```r
+dane_sen <- read.csv("dane/sen-stres-koncentracja.csv")
+
+# 1. Korelacja prosta r Pearsona z 95% przedziałem ufności (transformacja Fishera)
+cor.test(dane_sen$godziny_snu, dane_sen$koncentracja_uwagi_pkt)
+
+# 2. Korelacja cząstkowa (korelacja reszt po odjęciu liniowego wpływu stresu z X i z Y)
+reszty_sen  <- residuals(lm(godziny_snu ~ poziom_stresu_pss, data = dane_sen))
+reszty_konc <- residuals(lm(koncentracja_uwagi_pkt ~ poziom_stresu_pss, data = dane_sen))
+cor(reszty_sen, reszty_konc)                        # r_cząstkowe = 0,27
+cor(reszty_sen, dane_sen$koncentracja_uwagi_pkt)   # sr (semicząstkowa) = 0,22
+```
+</details>
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- Współczynnik **$r$ Pearsona** mierzy wyłącznie siłę związku **liniowego** — zawsze poprzedzaj jego interpretację spojrzeniem na **wykres rozrzutu** (lekcja z Kwartetu Anscombe’a i prawa Yerkesa-Dodsona).
+- Odsetek wspólnej wariancji określa **współczynnik determinacji $R^2 = r^2$** (dla $r = 0{,}50$ jest to $25\%$, a nie $50\%$).
+- Korelacja nie dowodzi przyczynowości z powodu nieznanego kierunku wpływu oraz ryzyka **korelacji pozornej** wywołanej **zmienną zakłócającą** (jak w przypadku błędu zdrowego użytkownika dla HTZ).
+- Kwadrat **korelacji semicząstkowej ($sr^2$)** informuje dokładnie, o ile wzrośnie $R^2$ modelu regresji ($\Delta R^2$) po dołączeniu danego predyktora.

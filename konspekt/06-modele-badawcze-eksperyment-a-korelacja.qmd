@@ -59,3 +59,24 @@ Między czystym eksperymentem z randomizacją a badaniem korelacyjnym mieszczą 
 ## Konwergencja metodologiczna
 
 Wniosek płynący z analizy Cronbacha brzmi: żaden z tych dwóch nurtów w pojedynkę nie wystarcza. Współczesna psychologia integruje oba podejścia — zarówno w **badaniach dwuetapowych** (identyfikacja zjawiska w dużych danych obserwacyjnych, a następnie weryfikacja mechanizmu przyczynowego w laboratorium), jak i w **planach mieszanych (interakcyjnych osoba $\times$ sytuacja)**, sprawdzających, jak różnice indywidualne moderują reakcję ludzi na manipulację eksperymentalną.
+
+::: {.callout-tip}
+### Szybki algorytm diagnostyczny: Z jakim planem badawczym mam do czynienia?
+Czytając artykuł naukowy lub projektując własne badanie, zadaj kolejno dwa pytania kontrolne:
+
+1. **Czy badacz aktywnie wprowadzał manipulację (decydował o zadziałaniu czynnika), czy jedynie mierzył zastane cechy/zdarzenia?**
+   - Brak manipulacji $\rightarrow$ **Badanie nieeksperymentalne**: **plan korelacyjny** (zmienne ciągłe) lub **plan grup naturalnych** (porównanie zastanych grup, np. palaczy z osobami niepalącymi).
+   - Występuje manipulacja / interwencja $\rightarrow$ przejdź do pytania 2.
+2. **Czy uczestnicy zostali przydzieleni do warunków badawczych w sposób losowy (randomizacja)?**
+   - NIE (np. porównanie dwóch gotowych klas szkolnych lub oddziałów szpitalnych) $\rightarrow$ **Plan quasi-eksperymentalny**.
+   - TAK (losowy przydział indywidualny lub blokowy) $\rightarrow$ **Prawdziwy plan eksperymentalny** (laboratoryjny lub terenowy — jedyny plan uprawniający do bezpośredniego wnioskowania przyczynowo-skutkowego).
+:::
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- Trzy warunki wnioskowania przyczynowego (kanon Milla): **współzmienność**, **następstwo czasowe** oraz **eliminacja alternatywnych wyjaśnień** (kanon jednej różnicy).
+- Sam fakt użycia testu $t$ lub analizy wariancji (ANOVA) **nie czyni badania eksperymentem**! O charakterze badania decyduje procedura (manipulacja + randomizacja), a nie użyty test statystyczny.
+- W **planie grup naturalnych** (np. porównanie osób z depresją i zdrowych) zmienna grupująca nie podlega manipulacji ani randomizacji, dlatego wnioski mają status korelacyjny.
+- **Eksperyment terenowy** łączy rygor przyczynowy (manipulację i randomizację) z wysoką **trafnością ekologiczną** naturalnego środowiska.

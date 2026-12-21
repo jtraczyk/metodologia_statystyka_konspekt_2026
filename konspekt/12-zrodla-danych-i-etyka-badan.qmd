@@ -9,7 +9,7 @@ Ostatni moduł kursu spina warsztat metodologiczny z dwiema kluczowymi perspekty
 Dobór metody gromadzenia danych powinien zawsze wynikać z charakteru pytania badawczego — współczesna psychologia korzysta z szerokiego wachlarza komplementarnych podejść:
 
 ### 1. Metody jakościowe, protokoły werbalne i studium przypadku
-- **Wywiady pogłębione i analiza konwersacyjna:** służą rekonstrukcji subiektywnych znaczeń, narracji i doświadczeń jednostek (np. szczegółowa transkrypcja pauz, intonacji i nakładania się wypowiedzi w badaniach klinicznych; Ziołkowska, 2016).
+- **Wywiady pogłębione i analiza konwersacyjna:** służą rekonstrukcji subiektywnych znaczeń, narracji i doświadczeń jednostek (np. szczegółowa transkrypcja pauz `(.)`, komentarzy niewerbalnych `((cmoka))`, głośniejszej mowy `WIELKIMI LITERAMI` i nakładania się wypowiedzi `[tekst]` w badaniach klinicznych; Ziołkowska, 2016).
 - **Myślenie na głos i protokoły werbalne (ang. *think-aloud protocols*):** badani na bieżąco wypowiadają na głos swoje myśli podczas rozwiązywania problemu lub podejmowania decyzji (np. wyboru między pewną wygraną \$125 a $30\%$ szansą na \$900; Cokely i Kelley, 2009). Zakodowane kategorie wypowiedzi pozwalają połączyć wgląd jakościowy z ilościową analizą strategii poznawczych.
 - **Studium przypadku (ang. *case study*):** dogłębna analiza pojedynczej osoby (często o unikatowym profilu klinicznym), łącząca obserwację jakościową z testami ilościowymi. Klasycznym przykładem w neuropsychologii jest przypadek **Phineasa Gage’a** (1848; cyfrowa rekonstrukcja czaszki: Ratiu i Talos, 2004), u którego przebicie płatów czołowych żelaznym prętem zapoczątkowało badania nad rolą kory przedczołowej w regulacji zachowań społecznych i osobowości.
 
@@ -72,5 +72,23 @@ Prowadzenie badań z udziałem ludzi i zwierząt nakłada na badacza bezwzględn
 | **3.** Ujęcie tekstu w cudzysłów, lecz bez podania autora, roku i numeru strony (lub podanie wtórnej strony internetowej typu *Wikipedia* zamiast oryginalnego autora). | ❌ **Nierzetelne cytowanie / brak atrybucji pierwotnego źródła.** |
 | **4. Cytat dosłowny wg APA 7:** ujęcie dokładnego brzmienia słów w cudzysłów oraz podanie nazwiska autora, roku wydania i **dokładnego numeru strony**: *(Strelau, 1998, s. 389)*. | ✅ **Poprawny cytat dosłowny** *(stosowany oszczędnie, gdy kluczowe jest dokładne brzmienie definicji).* |
 | **5. Rzetelna parafraza naukowa wg APA 7:** samodzielne ujęcie sensu koncepcji **własnymi słowami i własną składnią** z wyraźnym powołaniem autora i roku, np.: *Celem projektu jest pomiar stresu, rozumianego za Strelauem (1998) jako stan silnych emocji negatywnych powiązany z pobudzeniem fizjologicznym i biochemicznym przekraczającym poziom spoczynkowy.* | ✅ **Wzorcowa parafraza akademicka** *(podstawowa i preferowana forma pisania prac naukowych w psychologii).* |
+
+::: {.callout-tip}
+### Checklista etyczna przed uruchomieniem badania studenckiego lub pracy dyplomowej
+Zanim rozpoczniesz zbieranie danych od pierwszej osoby badanej, upewnij się, że na każde z poniższych pytań możesz odpowiedzieć **TAK**:
+1. Czy projekt uzyskał akceptację opiekuna naukowego oraz właściwej **Komisji ds. Etyki Badań Naukowych**?
+2. Czy formularz **świadomej zgody** napisany jest przystępnym językiem i wyraźnie informuje o możliwości przerwania badania w dowolnej chwili bez żadnych konsekwencji?
+3. Jeśli zastosowano **wprowadzenie w błąd (decepcję)** — czy było ono absolutnie niezbędne i czy przygotowano pełny skrypt **procedury odkłamania (*debriefing*)** przywracający komfort uczestnika?
+4. Czy arkusz przeznaczony do analizy i ewentualnej publikacji w repozytorium otwartej nauki (OSF) jest w pełni **zanonimizowany** (pozbawiony imion, adresów e-mail, numerów albumu i adresów IP)?
+:::
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- Metody jakościowe (wywiady, protokoły myślenia na głos), psychofizjologiczne/neuroobrazowe (EEG, fMRI, DTI), archiwalne oraz obliczeniowe (*Big Data*, modele LLM) są wobec siebie **komplementarne** — wybór narzędzia wynika z pytania badawczego.
+- Badanie obarczone rażącymi błędami metodologicznymi lub niewystarczającą mocą jest również **wątpliwe etycznie**, ponieważ niepotrzebnie angażuje czas i zasoby osób badanych.
+- Po każdym badaniu z elementem decepcji obowiązkowa jest **procedura odkłamania (sesja wyjaśniająca)**, a udostępniane publicznie otwarte dane muszą zapewniać pełną **anonimowość**.
+- Podmiana pojedynczych słów na synonimy przy zachowaniu cudzej składni to **plagiat mozaikowy** — standardem pisarstwa naukowego jest samodzielna parafraza z powołaniem pierwotnego źródła wg APA 7.
 
 👉 *Przećwicz ocenę przypadków etycznych oraz rozpoznawanie plagiatu i parafrazowanie w arkuszu [`cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md`](../cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md).*

@@ -2,7 +2,7 @@
 
 **Autor:** dr hab. Jakub Traczyk, prof. USWPS · [Centrum Badań nad Wspieraniem Podejmowania Decyzji (CRIDM)](https://cridm.edu.pl) · Uniwersytet SWPS
 
-Zunifikowane repozytorium dydaktyczne dla studentów psychologii łączące **12-modułowy podręcznikowy konspekt kursu**, **7 interaktywnych laboratoriów symulacyjnych online**, **zestawy ćwiczeń praktycznych**, **zbiory danych CSV** do analiz w programach **jamovi / R / Python**, **slajdy wykładowe** oraz **ujednolicony słownik terminologiczny PL–EN**.
+Zunifikowane repozytorium dydaktyczne dla studentów psychologii łączące **12-modułowy podręcznikowy konspekt kursu** (z przykładami obliczeniowymi, ścieżkami analizy w **jamovi** i **R** oraz interaktywnymi quizami samokontrolnymi), **7 interaktywnych laboratoriów symulacyjnych online**, **zestawy ćwiczeń z rozwiązaniami**, **pobieralne zbiory danych CSV**, **slajdy wykładowe** oraz **ujednolicony słownik terminologiczny PL–EN (80 pojęć)**.
 
 🌐 **Portal interaktywny online (Konspekt + Słownik + 7 Laboratoriów):** [https://jtraczyk.github.io/metodologia_statystyka_2026/](https://jtraczyk.github.io/metodologia_statystyka_2026/)
 
@@ -48,7 +48,7 @@ W aplikacji webowej dostępnych jest **7 dedykowanych symulatorów dydaktycznych
 
 ### Część III. Słownik, ćwiczenia, zbiory danych i prezentacja wykładowa
 
-- 📖 **[Słownik terminologiczny PL–EN (`SLOWNIK.md`)](SLOWNIK.md)** — podręczna ściągawka ok. 60 ustandaryzowanych pojęć metodologicznych i statystycznych z odpowiednikami angielskimi.
+- 📖 **[Słownik terminologiczny PL–EN (`SLOWNIK.md`)](SLOWNIK.md)** — podręczna ściągawka 80 ustandaryzowanych pojęć metodologicznych i statystycznych z odpowiednikami angielskimi (w aplikacji dostępna także pod skrótem `Alt + S`).
 - 📋 **[Ściągawka: Dobór testu statystycznego i raportowanie APA 7](zasoby/sciagawka-dobor-testu-i-apa7.md)** — algorytm wyboru analizy i gotowe szablony opisu wyników po polsku.
 - 🎓 **[Prezentacja wykładowa PDF (`wyklady/`)](wyklady/podstawy-metodologii-i-statystyki-2026-prezentacja.pdf)** — kompletny zestaw slajdów z wykładu (262 strony).
 - 📝 **Zestawy ćwiczeń z rozwiązaniami (`cwiczenia/`):**
@@ -76,7 +76,7 @@ npm run dev
 npm run build
 ```
 
-Skrypt `scripts/build-content.mjs` automatycznie przetwarza pliki źródłowe Markdown/Quarto z katalogu `konspekt/` oraz `SLOWNIK.md` do plików danych portalu (`src/data/courseChapters.ts` oraz `src/data/glossaryTerms.ts`), dzięki czemu konspekt i aplikacja webowa korzystają zawsze z jednego źródła prawdy.
+Skrypt `scripts/build-content.mjs` automatycznie przetwarza pliki źródłowe z katalogów `konspekt/`, `cwiczenia/`, `zasoby/sciagawka-dobor-testu-i-apa7.md`, `SLOWNIK.md` oraz `dane/*.csv` do plików danych portalu (`src/data/courseChapters.ts`, `src/data/glossaryTerms.ts`, `src/data/courseDatasets.ts` oraz `public/dane/`), dzięki czemu konspekt i aplikacja webowa korzystają zawsze z jednego źródła prawdy.
 
 ### 2. Renderowanie konspektu do pliku PDF / książki HTML (Quarto CLI)
 

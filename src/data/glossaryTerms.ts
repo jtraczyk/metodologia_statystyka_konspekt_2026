@@ -432,7 +432,7 @@ export const GLOSSARY_SECTIONS: GlossarySection[] = [
         "definition": "Punkt danych, którego usunięcie znacząco zmienia nachylenie linii lub płaszczyzny regresji; odległość Cooka łączy wielkość reszty z dźwignią $h_i$ (próg ostrzegawczy $D_i > 0{,}5$)."
       },
       {
-        "termPl": "*wątpliwe praktyki badawcze, p-hacking i HARKing***",
+        "termPl": "wątpliwe praktyki badawcze, p-hacking i HARKing",
         "termEn": "Questionable Research Practices (QRPs)",
         "definition": "Praktyki zawyżające odsetek wyników fałszywie dodatnich: wybiórcze analizowanie danych aż do uzyskania $p < 0{,}05$ (p-hacking) oraz dopisywanie hipotez po poznaniu wyników (HARKing)."
       },

@@ -54,6 +54,20 @@ Skoro w raportach APA podajemy niemal zawsze $SD$ (bo wraca ono do naturalnych j
 *Skrót myślowy:* **wariancja** jest naturalnym językiem równań i algorytmów statystycznych, a **odchylenie standardowe** — językiem komunikacji wyników człowiekowi.
 :::
 
+::: {.callout-note}
+### Przykład obliczeniowy krok po kroku: Dlaczego mediana i $IQR$ są odporne na wartość odstającą?
+Zmierzono czas reakcji (w $\text{ms}$) u $N = 7$ uczestników w zadaniu decyzyjnym. Sześć osób odpowiedziało sprawnie, natomiast siódma osoba zamyśliła się, generując silną **wartość odstającą**:
+$$\text{Dane uporządkowane:}\quad 380,\; 400,\; 410,\; \mathbf{420},\; 440,\; 450,\; \mathbf{2400}\;\text{ms}$$
+
+1. **Średnia i odchylenie standardowe (wrażliwe na wartość skrajną):**
+   - Bez obserwacji odstającej ($n = 6$): $M = 416{,}7\text{ ms}$, $SD = 25{,}8\text{ ms}$.
+   - W pełnej próbie ($N = 7$): $M = \frac{4900}{7} = \mathbf{700{,}0\text{ ms}}$, a odchylenie standardowe skacze aż do **$SD = 749{,}8\text{ ms}$**! Zauważ, że średnia $700\text{ ms}$ nie opisuje tu dobrze **ani jednej** osoby w grupie (sześcioro badanych ma wynik poniżej $450\text{ ms}$, a jedna osoba $2400\text{ ms}$).
+2. **Mediana, kwartyle i wąsy Tukeya (odporne):**
+   - **Mediana ($Me = Q_2$):** czwarta obserwacja w szeregu uporządkowanym wynosi **$420\text{ ms}$** (gdyby siódmy badany uzyskał $460\text{ ms}$ zamiast $2400\text{ ms}$, mediana nadal wynosiłaby dokładnie $420\text{ ms}$!).
+   - **Kwartyle i rozstęp międzykwartylowy** (metoda zawiasów Tukeya): $Q_1 = 405\text{ ms}$, $Q_3 = 445\text{ ms}$, stąd $IQR = 445 - 405 = \mathbf{40\text{ ms}}$.
+   - **Górna granica wąsa Tukeya:** $Q_3 + 1{,}5 \cdot IQR = 445 + 1{,}5 \cdot 40 = \mathbf{505\text{ ms}}$. Ponieważ $2400 > 505$, wynik $2400\text{ ms}$ zostaje jednoznacznie oznaczony na wykresie skrzynkowym jako **wartość odstająca**, a górny wąs zatrzymuje się na ostatniej nieodstającej obserwacji ($450\text{ ms}$).
+:::
+
 ---
 
 ## Kształt rozkładu: rozkład normalny, skośność i kurtoza
@@ -97,3 +111,45 @@ Przed przystąpieniem do jakiegokolwiek testu statystycznego dane należy zawsze
 ### Laboratorium interaktywne #1 i #3: Eksploruj wykresy skrzynkowe, wiolinowe, rozkłady i wykres Q–Q
 W portalu kursu otwórz **Laboratorium 1 (Statystyki opisowe i wykres skrzynkowy)**, aby nałożyć na siebie warstwę skrzynki, wykresu wiolinowego oraz punktów z losowym rozproszeniem i przekonać się, jak wykres skrzynkowy maskuje dwumodalność. Następnie przejdź do **Laboratorium 3 (Rozkłady zmiennych)**, aby zbadać regułę $3\sigma$, standaryzację $z$, relację $Mo\text{–}Me\text{–}M$ przy zmianie skośności oraz kształt **wykresu kwantylowego Q–Q**.
 :::
+
+<details>
+<summary>Praktyka w pakiecie jamovi i języku R: Statystyki opisowe i wizualizacja rozkładu</summary>
+
+Pobierz zbiór [`dane/lek-matematyczny-amas.csv`](../dane/lek-matematyczny-amas.csv) i odtwórz pełny opis zmiennej `lek_amas` oraz `wynik_testu_statystyka`:
+
+```jamovi
+1. Wczytaj plik CSV: Menu (☰) → Open → wskaż lek-matematyczny-amas.csv
+2. Przejdź do: Analyses → Exploration → Descriptives
+3. Przenieś zmienne: lek_amas i wynik_testu_statystyka do pola Variables (opcjonalnie warunek_eksperymentalny do Split by)
+4. Rozwiń sekcję Statistics: zaznacz Mean, Median, Mode, Std. deviation, IQR, Skewness oraz Kurtosis
+5. Rozwiń sekcję Plots: zaznacz Histogram (z Density), Box plot (z Violin oraz Data → Jittered) oraz Q-Q plot
+```
+
+```r
+dane <- read.csv("dane/lek-matematyczny-amas.csv")
+
+# Podstawowe miary tendencji centralnej i dyspersji dla lęku matematycznego (AMAS)
+mean(dane$lek_amas)     # średnia arytmetyczna (M = 22,47)
+sd(dane$lek_amas)       # odchylenie standardowe (SD = 6,99)
+median(dane$lek_amas)   # mediana (Me = 23,00)
+IQR(dane$lek_amas)      # rozstęp międzykwartylowy (IQR)
+
+# Wykres skrzynkowy z nałożonymi punktami surowymi i wykres kwantylowy Q-Q
+par(mfrow = c(1, 2))
+boxplot(wynik_testu_statystyka ~ warunek_eksperymentalny, data = dane,
+        col = c("#fef5e7", "#ecf7f4"), main = "Wynik testu w grupach")
+stripchart(wynik_testu_statystyka ~ warunek_eksperymentalny, data = dane,
+           vertical = TRUE, method = "jitter", add = TRUE, pch = 19, col = "#344b57")
+qqnorm(dane$wynik_testu_statystyka, main = "Wykres Q-Q wyników testu")
+qqline(dane$wynik_testu_statystyka, col = "#e28b1f", lwd = 2)
+```
+</details>
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- Dobór statystyk opisowych jest dyktowany skalą pomiarową i symetrią rozkładu: dla rozkładów zbliżonych do normalnego raportujemy parę **$M$ i $SD$**, natomiast dla danych porządkowych, silnie skośnych lub z wartościami odstającymi — parę **$Me$ i $IQR$**.
+- W rozkładzie **prawoskośnym** długi prawy ogon ciągnie średnią w górę (**$Mo < Me < M$**); w **lewoskośnym** lewy ogon ciągnie średnią w dół (**$M < Me < Mo$**).
+- Reguła trzech sigm w rozkładzie normalnym: $\mu \pm 1\sigma \approx 68{,}3\%$, $\mu \pm 1{,}96\sigma = 95{,}0\%$, $\mu \pm 3\sigma \approx 99{,}7\%$.
+- Sam wykres skrzynkowy ukrywa liczebność próby i wielomodalność — zawsze łącz go z wykresem wiolinowym (gęstością) oraz chmurą surowych punktów (*jitter*).

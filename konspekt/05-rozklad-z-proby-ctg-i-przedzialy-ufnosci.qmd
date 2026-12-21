@@ -64,3 +64,55 @@ Jak pokazał Geoff Cumming (2014) w koncepcji *„tańca przedziałów ufności 
 ### Laboratorium interaktywne #2 i #4: Centralne twierdzenie graniczne i taniec przedziałów ufności
 Przetestuj te własności własnoręcznie: w **Laboratorium 2 (Centralne twierdzenie graniczne)** wybierz silnie prawoskośną lub dwumodalną populację i obserwuj, jak losowane średnie dla $n = 30$ formują symetryczny dzwon rozkładu normalnego. Następnie otwórz **Laboratorium 4 (Przedziały ufności)**, uruchom serię losowań i zobacz, dlaczego około $5\%$ przedziałów zabarwia się na czerwono (błąd I rodzaju przy prawdziwej $H_0$) oraz jak zwiększenie $n$ zwęża przedziały przy zachowaniu nominalnego pokrycia $95\%$.
 :::
+
+::: {.callout-note}
+### Przykład obliczeniowy krok po kroku: Błąd standardowy ($SE$) i $95\%$ przedział ufności dla średniej
+W grupie $n = 25$ studentów pierwszego roku psychologii zmierzono lęk matematyczny skalą AMAS, uzyskując średnią z próby $\bar{x} = 23{,}00$ pkt oraz odchylenie standardowe $s = 7{,}50$ pkt. Chcemy oszacować średnią w populacji ($\mu$) wraz z $95\%$ przedziałem ufności:
+
+1. **Liczba stopni swobody:** $df = n - 1 = 25 - 1 = 24$.
+2. **Błąd standardowy średniej ($SE$):**
+   $$SE = \frac{s}{\sqrt{n}} = \frac{7{,}50}{\sqrt{25}} = \frac{7{,}50}{5} = \mathbf{1{,}50\text{ pkt}}$$
+3. **Wartość krytyczna rozkładu $t$ Studenta** dla dwustronnego $\alpha = 0{,}05$ i $df = 24$: $t_{0{,}025;\, 24} = 2{,}064$ *(zauważ, że jest nieco wyższa niż $1{,}96$ z rozkładu normalnego z uwagi na małą próbę!)*.
+4. **Margines błędu i granice $95\%\text{ CI}$:**
+   $$\text{Margines błędu} = 2{,}064 \cdot 1{,}50 = 3{,}10\text{ pkt}$$
+   $$95\%\text{ CI} = [23{,}00 - 3{,}10;\; 23{,}00 + 3{,}10] = \mathbf{[19{,}90;\; 26{,}10]}$$
+5. **Co się stanie, gdy zwiększymy próbę czterokrotnie do $n = 100$ (przy tym samym $\bar{x} = 23{,}00$ i $s = 7{,}50$)?**
+   $SE$ spadnie dokładnie dwukrotnie ($7{,}50 / \sqrt{100} = \mathbf{0{,}75\text{ pkt}}$), wartość krytyczna zbliży się do $t_{0{,}025;\, 99} = 1{,}984$, a $95\%$ przedział ufności zwęzi się o połowę do **$[21{,}51;\; 24{,}49]$**!
+:::
+
+<details>
+<summary>Praktyka w pakiecie jamovi i języku R: Błąd standardowy i 95% przedział ufności</summary>
+
+```jamovi
+1. Analyses → Exploration → Descriptives
+2. W sekcji Statistics zaznacz:
+   - Mean dispersion: Std. error (SE) oraz Confidence interval for Mean (95%)
+3. Alternatywnie dla testu wobec wartości teoretycznej μ₀:
+   Analyses → T-Tests → One Sample T-Test → zaznacz Mean difference oraz Confidence Interval (95%)
+```
+
+```r
+dane <- read.csv("dane/lek-matematyczny-amas.csv")
+
+# Obliczenie ręczne SE oraz 95% przedziału ufności dla zmiennej lek_amas (N = 100)
+n  <- length(dane$lek_amas)
+m  <- mean(dane$lek_amas)
+s  <- sd(dane$lek_amas)
+se <- s / sqrt(n)
+t_kryt <- qt(0.975, df = n - 1)
+ci_95  <- c(m - t_kryt * se, m + t_kryt * se)
+
+round(c(M = m, SD = s, SE = se, CI_dolny = ci_95[1], CI_gorny = ci_95[2]), 2)
+# Lub bezpośrednio jedną funkcją:
+t.test(dane$lek_amas)$conf.int
+```
+</details>
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- **Centralne twierdzenie graniczne (CTG)** dotyczy rozkładu **średnich z prób** ($\bar{X}$), a nie pojedynczych obserwacji: nawet gdy populacja jest skośna lub dwumodalna, rozkład średnich dla dostatecznie dużego $n$ staje się normalny o środku $\mu$ i rozrzucie $SE = \sigma/\sqrt{n}$.
+- **$SD$** opisuje rozrzut pojedynczych osób wewnątrz próby (nie maleje wraz z $n$); **$SE$** opisuje precyzję oszacowania średniej populacyjnej (maleje proporcjonalnie do $1/\sqrt{n}$ — czterokrotnie większa próba zmniejsza błąd dwukrotnie).
+- Poziom ufności $95\%$ to właściwość **procedury badawczej w długiej serii prób** ($95\%$ skonstruowanych w ten sposób przedziałów pokrywa stały parametr $\mu$), a nie prawdopodobieństwo losowego „wpadania” parametru do jednego ustalonego przedziału.
+- Jeśli dwustronny $95\%\text{ CI}$ dla różnicy średnich **nie zawiera zera**, wynik dwustronnego testu na poziomie $\alpha = 0{,}05$ jest istotny statystycznie ($p < 0{,}05$).

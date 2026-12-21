@@ -59,3 +59,24 @@ Niniejsze zestawienie stanowi podręczny przewodnik do samodzielnego prowadzenia
 
 ### Regresja liniowa wielokrotna i hierarchiczna
 > Przeprowadzono hierarchiczną analizę regresji liniowej, w której zmienną wyjaśnianą były intencje zachowań profilaktycznych. W pierwszym kroku wprowadzono ocenę ryzyka, uzyskując model istotny statystycznie, $F(1, 243) = 46{,}38$; $p < 0{,}001$; $R^2 = 0{,}16$. W drugim kroku dołączono obawy przed restrykcjami, co istotnie zwiększyło odsetek wyjaśnionej wariancji o $\Delta R^2 = 0{,}06$, $\Delta F(1, 242) = 18{,}06$; $p < 0{,}001$ (cały model: $F(2, 242) = 33{,}82$; $p < 0{,}001$; $R^2 = 0{,}22$; skorygowane $R^2 = 0{,}21$). Wyższa ocena ryzyka wiązała się z silniejszymi intencjami profilaktycznymi ($b = 0{,}49$; $SE = 0{,}07$; $\beta = 0{,}42$; $t = 7{,}50$; $p < 0{,}001$; $sr^2 = 0{,}18$), natomiast silniejsze obawy przed restrykcjami przewidywały niższy poziom intencji ($b = -0{,}16$; $SE = 0{,}04$; $\beta = -0{,}24$; $t = -4{,}25$; $p < 0{,}001$; $sr^2 = 0{,}06$). Współliniowość predyktorów nie stanowiła zagrożenia ($VIF = 1{,}02$).
+
+### Szablony tekstowe do szybkiego skopiowania do edytora tekstu
+
+```text
+Test t:    t(df) = X,XX; p = 0,XXX; d = X,XX; 95% CI [X,XX; X,XX]
+Korelacja: r(df) = 0,XX; p = 0,XXX; 95% CI [0,XX; 0,XX]
+Chi-kw.:   χ²(df, N = XXX) = X,XX; p = 0,XXX; V = 0,XX
+Regresja:  F(df1, df2) = X,XX; p < 0,001; R² = 0,XX; skoryg. R² = 0,XX
+Predyktor: b = X,XX; SE = 0,XX; β = 0,XX; t = X,XX; p = 0,XXX; sr² = 0,XX
+```
+
+---
+
+## 4. Sześć najczęstszych błędów w pracach zaliczeniowych (Checklista przed oddaniem raportu)
+
+1. **Zapis `p = 0,000` lub `p < 0,000`:** prawdopodobieństwo w rozkładzie ciągłym nigdy nie wynosi dokładnie zero! Gdy program (np. jamovi) wyświetla `< .001` lub `0.000`, zawsze zapisujemy **`p < 0,001`**.
+2. **Podanie samej wartości $p$ bez statystyki testowej i stopni swobody:** zapis *(p < 0,05)* bez wartości $t(df)$, $F(df_1, df_2)$ lub $r(df)$ jest w standardzie APA 7 niekompletny.
+3. **Brak statystyk opisowych grup ($M$ i $SD$ lub $Me$ i $IQR$):** czytelnik musi wiedzieć, w którą stronę i o ile różniły się grupy w naturalnych jednostkach skali, a nie tylko że „różnica była istotna”.
+4. **Pominięcie wielkości efektu ($d$ Cohena, $R^2$, $V$ Craméra) i $95\%$ przedziału ufności:** istotność statystyczna nie oznacza automatycznie dużego efektu praktycznego.
+5. **Mieszanie kropek i przecinków dziesiętnych w jednym tekście:** w raporcie pisanym po polsku konsekwentnie stosujemy przecinek dziesiętny i średnik jako separator kolejnych statystyk (np. `$M = 27{,}53$; $SD = 6{,}26$`).
+6. **Sformułowanie „potwierdziliśmy hipotezę zerową” przy $p \ge 0{,}05$:** poprawny wniosek brzmi *„nie stwierdzono istotnej statystycznie różnicy / brak podstaw do odrzucenia hipotezy zerowej”*.

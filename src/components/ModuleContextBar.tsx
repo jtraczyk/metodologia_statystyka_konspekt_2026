@@ -4,7 +4,8 @@
  */
 
 import React from 'react';
-import { BookOpen, RotateCcw, Sliders, BarChart2 } from 'lucide-react';
+import { BookOpen, RotateCcw, Sliders, BarChart2, GraduationCap } from 'lucide-react';
+import { usePortalNavigation } from '../context/PortalNavigationContext';
 
 export interface PresetItem {
   id: string;
@@ -25,6 +26,44 @@ interface ModuleContextBarProps {
   chartLabel?: string;
 }
 
+const LAB_TO_KONSPEKT_MAP: Record<string, { slug: string; shortLabel: string; fullTitle: string }> = {
+  'Laboratorium 1': {
+    slug: '04-statystyka-opisowa-i-wizualizacja',
+    shortLabel: 'Moduł 04',
+    fullTitle: 'Wróć do teorii w konspekcie: Moduł 04 (Statystyka opisowa i wizualizacja)',
+  },
+  'Laboratorium 2': {
+    slug: '05-rozklad-z-proby-ctg-i-przedzialy-ufnosci',
+    shortLabel: 'Moduł 05',
+    fullTitle: 'Wróć do teorii w konspekcie: Moduł 05 (Centralne twierdzenie graniczne i SE)',
+  },
+  'Laboratorium 3': {
+    slug: '04-statystyka-opisowa-i-wizualizacja',
+    shortLabel: 'Moduł 04',
+    fullTitle: 'Wróć do teorii w konspekcie: Moduł 04 (Rozkłady zmiennych i wykres Q–Q)',
+  },
+  'Laboratorium 4': {
+    slug: '05-rozklad-z-proby-ctg-i-przedzialy-ufnosci',
+    shortLabel: 'Moduł 05',
+    fullTitle: 'Wróć do teorii w konspekcie: Moduł 05 (Przedziały ufności i wartość p)',
+  },
+  'Laboratorium 5': {
+    slug: '08-porownywanie-grup-test-t',
+    shortLabel: 'Moduł 08 / 11',
+    fullTitle: 'Wróć do teorii w konspekcie: Moduł 08 (Test t Studenta i moc statystyczna)',
+  },
+  'Laboratorium 6': {
+    slug: '09-korelacja-i-wspolzmiennosc',
+    shortLabel: 'Moduł 09',
+    fullTitle: 'Wróć do teorii w konspekcie: Moduł 09 (Korelacja i współzmienność)',
+  },
+  'Laboratorium 7': {
+    slug: '10-regresja-liniowa-i-diagnostyka',
+    shortLabel: 'Moduł 10',
+    fullTitle: 'Wróć do teorii w konspekcie: Moduł 10 (Regresja liniowa i diagnostyka)',
+  },
+};
+
 export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
   title,
   badge,
@@ -38,6 +77,9 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
   controlsLabel = 'Parametry',
   chartLabel = 'Wykres',
 }) => {
+  const { openKonspektChapter } = usePortalNavigation();
+  const linkedModule = LAB_TO_KONSPEKT_MAP[badge];
+
   return (
     <div className="bg-white border-b border-[#dfe5e8]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5">
@@ -53,7 +95,7 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
             </h2>
           </div>
 
-          {/* Action Toolbar (Scenarios, Guide, Reset) */}
+          {/* Action Toolbar (Scenarios, Konspekt Link, Guide, Reset) */}
           <div className="flex items-center gap-2 sm:gap-2.5 ml-auto">
             {/* Presets / Scenarios Dropdown */}
             {presets && presets.length > 0 && onSelectPreset && (
@@ -66,7 +108,7 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
                 }}
                 defaultValue=""
                 aria-label="Wybierz scenariusz dydaktyczny"
-                className="px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] border border-[#cfd8dd] text-[#344b57] focus:outline-none focus:ring-2 focus:ring-[#ef9421] cursor-pointer max-w-[175px] sm:max-w-[240px] truncate transition-colors"
+                className="px-3 py-1.5 min-h-[38px] text-xs font-semibold rounded-lg bg-[#f4f6f7] hover:bg-[#e8edf0] border border-[#cfd8dd] text-[#344b57] focus:outline-none focus:ring-2 focus:ring-[#ef9421] cursor-pointer max-w-[165px] sm:max-w-[230px] truncate transition-colors"
               >
                 <option value="" disabled>
                   Scenariusze dydaktyczne...
@@ -79,12 +121,25 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
               </select>
             )}
 
+            {/* Direct Back-Link to Corresponding Konspekt Chapter */}
+            {linkedModule && (
+              <button
+                type="button"
+                onClick={() => openKonspektChapter(linkedModule.slug)}
+                className="hidden md:flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-[#ecf7f4] hover:bg-[#d9f0ea] text-[#1f5e54] border border-[#84c5ba] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2a7b6f]"
+                title={linkedModule.fullTitle}
+              >
+                <GraduationCap className="w-3.5 h-3.5 text-[#2a7b6f]" />
+                <span>Konspekt: {linkedModule.shortLabel}</span>
+              </button>
+            )}
+
             {/* Guide Button */}
             <button
               type="button"
               onClick={onOpenGuide}
               className="flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg bg-[#fef5e7] hover:bg-[#fde9cb] text-[#9a5508] border border-[#f4cc92] font-semibold text-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ef9421]"
-              title="Otwórz przewodnik dydaktyczny"
+              title="Otwórz przewodnik dydaktyczny do symulatora"
             >
               <BookOpen className="w-3.5 h-3.5 text-[#e28b1f]" />
               <span className="hidden sm:inline">{guideLabel}</span>
@@ -105,7 +160,7 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
         </div>
 
         {/* Mobile View Toggle Strip (Only on mobile / tablet < lg) */}
-        <div className="lg:hidden mt-2.5 pt-2 border-t border-[#e2e7ea]">
+        <div className="lg:hidden mt-2.5 pt-2 border-t border-[#e2e7ea] space-y-2">
           <div className="grid grid-cols-2 gap-1 p-1 bg-[#f4f6f7] border border-[#dfe5e8] rounded-lg">
             <button
               type="button"
@@ -132,6 +187,16 @@ export const ModuleContextBar: React.FC<ModuleContextBarProps> = ({
               <span>{controlsLabel}</span>
             </button>
           </div>
+          {linkedModule && (
+            <button
+              type="button"
+              onClick={() => openKonspektChapter(linkedModule.slug)}
+              className="md:hidden w-full flex items-center justify-center gap-1.5 py-1.5 rounded-lg bg-[#ecf7f4] text-[#1f5e54] border border-[#84c5ba] text-xs font-semibold"
+            >
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>Przejdź do teorii w konspekcie ({linkedModule.shortLabel})</span>
+            </button>
+          )}
         </div>
       </div>
     </div>

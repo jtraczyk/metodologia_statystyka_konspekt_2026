@@ -105,4 +105,20 @@ Klasyczny program badawczy Darleya i Latanégo (1968) nad **efektem widza** (ang
 4. **Operacjonalizacja i eksperyment:** uczestnik rozmawiał przez interkom i słyszał symulowany napad padaczkowy innego studenta, będąc losowo przydzielonym do przekonania, że w rozmowie uczestniczy: **(a)** tylko on i ofiara, **(b)** on, ofiara i 1 inna osoba, lub **(c)** on, ofiara i 4 inne osoby. Mierzono odsetek osób zgłaszających kryzys oraz czas (w sekundach) do wyjścia z kabiny.
 5. **Weryfikacja empiryczna:** w warunku dwuosobowym zareagowało $85\%$ badanych, a w sześcioosobowym jedynie $31\%$. Odrzucenie $H_0$ dostarczyło silnego wsparcia empirycznego dla modelu rozproszenia odpowiedzialności.
 
+::: {.callout-warning}
+### Trzy najczęstsze pułapki interpretacyjne wokół $H_0$ i $H_1$
+1. **„Udowodniliśmy hipotezę zerową ($H_0$)”:** brak istotności statystycznej ($p \ge 0{,}05$) oznacza wyłącznie **brak wystarczających dowodów przeciwko $H_0$** w danej próbie (np. wskutek zbyt małej liczebności $N$), a nie dowód na to, że efekt wynosi dokładnie zero!
+2. **„Udowodniliśmy ostatecznie prawdziwość teorii”:** odrzucenie $H_0$ wspiera empirycznie hipotezę $H_1$, lecz ten sam wynik może być spójny z alternatywną teorią (jak w sporze między teorią dysonansu Festingera a teorią autopercepcji Bema).
+3. **Zmiana hipotezy bezkierunkowej na kierunkową po obejrzeniu danych:** jeśli przed badaniem nie sformułowano uzasadnionej teoretycznie hipotezy kierunkowej, przejście na test jednostronny tylko dlatego, że w teście dwustronnym wyszło $p = 0{,}08$ (aby uzyskać $p = 0{,}04$), jest niedopuszczalnym błędem *p-hackingu* podwajającym rzeczywiste ryzyko błędu I rodzaju!
+:::
+
+---
+
+## Zapamiętaj z tego modułu (Checklista kluczowych wniosków)
+
+- **Teoria** wyjaśnia *dlaczego* zjawisko zachodzi, **model** odwzorowuje *jak* powiązane są wybrane elementy, a **konstrukt** określa *co* (jaką abstrakcyjną cechę) badamy.
+- Według **kryterium demarkacji Poppera** twierdzenie jest naukowe tylko wtedy, gdy jest **falsyfikowalne** — da się wskazać potencjalny wynik empiryczny, który by je obalił.
+- Wnioskowanie statystyczne (NHST) to probabilistyczna wersja falsyfikacji: pytamy, jak prawdopodobne byłyby nasze dane (lub bardziej skrajne), gdyby w populacji prawdziwa była hipoteza zerowa $H_0$.
+- Poprawna hipoteza badawcza musi być sformułowana **przed zebraniem danych**, osadzona w teorii, nietautologiczna i jednoznacznie przełożona na poziom operacyjny.
+
 👉 *Praktyczne zadania z diagnozowania i poprawiania hipotez znajdziesz w arkuszu [`cwiczenia/02-formulowanie-i-korekta-hipotez.md`](../cwiczenia/02-formulowanie-i-korekta-hipotez.md).*
