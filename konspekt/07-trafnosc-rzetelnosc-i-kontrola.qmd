@@ -1,0 +1,80 @@
+# Jakość planu badawczego i pomiaru: trafność, rzetelność oraz procedury kontrolne
+
+Wiarygodność wniosków z badania psychologicznego spoczywa na dwóch filarach jakościowych: **rzetelności** (dokładności i powtarzalności pomiaru) oraz **trafności** (prawdziwości wniosków teoretycznych, przyczynowych i uogólniających). Zrozumienie ich wzajemnej relacji oraz technik kontroli zmiennych ubocznych jest niezbędne zarówno przy projektowaniu własnych eksperymentów, jak i przy krytycznej lekturze artykułów naukowych.
+
+---
+
+## Trafność a rzetelność: relacja fundamentalna
+
+Klasyczna metafora tarczy strzeleckiej trafnie oddaje różnicę między obydwoma pojęciami:
+- **Rzetelność (ang. *reliability*)** odpowiada na pytanie: *jak precyzyjnie, spójnie i z jak małym błędem losowym mierzymy daną cechę?* (czy przestrzeliny skupiają się ciasno w jednym miejscu tarczy).
+- **Trafność (ang. *validity*)** odpowiada na pytanie: *czy nasze narzędzie i plan badawczy rzeczywiście mierzą i badają ten konstrukt oraz tę zależność, o których chcemy wnioskować?* (czy środek skupienia trafia w dziesiątkę).
+
+::: {.callout-note}
+### Przykład psychometryczny: Cztery warianty pomiaru impulsywności
+Załóżmy, że tworzymy pozycję kwestionariuszową mającą mierzyć **impulsywność**:
+1. **Pomiar trafny i rzetelny:** *„Często działam pod wpływem chwili, nie zastanawiając się nad konsekwencjami”* — sformułowanie jednoznaczne, stabilne czasowo i precyzyjnie trafiające w istotę konstruktu.
+2. **Pomiar trafny treściowo, lecz mało rzetelny:** *„Gdy jestem dzisiaj wyjątkowo podekscytowany, działam natychmiast”* — nawiązuje do impulsywności, lecz uzależnia odpowiedź od chwilowego nastroju w dniu badania, generując duży błąd losowy.
+3. **Pomiar rzetelny, lecz nietrafny:** *„Często zapominam, gdzie odłożyłem klucze”* — badani odpowiadają na to pytanie bardzo powtarzalnie (wysoka stabilność), ale mierzy ono nieuwagę lub pamięć prospektywną, a nie impulsywność!
+4. **Pomiar nietrafny i nierzetelny:** *„Czasem nie planuję posiłków i jem nocą niezdrowe przekąski, co czyni mnie osobą nieodpowiedzialną”* — pytanie wieloczłonowe i wartościujące, mieszające nawyki żywieniowe z samooceną moralną.
+
+**Zasada naczelna:** rzetelność jest **warunkiem koniecznym, lecz niewystarczającym** dla trafności. Pomiar obarczony gigantycznym szumem losowym nie może być trafny, natomiast pomiar bardzo precyzyjny (np. pomiar obwodu czaszki taśmą krawiecką z dokładnością do milimetra) może być całkowicie nietrafny jako wskaźnik inteligencji.
+:::
+
+---
+
+## Rodzaje trafności badania i zagrożenia dla niej
+
+W metodologii badań eksperymentalnych (w ujęciu Campbella, Cooka i Shadisha) wyróżniamy cztery kluczowe aspekty trafności:
+
+### 1. Trafność teoretyczna (ang. *construct validity*)
+Określa stopień, w jakim zastosowana manipulacja eksperymentalna oraz narzędzia pomiarowe rzeczywiście reprezentują teoretyczne konstrukty z naszego modelu. Nawet technicznie bezbłędny eksperyment ma niską trafność teoretyczną, jeśli manipulacja mająca wywołać „poczucie wstydu” w rzeczywistości wzbudziła u badanych jedynie „znudzenie” lub „irytację”, albo gdy test mierzący „kreatywność” w istocie bada szybkość pisania na klawiaturze. Podstawowym sposobem jej weryfikacji jest **kontrola skuteczności manipulacji** (ang. *manipulation check*).
+
+### 2. Trafność wewnętrzna (ang. *internal validity*)
+Określa stopień pewności, że zaobserwowana zmiana zmiennej zależnej wynika **wyłącznie** z manipulacji zmienną niezależną, a nie z działania niekontrolowanych czynników ubocznych. W klasycznym **planie dwóch grup niezależnych z pomiarem tylko w postteście** unikamy uwrażliwiania badanych pretestem, ale musimy polegać na skutecznej randomizacji.
+
+Główne **zagrożenia dla trafności wewnętrznej** to:
+- **Zmienne zakłócające (ang. *confounding variables*):** np. prowadzenie zajęć w grupie eksperymentalnej rano, a w grupie kontrolnej późnym wieczorem (pora dnia staje się zmienną zakłócającą).
+- **Błąd selekcji (ang. *selection bias*):** nielosowy dobór do warunków sprawiający, że grupy różnią się już na starcie (np. badanie wpływu gier na agresję na osobach, które same zgłosiły się do grupy grającej w strzelanki).
+- **Historia i dojrzewanie:** zewnętrzne wydarzenia zachodzące między pretestem a posttestem lub naturalne zmiany rozwojowe/zmęczenie uczestników.
+- **Tendencyjna utrata osób badanych (ang. *differential attrition*):** nierównomierne wykruszanie się badanych z porównywanych warunków (np. z wymagającego lub nudnego warunku kontrolnego rezygnują osoby najmniej zmotywowane, sztucznie zmieniając średnią końcową grupy!).
+- **Wielokrotne testowanie i instrumentacja:** efekt wprawy w ponownym rozwiązywaniu tego samego testu lub zmiana kalibracji narzędzia / sędziów w trakcie badania.
+- **Regresja do średniej (ang. *regression toward the mean*):** czysto statystyczne zjawisko polegające na tym, że osoby wyselekcjonowane ze względu na skrajny wynik w pierwszym pomiarze (np. najwyższy poziom lęku) w kolejnym pomiarze — wskutek losowego błędu pomiaru — uzyskują przeciętnie wyniki bliższe średniej populacyjnej, nawet gdy interwencja w ogóle nie działa!
+
+### 3. Trafność zewnętrzna i ekologiczna (ang. *external & ecological validity*)
+- **Trafność zewnętrzna:** określa, jak dalece wyniki badania można uogólnić poza konkretną próbę osób, miejsce i czas przeprowadzenia badania. Zagrażają jej m.in. **niereprezentatywne próby** — np. wnioskowanie o uniwersalnej naturze człowieka wyłącznie na podstawie studentów psychologii z krajów **WEIRD** (ang. *Western, Educated, Industrialized, Rich, Democratic*), badanie zdolności numerycznych Polaków na studentach logiki czy prowadzenie badania nad lękiem egzystencjalnym bezpośrednio po głośnej katastrofie narodowej.
+- **Trafność ekologiczna:** stopień, w jakim zadania, bodźce i warunki eksperymentalne przypominają naturalne środowisko, w którym badane procesy zachodzą na co dzień (np. czytanie sztucznych zgitek sylab na nieruchomym podbródku okulografu wobec naturalnego czytania tekstu). Niską trafność zewnętrzną zdradzają m.in. słaba replikowalność w innych populacjach, silna heterogeniczność w metaanalizach oraz brak mocy predykcyjnej wobec realnych zachowań życiowych.
+
+---
+
+## Procedury zwiększania trafności: randomizacja i kontrola
+
+Aby zmaksymalizować trafność wewnętrzną i zewnętrzną, badacz dysponuje zestawem precyzyjnych technik kontrolnych:
+
+### Warianty randomizacji (losowego przydziału do warunków)
+
+| Procedura randomizacji | Mechanizm działania | Zalety i ograniczenia |
+| :--- | :--- | :--- |
+| **Randomizacja prosta** *(ang. simple randomization)* | Każda osoba ma niezależnie jednakowe prawdopodobieństwo trafienia do każdego warunku (np. rzut monetą dla każdego uczestnika). | Maksymalna prostota, lecz w małych próbach może przypadkowo wygenerować nierównoliczne grupy (np. 12 osób w grupie A i 28 w grupie B). |
+| **Randomizacja blokowa** *(ang. block randomization)* | Uczestników losuje się wewnątrz małych bloków permutacyjnych (np. dla 3 warunków A, B, C w blokach 3-osobowych: `ABC`, `ACB`, `BAC`, `BCA`, `CAB`, `CBA`). | **Gwarantuje idealnie równoliczne grupy** na każdym etapie rekrutacji; wymaga zaplanowania rozmiaru bloków przed badaniem. |
+| **Dobór wiązany (dopasowanie parami)** *(ang. matched-pair design)* | Najpierw mierzymy kluczową zmienną uboczną (np. wiek w badaniu wpływu kofeiny na czas reakcji), łączymy badanych w pary o tym samym wieku (np. dwóch 20-latków, dwóch 45-latków), a potem losowo rozdzielamy parę między kofeinę a placebo. | Zapewnia pełne zrównoważenie grup w małych próbach pod względem wybranej cechy, lecz wstępny pomiar może niekiedy uwrażliwiać badanych. |
+| **Randomizacja adaptacyjna** *(ang. covariate-adaptive randomization)* | Algorytm komputerowy dynamicznie koryguje prawdopodobieństwo przydziału kolejnej osoby na podstawie rozkładu współzmiennych u już zrekrutowanych uczestników. | Równoważy jednocześnie wiele współzmiennych, ale wymaga złożonego algorytmu i odpowiednich korekt w analizie statystycznej. |
+
+### Pozostałe techniki kontroli eksperymentalnej
+- **Procedura zaślepienia (ang. *blinding*):** w **pojedynczo ślepej próbie** uczestnik nie wie, do którego warunku trafił (eliminacja oczekiwań osoby badanej i wskazówek popytowych, ang. *demand characteristics*); w **podwójnie ślepej próbie** informacji tej nie posiada również osoba prowadząca badanie i oceniająca wyniki (eliminacja **efektu oczekiwań eksperymentatora**, tzw. efektu Rosenthala).
+- **Placebo i aktywne grupy kontrolne:** np. podawanie napoju bezkofeinowego o identycznym smaku i zapachu jak kawa z kofeiną.
+- **Równoważenie kolejności (kontrbalansowanie, ang. *counterbalancing*):** w planach wewnątrzgrupowych zmiana kolejności prezentacji warunków lub bodźców (np. połowa badanych wykonuje najpierw zadanie A, potem B; druga połowa najpierw B, potem A), co neutralizuje efekty wprawy i zmęczenia.
+- **Standaryzacja procedury oraz replikacje zróżnicowane** (w terenie, na próbach reprezentatywnych i przy użyciu różnych operacjonalizacji).
+
+---
+
+## Rzetelność pomiaru i metody jej szacowania
+
+W klasycznej teorii testów każdy zaobserwowany wynik ($X$) składa się z wyniku prawdziwego ($T$, ang. *true score*) oraz błędu losowego ($E$): $X = T + E$. Im mniejszy udział wariancji błędu losowego, tym wyższa **rzetelność** pomiaru:
+
+1. **Stabilność bezwzględna (rzetelność test–retest):** dwukrotny pomiar tych samych osób tym samym narzędziem w odstępie czasu; adekwatna dla cech względnie stałych (np. inteligencja, osobowość).
+2. **Spójność wewnętrzna (ang. *internal consistency*):** określa, na ile wszystkie pozycje testowe kwestionariusza zgodnie mierzą ten sam konstrukt (szacowana za pomocą współczynnika **$\alpha$ Cronbacha** lub **$\omega$ McDonalda**).
+3. **Zgodność sędziów kompetentnych (rzetelność międzysędziowska, ang. *inter-rater reliability*):** stopień zbieżności niezależnych ocen zachowania dokonywanych przez przeszkolonych obserwatorów (np. kodujących ekspresję emocjonalną; szacowana m.in. współczynnikiem $\kappa$ Cohena lub korelacją wewnątrzklasową ICC).
+4. **Rzetelność wersji równoległych (alternatywnych, ang. *parallel-forms reliability*):** korelacja między dwiema psychometrycznie równoważnymi wersjami testu (np. w badaniach pamięci przed i po terapii, co zapobiega wyuczeniu się konkretnych słów z pierwszego pomiaru).
+
+**Jak zwiększyć rzetelność badania?** Poprzez standaryzację instrukcji i warunków pomiaru, szkolenie eksperymentatorów, przeprowadzenie **badania pilotażowego** wychwytującego niejasne pozycje testowe oraz **agregację pomiarów** (zwiększenie liczby pozycji w skali lub uśrednienie kilkudziesięciu prób w zadaniu czasu reakcji redukuje losowy szum pomiarowy).

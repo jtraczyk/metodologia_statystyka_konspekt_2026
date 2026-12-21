@@ -1,0 +1,16 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.quarto/
+_book/
+
+# Local raw working slides with speaker notes (excluded from student repo)
+materiały/
+*.pptx
+
+# Environment & editor files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log

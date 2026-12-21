@@ -1,0 +1,76 @@
+# Źródła danych psychologicznych, współczesne metody badawcze i etyka badań
+
+Ostatni moduł kursu spina warsztat metodologiczny z dwiema kluczowymi perspektywami współczesnego psychologa: **bogactwem źródeł danych** (od protokołów jakościowych i neuroobrazowania aż po duże modele językowe) oraz **standardami etycznymi i rzetelnością pisarstwa naukowego**, bez których żadne technicznie sprawne badanie nie jest dopuszczalne.
+
+---
+
+## Spektrum źródeł danych i metod we współczesnej psychologii
+
+Dobór metody gromadzenia danych powinien zawsze wynikać z charakteru pytania badawczego — współczesna psychologia korzysta z szerokiego wachlarza komplementarnych podejść:
+
+### 1. Metody jakościowe, protokoły werbalne i studium przypadku
+- **Wywiady pogłębione i analiza konwersacyjna:** służą rekonstrukcji subiektywnych znaczeń, narracji i doświadczeń jednostek (np. szczegółowa transkrypcja pauz, intonacji i nakładania się wypowiedzi w badaniach klinicznych; Ziołkowska, 2016).
+- **Myślenie na głos i protokoły werbalne (ang. *think-aloud protocols*):** badani na bieżąco wypowiadają na głos swoje myśli podczas rozwiązywania problemu lub podejmowania decyzji (np. wyboru między pewną wygraną \$125 a $30\%$ szansą na \$900; Cokely i Kelley, 2009). Zakodowane kategorie wypowiedzi pozwalają połączyć wgląd jakościowy z ilościową analizą strategii poznawczych.
+- **Studium przypadku (ang. *case study*):** dogłębna analiza pojedynczej osoby (często o unikatowym profilu klinicznym), łącząca obserwację jakościową z testami ilościowymi. Klasycznym przykładem w neuropsychologii jest przypadek **Phineasa Gage’a** (1848; cyfrowa rekonstrukcja czaszki: Ratiu i Talos, 2004), u którego przebicie płatów czołowych żelaznym prętem zapoczątkowało badania nad rolą kory przedczołowej w regulacji zachowań społecznych i osobowości.
+
+### 2. Neuroobrazowanie i psychofizjologia
+- **Obrazowanie strukturalne mózgu (sMRI, VBM, DTI):** pozwala mierzyć objętość istoty szarej (np. powiększenie tylnego hipokampa u londyńskich taksówkarzy rosnące wraz ze stażem nawigacji przestrzennej) oraz przebieg połączeń istoty białej (traktografia dyfuzyjna DTI, np. badania nad rozwojową optymalizacją sieci mózgowych od dzieciństwa do dorosłości; Lim i in., 2015).
+- **Obrazowanie funkcjonalne (fMRI) i elektroencefalografia (EEG):** fMRI rejestruje zmiany utlenowania krwi (sygnał BOLD) o wysokiej rozdzielczości przestrzennej (np. silniejsza odpowiedź obszarów wyobrażeniowych i emocjonalnych podczas wizualizowania sytuacji ryzykownych vs bezpiecznych; Zaleskiewicz, Traczyk i in., 2023), natomiast EEG oraz wskaźniki autonomiczne (HR, EDA, okulografia) zapewniają milisekundową rozdzielczość czasową procesów uwagi i percepcji (np. Marini i in., 2019).
+
+### 3. Analiza danych zastanych, symulacje, *Big Data* i duże modele językowe (LLM)
+- **Analiza danych zastanych (wtórnych, archiwalnych):** wykorzystanie rejestrów publicznych do weryfikacji hipotez behawioralnych. W słynnym badaniu Gerd Gigerenzer (2006) przeanalizował statystyki transportowe USA po zamachach z 11 września 2001 r.: lęk przed lotnictwem skłonił miliony Amerykanów do przesiadki z samolotów do samochodów, co w ciągu kolejnych 12 miesięcy doprowadziło do około $1500$ nadmiarowych śmiertelnych ofiar wypadków drogowych!
+- **Badania symulacyjne i modelowanie obliczeniowe:** formalne testowanie konsekwencji algorytmów poznawczych w tysiącach wirtualnych środowisk (np. wykazanie, kiedy powtarzające się pozornie suboptymalne reguły wyboru prowadzą w długim horyzoncie do lepszych decyzji; Mondal, Lenda i Traczyk, 2025).
+- **Ślady cyfrowe (*Big Data*) i uczenie maszynowe (ang. *machine learning*):** modele uczone na próbie treningowej i weryfikowane na niezależnej próbie testowej (predykcyjnej) — np. trafne przewidywanie cech Wielkiej Piątki i inteligencji na podstawie śladów aktywności na Facebooku u $58\,000$ osób (Kosinski, Stillwell i Graepel, 2013) lub przewidywanie potocznej percepcji ciężkości chorób z opisów medycznych za pomocą osadzeń językowych (Aka i Bhatia, 2022).
+- **Duże modele językowe (ang. *Large Language Models*, LLM) w psychologii:** dynamicznie rozwijający się obszar obejmujący m.in.: **(a)** zautomatyzowaną, wielojęzyczną analizę tekstu psychologicznego (emocji, sentymentu, fundamentów moralnych w 12 językach; Rathje i in., 2024), **(b)** klasyfikację dziesiątek strategii decyzyjnych ze swobodnych raportów słownych z trafnością powyżej $96\%$ (Fuławka, Hertwig i Wulff, 2026), **(c)** budowę ogólnych modeli poznawczych przewidujących ludzkie wybory w eksperymentach (model CENTAUR; Binz i in., 2025; por. Frank i Goodman, 2026), **(d)** porządkowanie skal psychometrycznych i wstępne generowanie pozycji testowych (Wulff i Mata, 2025), **(e)** symulacje wieloagentowe dynamiki społecznej (Grossmann i in., 2023) oraz ostrożne pilotaże na próbach syntetycznych (ang. *silicon samples*; Dillion i in., 2023), a także **(f)** randomizowane badania kliniczne nad spersonalizowanym dialogiem redukującym wiarę w teorie spiskowe (Costello i in., 2024) i wspomagającym redukcję objawów lękowo-depresyjnych (Heinz i in., 2025).
+
+---
+
+## Etyka badań psychologicznych: standardy PTP i APA
+
+Prowadzenie badań z udziałem ludzi i zwierząt nakłada na badacza bezwzględny obowiązek ochrony godności, autonomii i dobrostanu uczestników. Jak stanowi **Kodeks Etyczno-Zawodowy Psychologa Polskiego Towarzystwa Psychologicznego (pkt 33)** (zbieżny ze standardami Amerykańskiego Towarzystwa Psychologicznego — APA oraz Deklaracją Helsińską):
+
+> *„Psycholog nie podejmuje badań, które mogłyby narazić osoby uczestniczące na cierpienia lub utratę cenionych wartości. Jeżeli ważne względy poznawcze i praktyczne przemawiają za przeprowadzeniem tego rodzaju badań i nie istnieją inne sposoby uzyskania danych, należy bezstronnie rozważyć, czy spodziewane korzyści z badań uzasadniają i usprawiedliwiają ich prowadzenie. Przed uzyskaniem zgody na udział w badaniach należy w takich wypadkach szczególnie starannie poinformować przyszłych uczestników o ich przebiegu. Psycholog zobowiązany jest również podjąć wszelkie dostępne kroki w celu zminimalizowania przykrości związanych z badaniami i ich negatywnych skutków dla osób uczestniczących.”*
+
+### Klasyczne przekroczenia granic etycznych i płynące z nich wnioski
+
+- **Badania Harry’ego Harlowa na makakach rezusach (lata 50.–70. XX w.):** eksperymenty z „drucianą” i „pluszową” matką obaliły redukcjonistyczne poglądy behawioryzmu, wykazując kluczową rolę komfortu dotyku i bezpiecznej bazy w rozwoju przywiązania, jednak późniejsze wielomiesięczne zamykanie młodych małp w komorach całkowitej izolacji (tzw. „studnia rozpaczy”; McKinney, Suomi i Harlow, 1972) prowadziło do nieodwracalnego wyniszczenia psychicznego zwierząt i stało się impulsem do rygorystycznych regulacji bioetycznych.
+- **Eksperyment Stanleya Milgrama nad posłuszeństwem autorytetowi (1963/1964):** choć w ankietach następczych Milgrama $84\%$ uczestników deklarowało zadowolenie z udziału w badaniu, w trakcie samej procedury badani doświadczali skrajnego stresu (drżenia rąk, napadów nerwowego śmiechu), a komunikaty eksperymentatora (*„Nie ma pan innego wyboru, musi pan kontynuować”*) wprost odbierały uczestnikom poczucie prawa do przerwania udziału.
+- **Stanfordzki eksperyment więzienny Philipa Zimbardo (1971):** badacz przyjął podwójną rolę kierownika projektu i „nadzorcy więzienia”, tracąc bezstronność potrzebną do szybkiego przerwania badania w obliczu cierpienia badanych. Co więcej, późniejsze badanie Carnahana i McFarlanda (2007) ujawniło istotny problem etyczno-metodologiczny — **błąd autoselekcji**: ogłoszenie prasowe zapraszające na „badanie życia więziennego” przyciągało ochotników o istotnie wyższym nasileniu agresywności, autorytaryzmu, makiawelizmu i narcyzmu oraz niższej empatii niż identyczne ogłoszenie bez słowa „więzienie”.
+- **Eksperyment nad zarażaniem emocjonalnym na Facebooku (Kramer, Guillory i Hancock, 2014):** badacze zmanipulowali algorytm tablicy wiadomości u prawie $700\,000$ użytkowników, ograniczając wyświetlanie wpisów pozytywnych lub negatywnych bez uzyskania **świadomej zgody** na udział w badaniu eksperymentalnym (opierając się wyłącznie na drobnym druku ogólnego regulaminu serwisu).
+- **Badania z udziałem dzieci i grup szczególnie wrażliwych (np. Bandura, Ross i Ross, 1961):** w eksperymencie z lalką Bobo ekspozycja dzieci w wieku 3–6 lat na agresywnego modela dorosłego (połączona z fazą łagodnej frustracji odebraniem atrakcyjnych zabawek) wymagała szczególnej troski o wygaszenie pobudzenia po badaniu; współcześnie badania z udziałem małoletnich wymagają świadomej zgody opiekuna prawnego **oraz** dostosowanej do wieku zgody (asentu) samego dziecka.
+
+---
+
+## Obowiązki etyczne badacza na trzech etapach projektu
+
+### 1. Przed rozpoczęciem badania
+- Bilans korzyści poznawczych i potencjalnych zagrożeń (**zasada minimalnego ryzyka**), zaprojektowanie badania o odpowiedniej trafności i mocy statystycznej (badanie źle zaprojektowane, z którego nie da się wyciągnąć wniosków, jest nieetyczne, bo marnuje czas uczestników!).
+- Uzyskanie pozytywnej opinii niezależnej **Komisji ds. Etyki Badań Naukowych**.
+
+### 2. W trakcie badania
+- **Świadoma zgoda (ang. *informed consent*):** przedstawienie zrozumiałej informacji o celu, przebiegu, czasie trwania, ewentualnym dyskomforcie i zasadach ochrony danych oraz udzielenie odpowiedzi na pytania uczestnika.
+- **Bezwarunkowe prawo do rezygnacji:** uczestnik może przerwać udział w **każdym momencie badania**, bez podawania przyczyny i bez utraty należnych praw lub umówionego zaliczenia/wynagrodzenia.
+- **Wprowadzenie w błąd (decepcja, ang. *deception*):** zatajenie rzeczywistego celu lub użycie fałszywej informacji zwrotnej (jak w badaniach Ascha nad konformizmem czy Bushmana i Baumeistera, 1998 nad zagrożeniem ego) jest dopuszczalne **wyłącznie wyjątkowo**, gdy: **(a)** problem ma dużą wagę naukową, **(b)** nie istnieje żadna metoda bez decepcji pozwalająca zbadać zjawisko, **(c)** procedura nie naraża na ból fizyczny ani silne cierpienie emocjonalne oraz **(d)** uzyskała zgodę komisji etycznej.
+
+### 3. Po zakończeniu badania i w publikacji
+- **Procedura odkłamania (sesja wyjaśniająca, ang. *debriefing*):** niezwłocznie po badaniu (szczególnie gdy użyto decepcji lub np. nie udzielono pomocy w paradygmacie interwencji świadka) badacz ujawnia prawdziwy cel badania i powód maskowania procedury, odpowiada na pytania oraz dba o to, aby **stan emocjonalny uczestnika opuszczającego badanie nie był gorszy niż przed jego rozpoczęciem**.
+- **Anonimowość a poufność danych:**
+  - **Anonimowość:** nawet sam badacz nie ma możliwości powiązania odpowiedzi z konkretną osobą fizyczną (najwyższy standard ochrony).
+  - **Poufność:** badacz zna tożsamość uczestników (np. w badaniach podłużnych), lecz oddziela dane osobowe od arkusza wyników za pomocą kodów identyfikacyjnych i chroni je przed dostępem osób trzecich; udostępniane w otwartej nauce zbiory danych muszą być całkowicie zanonimizowane.
+- **Uczciwość raportowania i odpowiedzialność społeczna:** jawne podawanie wszystkich kryteriów wykluczania obserwacji (jak w przejrzystym opisie wykluczeń w badaniu Kosfelda i in., 2005) oraz powściągliwość przed pochopnym nagłaśnianiem w mediach niepotwierdzonych efektów (czego przestrogą była publikacja Daryla Bema z 2011 r. o rzekomym postrzeganiu pozazmysłowym, obalona w rygorystycznych replikacjach Galaka i in., 2012 na $N = 3289$).
+
+---
+
+## Rzetelność pisarstwa naukowego: czym jest plagiat i jak go unikać?
+
+**Plagiat** to przywłaszczenie cudzego utworu, fragmentu tekstu, struktury wywodu lub idei bez prawidłowego wskazania pierwotnego autora i źródła. Nawet nieumyślne błędy warsztatowe mogą nosić znamiona plagiatu. Prześledźmy to na klasycznej definicji stresu Jana Strelaua (1998, s. 389):
+
+| Sposób zapisu w pracy studenckiej | Ocena warsztatowa i etyczna |
+| :--- | :--- |
+| **1.** Dosłowne wklejenie definicji do własnego zdania bez cudzysłowu i bez przypisu. | ❌ **Jawny plagiat dosłowny.** |
+| **2.** Podmiana pojedynczych słów na synonimy (np. *„wrogość”* $\rightarrow$ *„smutek”*, *„określane”* $\rightarrow$ *„rozumiane”*) bez cudzysłowu i bez powołania źródła. | ❌ **Plagiat mozaikowy (pozorna parafraza).** |
+| **3.** Ujęcie tekstu w cudzysłów, lecz bez podania autora, roku i numeru strony (lub podanie wtórnej strony internetowej typu *Wikipedia* zamiast oryginalnego autora). | ❌ **Nierzetelne cytowanie / brak atrybucji pierwotnego źródła.** |
+| **4. Cytat dosłowny wg APA 7:** ujęcie dokładnego brzmienia słów w cudzysłów oraz podanie nazwiska autora, roku wydania i **dokładnego numeru strony**: *(Strelau, 1998, s. 389)*. | ✅ **Poprawny cytat dosłowny** *(stosowany oszczędnie, gdy kluczowe jest dokładne brzmienie definicji).* |
+| **5. Rzetelna parafraza naukowa wg APA 7:** samodzielne ujęcie sensu koncepcji **własnymi słowami i własną składnią** z wyraźnym powołaniem autora i roku, np.: *Celem projektu jest pomiar stresu, rozumianego za Strelauem (1998) jako stan silnych emocji negatywnych powiązany z pobudzeniem fizjologicznym i biochemicznym przekraczającym poziom spoczynkowy.* | ✅ **Wzorcowa parafraza akademicka** *(podstawowa i preferowana forma pisania prac naukowych w psychologii).* |
+
+👉 *Przećwicz ocenę przypadków etycznych oraz rozpoznawanie plagiatu i parafrazowanie w arkuszu [`cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md`](../cwiczenia/04-etyka-badan-i-parafrazowanie-naukowe.md).*

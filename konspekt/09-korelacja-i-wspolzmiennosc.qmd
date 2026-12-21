@@ -1,0 +1,87 @@
+# Analiza współzmienności: współczynniki korelacji, korelacja pozorna i kontrola trzeciej zmiennej
+
+W wielu problemach psychologicznych badacz nie dzieli uczestników na sztuczne grupy (jak miałoby to miejsce, gdybyśmy chcieli porównać tylko „0 godzin nauki” z „30 godzinami nauki”), lecz bada naturalną ciągłość obu cech — np. czy liczba godzin poświęconych na naukę wiąże się z wyższym wynikiem na egzaminie z metodologii. Podstawowym narzędziem oceny siły i kierunku współzmienności dwóch zmiennych jest **analiza korelacji**.
+
+---
+
+## Współczynnik korelacji liniowej $r$ Pearsona
+
+**Współczynnik korelacji $r$ Pearsona** (ang. *Pearson correlation coefficient*) mierzy kierunek oraz siłę **związku liniowego** między dwiema zmiennymi ilościowymi (mierzonymi na skali interwałowej lub ilorazowej). Oblicza się go jako kowariancję obu zmiennych wystandaryzowaną przez iloczyn ich odchyleń standardowych:
+
+$$r = \frac{\sum_{i=1}^{N}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{N}(x_i - \bar{x})^2 \cdot \sum_{i=1}^{N}(y_i - \bar{y})^2}}$$
+
+- **Zakres wartości:** przedział domknięty $[-1;\; +1]$.
+- **Znak współczynnika (kierunek relacji):**
+  - $r > 0$ (**korelacja dodatnia**): wyższym wartościom zmiennej $X$ towarzyszą przeciętnie wyższe wartości zmiennej $Y$.
+  - $r < 0$ (**korelacja ujemna**): wyższym wartościom zmiennej $X$ towarzyszą przeciętnie niższe wartości zmiennej $Y$ (np. wyższy lęk matematyczny wiąże się z niższym wynikiem testu).
+  - $r \approx 0$: brak związku **liniowego**.
+- **Wartość bezwzględna $|r|$ (siła efektu):** w konwencji Cohena wartości $|r| = 0{,}10$ interpretuje się orientacyjnie jako efekt mały, $|r| = 0{,}30$ jako umiarkowany (średni), a $|r| \ge 0{,}50$ jako duży.
+- **Współczynnik determinacji ($R^2 = r^2$, ang. *coefficient of determination*):** kwadrat korelacji pomnożony przez $100\%$ informuje, **jaki odsetek wariancji (zmienności) jednej zmiennej jest wspólny z drugą zmienną** (wyjaśniany liniowo przez nią). Przykładowo przy pozornie wysokiej korelacji $r = 0{,}50$ wspólna wariancja wynosi $R^2 = 0{,}25$ ($25\%$), a nie $50\%$, natomiast przy $r = 0{,}81$ wynosi $R^2 \approx 65{,}6\%$.
+
+### Założenia i wnioskowanie statystyczne dla $r$ Pearsona
+
+Testując hipotezę zerową o braku korelacji liniowej w populacji ($H_0\colon \rho = 0$), przekształcamy wartość $r$ z próby na statystykę $t$ o rozkładzie $t$ Studenta z $df = N - 2$ stopniami swobody:
+$$t = r\sqrt{\frac{N - 2}{1 - r^2}}$$
+Z kolei do wyznaczenia **95% przedziału ufności dla $r$** stosuje się **transformację $z$ Fishera** ($z_r = \text{artanh}(r)$), ponieważ rozkład z próby dla samego współczynnika $r$ jest ograniczony przedziałem $[-1, 1]$ i przy $\rho \neq 0$ staje się wyraźnie skośny.
+
+Rzetelne zastosowanie $r$ Pearsona zakłada: **(1)** ilościowy charakter obu zmiennych, **(2)** liniowość relacji, **(3)** brak skrajnych wartości odstających, **(4)** homoskedastyczność (stały rozrzut wokół prostej) oraz **(5)** niezależność obserwacji i w przybliżeniu normalność dwuwymiarową przy małych próbach.
+
+::: {.callout-note}
+### Przykłady badań korelacyjnych w psychologii różnic indywidualnych i neuronauce
+- **Temperament a psychofizjologia:** De Pascalis, Strelau i Zawadzki (1999) badali związki cech z Regulacyjnej Teorii Temperamentu (aktywności, reaktywności emocjonalnej, wrażliwości sensorycznej, wytrzymałości, żwawości i perseweratywności) z potencjałami wywołanymi EEG, tętnem i czasem reakcji.
+- **Neuronalna awersja do straty:** Tom i in. (2007; *Science*) wykazali silną korelację między behawioralnym wskaźnikiem niechęci do straty w decyzjach finansowych a reaktywnością neuronalną w prążkowiu i korze przedczołowej mierzoną za pomocą fMRI.
+:::
+
+---
+
+## Pułapki korelacji liniowej i Kwartet Anscombe’a
+
+Ograniczenie analizy wyłącznie do odczytania liczby $r$ bez spojrzenia na **wykres rozrzutu** (ang. *scatter plot*) grozi poważnymi błędami interpretacyjnymi:
+
+1. **Zależności krzywoliniowe:** korelacja Pearsona wykrywa wyłącznie trend prostoliniowy. Jeśli relacja ma kształt odwróconej litery „U” — jak w klasycznym **prawie Yerkesa-Dodsona** łączącym poziom pobudzenia ze sprawnością wykonania zadania — współczynnik Pearsona może wynieść $r \approx 0$, mimo że zmienne są ze sobą silnie i systematycznie powiązane!
+2. **Wrażliwość na wartości odstające:** pojedyncza skrajna obserwacja (jak słynny występ pływaka Erica Moussambaniego na Igrzyskach Olimpijskich w Sydney w 2000 r., który przepłynął $100\text{ m}$ w czasie ponad dwukrotnie dłuższym od rywali) potrafi drastycznie zawyżyć, wyzerować lub odwrócić znak współczynnika $r$.
+3. **Niejednorodność podgrup (paradoks Simpsona):** złączenie w jednej analizie dwóch odmiennych grup (np. kobiet i mężczyzn różniących się średnim wzrostem i masą) może wygenerować silną korelację ogólną, mimo braku związku wewnątrz każdej grupy z osobna (lub odwrotnie).
+4. **Kwartet Anscombe’a (Anscombe, 1973):** słynny zestaw czterech zbiorów danych posiadających **identyczne statystyki sumaryczne** (te same średnie, wariancje, równanie prostej regresji oraz identyczne $r = 0{,}816$), które na wykresach rozrzutu okazują się odpowiednio: **(I)** czystą relacją liniową, **(II)** idealną parabolą bez szumu, **(III)** prostą z jedną silną wartością odstającą w pionie oraz **(IV)** brakiem związku, w którym jedna skrajna obserwacja o dużej dźwigni sztucznie wytwarza wysoką korelację.
+
+---
+
+## Miary współzmienności dla danych porządkowych i nominalnych
+
+- **Dane porządkowe lub obecność wartości odstających:** stosujemy korelacje rangowe (zakres $[-1;\; +1]$, oceniające związek **monotoniczny**):
+  - **Współczynnik $\rho$ ($r_s$) Spearmana:** korelacja Pearsona obliczona na rangach przypisanych wynikom.
+  - **Współczynnik $\tau$ Kendalla:** oparty na porównywaniu zgodnych i niezgodnych par obserwacji; cechuje się jeszcze większą odpornością na wartości odstające i lepszymi własnościami w małych próbach.
+- **Dane nominalne (tabele krzyżowe):** stosujemy **test niezależności $\chi^2$ (chi-kwadrat)** porównujący liczebności zaobserwowane ($O$) z oczekiwanymi przy założeniu niezależności ($E$):
+  $$\chi^2 = \sum \frac{(O - E)^2}{E}$$
+  *Przykład (Rottenstreich i Hsee, 2001):* w badaniu afektywnej psychologii ryzyka przy pewnej nagrodzie ($100\%$) większość badanych wolała gotówkę ($14$ z $20$) niż pocałunek z ulubioną gwiazdą filmową ($6$ z $20$), lecz przy minimalnej szansie ($1\%$) proporcje odwracały się na korzyść bodźca silnie afektywnego ($13$ z $20$ wybrało szansę na pocałunek), $\chi^2(1, N = 40) = 4{,}91$; $p < 0{,}05$.
+
+---
+
+## Korelacja a przyczynowość: korelacje pozorne i przypadkowe
+
+Stwierdzenie istotnej korelacji między $X$ i $Y$ **nigdy samo w sobie nie dowodzi związku przyczynowo-skutkowego**. Oprócz nieznanego kierunku wpływu ($X \to Y$ czy $Y \to X$, np. oglądanie reklam słodyczy a kupowanie słodyczy) kluczowym zagrożeniem są:
+
+- **Korelacje przypadkowe (koincydencje w szeregach czasowych):** agregowane wskaźniki makrospołeczne zmieniające się w czasie potrafią korelować na poziomie $r > 0{,}90$ przez czysty zbieg trendów (jak w satyrycznych zestawieniach Tylera Vigena).
+- **Korelacja pozorna (ang. *spurious correlation*):** sytuacja, w której obie zmienne ($X$ i $Y$) pozostają pod wspólnym wpływem ukrytej trzeciej zmiennej — **zmiennej zakłócającej** ($Z$).
+
+::: {.callout-warning}
+### Dwa przełomowe studia przypadków korelacji pozornej w nauce
+1. **Efekt „Pana Cesarza” (*Herr Kaiser*; Silberzahn i Uhlmann, 2013/2014):** analiza $222\,924$ wpisów z niemieckiego portalu biznesowego wykazała początkowo silny związek ($r = 0{,}56$; $p < 0{,}01$) sugerujący, że osoby o „arystokratycznie” brzmiących nazwiskach (*Kaiser, König, Fürst*) częściej pełnią funkcje menedżerskie niż osoby o nazwiskach rzemieślniczych (*Koch, Becker, Müller*). Późniejsza wspólna reanaliza z 2014 r. wykazała, że był to artefakt statystyczny wywołany **częstością występowania nazwisk w populacji** i agregacją danych — po dopasowaniu nazwisk pod względem częstości efekt znaczenia nazwiska całkowicie zniknął!
+2. **Hormonalna terapia zastępcza a zawały serca — błąd zdrowego użytkownika (ang. *healthy user bias*):** w wielkich badaniach obserwacyjnych z lat 80. i 90. (*Nurses’ Health Study*, ponad $120\,000$ kobiet) odnotowano, że kobiety przyjmujące estrogen po menopauzie miały aż o $50\%$ niższe ryzyko choroby wieńcowej. Gdy jednak przeprowadzono rygorystyczny eksperyment z randomizacją (*Women’s Health Initiative*, RCT na ponad $16\,000$ kobiet, 2002), badanie trzeba było przerwać przed czasem: w badanej grupie wiekowej terapia nie chroniła serca, lecz **zwiększała** ryzyko incydentów sercowo-naczyniowych i zakrzepowych! Skąd wzięła się pozorna korzyść w badaniu obserwacyjnym? Ze **zmiennej zakłócającej — statusu społeczno-ekonomicznego i stylu życia**: kobiety dobrowolnie sięgające po profilaktykę medyczną były zamożniejsze, lepiej wykształcone, regularnie ćwiczyły i zdrowiej się odżywiały. *(Późniejsze reanalizy doprecyzowały dodatkowo rolę wieku rozpoczęcia terapii, tzw. hipotezę okna terapeutycznego, lecz metodologiczna lekcja pozostaje niezmienna: bez kontroli zmiennych zakłócających korelacja potrafi odwrócić znak rzeczywistego efektu!).*
+:::
+
+---
+
+## Statystyczna kontrola trzeciej zmiennej: korelacja prosta, cząstkowa i semicząstkowa
+
+Gdy w badaniu nieeksperymentalnym mierzymy również potencjalną zmienną zakłócającą $Z$ (np. `poziom stresu`), możemy statystycznie oddzielić jej udział za pomocą trzech odmiennych współczynników (prześledźmy je na przykładzie związku $X$ = `godziny snu` z $Y$ = `koncentracja uwagi`, zob. zbiór [`dane/sen-stres-koncentracja.csv`](../dane/sen-stres-koncentracja.csv)):
+
+| Rodzaj korelacji | Sposób traktowania zmiennej $Z$ (stresu) | Pytanie badawcze i interpretacja wariancyjna |
+| :--- | :--- | :--- |
+| **1. Korelacja zerowego rzędu (prosta, $r_{XY}$)** *(ang. zero-order correlation)* | Całkowicie ignorujemy poziom stresu $Z$. | *„Czy osoby śpiące dłużej mają wyższą koncentrację?”* Mierzy surowy związek łączny — zawyżony, jeśli stres jednocześnie skraca sen i obniża koncentrację. |
+| **2. Korelacja cząstkowa ($r_{XY \cdot Z}$)** *(ang. partial correlation)* | Usuwamy liniowy wpływ stresu $Z$ **zarówno z godzin snu $X$, jak i z wyników koncentracji $Y$** (korelujemy reszty obu zmiennych). | *„Jaki jest związek snu z koncentracją wśród osób o identycznym poziomie stresu?”* Wyraża udział unikalnej wariancji $X$ w tej części wariancji $Y$, która nie została wyjaśniona przez $Z$. |
+| **3. Korelacja semicząstkowa ($sr$, w pakietach oznaczana też jako *Part*)** *(ang. semi-partial correlation)* | Usuwamy wpływ stresu $Z$ **wyłącznie z predyktora $X$ (godzin snu)**, pozostawiając zmienną wyjaśnianą $Y$ (koncentrację) w jej pełnej, nienaruszonej wariancji. | *„Jaki procent **całkowitej** zmienności koncentracji w badanej próbie wyjaśnia unikalnie sam sen (ponad to, co wyjaśnił już stres)?”* Jej kwadrat (**$sr^2$**) jest dokładnie równy **przyrostowi $\Delta R^2$** po dodaniu snu do modelu regresji! |
+
+::: {.callout-tip #lab-callout-6}
+### Laboratorium interaktywne #6: Korelacja $r$ Pearsona, wartości odstające i diagram Venna $R^2$
+Otwórz **Laboratorium 6 (Korelacja)** w portalu kursu. Zmieniaj siłę korelacji i liczebność próby, włącz wizualizację reszt regresji, obserwuj diagram Venna wspólnej wariancji ($R^2$) oraz kliknij puste pole wykresu przy $r = 0$, aby dodać pojedynczą własną obserwację odstającą i sprawdzić, jak silnie potrafi ona zniekształcić $r$ oraz wartość $p$.
+:::

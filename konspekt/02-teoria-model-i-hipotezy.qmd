@@ -1,0 +1,108 @@
+# Teoria naukowa, model i formułowanie hipotez
+
+Proces poznania naukowego w psychologii stanowi dynamiczny cykl, w którym abstrakcyjne pojęcia teoretyczne są nieustannie konfrontowane z danymi empirycznymi. Zrozumienie tego procesu wymaga rozróżnienia poziomów ogólności wiedzy (teorii, modelu i konstruktu) oraz opanowania logiki **falsyfikacjonizmu** leżącej u podstaw wnioskowania statystycznego.
+
+---
+
+## Po co nam teoria naukowa?
+
+Rzeczywistość psychologiczna jest niezwykle złożona. Jak zauważył Albert Einstein, *„to teoria decyduje o tym, co możemy zaobserwować”*. Dobrą metaforą teorii jest **mapa komunikacyjna miasta**: mapa jest użyteczna właśnie dlatego, że **nie jest** kopią terenu w skali 1:1 — celowo pomija tysiące nieistotnych szczegółów (kolor zaparkowanych aut czy szyldy reklamowe), aby wyeksponować strukturę powiązań (układ ulic i linii tramwajowych). Gdyby mapa odwzorowywała każdy detal rzeczywistości, stałaby się równie nieczytelna jak sam teren.
+
+Funkcje dobrej teorii w psychologii obejmują:
+1. **Uporządkowanie i nadanie znaczenia obserwacjom** oraz systematyczne uproszczenie rzeczywistości (Karl Popper określał naukę mianem *„sztuki systematycznego nadmiernego upraszczania — dostrzegania tego, co możemy z korzyścią pominąć”*).
+2. **Wyjaśnianie (wartość eksplanacyjna)** i negowanie czystej losowości zachowań.
+3. **Przewidywanie (moc predykcyjna)** i inspirowanie odkrywania nowych, nieoczywistych faktów.
+4. **Generalizację** mechanizmów poza pojedynczą sytuację laboratoryjną.
+
+::: {.callout-note}
+### Przykład klasyczny: Teoria dysonansu poznawczego a nowe odkrycia
+W słynnym eksperymencie Festingera i Carlsmitha (1959) badani wykonywali przez godzinę wyjątkowo monotonne zadanie, a następnie otrzymywali **\$1** lub **\$20** za przekonanie kolejnej osoby, że zadanie było pasjonujące. Z perspektywy prostego warunkowania wyższa nagroda (\$20) powinna silniej uprzyjemnić zadanie. Tymczasem to osoby opłacone kwotą **\$1** oceniały później zadanie jako znacznie ciekawsze! Dopiero **teoria dysonansu poznawczego** nadaje tej obserwacji sens: drobna kwota \$1 nie stanowiła wystarczającego zewnętrznego usprawiedliwienia dla wypowiedzianego kłamstwa, wywołując nieprzyjemne napięcie i skłaniając badanych do zmiany własnej postawy. Zarazem przykład ten pokazuje, że **żadna teoria nigdy nie jest ostatecznie udowodniona** — późniejsza **teoria autopercepcji** Daryla Bema zaproponowała konkurencyjne wyjaśnienie tego samego wyniku bez odwoływania się do napięcia emocjonalnego.
+:::
+
+### Kryteria oceny dobrej teorii naukowej
+
+- **Testowalność i falsyfikowalność (kryterium demarkacji K. Poppera):** teoria musi formułować na tyle precyzyjne przewidywania, aby można było wskazać wynik empiryczny, który — gdyby wystąpił — wykazałby jej błędność. Koncepcje zdolne wytłumaczyć po fakcie każdy możliwy rezultat (np. twierdzenie, że każde zachowanie — zarówno uległość, jak i dominacja — wynika z ukrytego poczucia niższości) są niefalsyfikowalne, a tym samym nienaukowe.
+- **Prostota (zasada brzytwy Ockhama) i transparentność:** przedkładamy wyjaśnienia oparte na mniejszej liczbie założeń.
+- **Spójność wewnętrzna i zewnętrzna:** twierdzenia teorii nie mogą sobie przeczyć i powinny harmonizować z ugruntowaną wiedzą z dyscyplin pokrewnych (np. neurobiologii).
+- **Wsparcie empiryczne i szeroki zakres aplikacji.**
+
+Wzorcowym przykładem koncepcji spełniającej wszystkie powyższe kryteria jest **teoria wyuczonej bezradności** Martina Seligmana: opiera się na przejrzystym mechanizmie (doświadczenie braku zależności między własnym działaniem a nieprzyjemnym bodźcem prowadzi do deficytów motywacyjnych, poznawczych i emocjonalnych), łatwo poddaje się falsyfikacji eksperymentalnej, jest spójna z neurobiologią przewlekłego stresu i znajduje zastosowanie od psychologii klinicznej (modele depresji), przez edukację, po psychologię organizacji.
+
+---
+
+## Struktura wiedzy: teoria, model teoretyczny i konstrukt
+
+W projektowaniu badań niezbędne jest rozróżnienie trzech powiązanych poziomów pojęciowych:
+
+| Poziom pojęciowy | Pytanie przewodnie | Funkcja metodologiczna | Przykład 1: Motywacja (Deci i Ryan, 1985) | Przykład 2: Poznanie liczbowe (Dehaene, 1997) |
+| :--- | :---: | :--- | :--- | :--- |
+| **Teoria naukowa** | *Dlaczego?* | Ogólny, logiczny system założeń i twierdzeń wyjaśniający klasę zjawisk. | **Teoria autodeterminacji (SDT):** motywacja wewnętrzna rośnie, gdy zaspokajane są podstawowe potrzeby psychologiczne. | **Teoria potrójnego kodowania:** mózg przetwarza liczby w trzech powiązanych kodach: wizualno-symbolicznym („3”), werbalnym („trzy”) i analogowym („•••”). |
+| **Model teoretyczny** | *Jak?* | Uproszczone (często graficzne lub matematyczne) odwzorowanie relacji między wybranymi elementami teorii. | Diagram ścieżkowy: *zaspokojenie potrzeb autonomii, kompetencji i relacji $\rightarrow$ motywacja wewnętrzna $\rightarrow$ zaangażowanie w naukę*. | **System liczb przybliżonych (ang. *Approximate Number System*, ANS):** wielkości są reprezentowane jako nakładające się rozkłady Gaussa na umysłowej osi liczbowej. |
+| **Konstrukt teoretyczny** | *Co?* | Abstrakcyjna właściwość nieobserwowalna bezpośrednio, stanowiąca budulec modelu i wymagająca operacjonalizacji. | Poczucie autonomii, motywacja wewnętrzna, samoskuteczność. | **Precyzja umysłowej osi liczbowej** (szerokość rozkładów aktywacji, powiązana np. z rozwojem zdolności matematycznych i dyskalkulią). |
+
+Z modelu teoretycznego wyprowadzamy konkretne, sprawdzalne przewidywania eksperymentalne. Przykładowo z modelu umysłowej osi liczbowej Dehaene’a wynikają m.in. **efekt SNARC** (ang. *Spatial-Numerical Association of Response Codes*; Dehaene i in., 1993 — szybsze reagowanie lewą ręką na małe liczby, a prawą ręką na duże liczby) oraz spadek czasu reakcji wraz ze wzrostem różnicy liczebności w zadaniu porównywania zbiorów kropek (Brannon i Terrace, 2002).
+
+---
+
+## Koło nauki: indukcja, dedukcja i probabilistyczna falsyfikacja
+
+Metodologia naukowa łączy dwie kierunkowo przeciwne strategie rozumowania w tzw. **koło nauki** (ang. *wheel of science*):
+
+1. **Wnioskowanie indukcyjne (Empiria $\rightarrow$ Teoria):** uogólnianie szczegółowych obserwacji w prawa ogólne. Jego fundamentalnym ograniczeniem jest **problem indukcji**: zaobserwowanie choćby $100\,000$ białych łabędzi nie dowodzi logicznie prawdziwości zdania ogólnego *„Wszystkie łabędzie są białe”*.
+2. **Wnioskowanie dedukcyjne (Teoria $\rightarrow$ Hipoteza) i falsyfikacjonizm:** z ogólnej teorii wyprowadzamy szczegółowe przewidywanie empiryczne i poddajemy je rygorystycznej próbie obalenia. W logice klasycznej zachodzi tu **asymetria Poppera**: choć nie da się ostatecznie potwierdzić zdania ogólnego, wystarczy jeden czarny łabędź, aby je sfalsyfikować.
+
+### Od logiki Poppera do statystyki: dlaczego potrzebujemy wartości $p$?
+
+W naukach empirycznych — a zwłaszcza w psychologii — dane nigdy nie są wolne od **błędu pomiaru i losowego szumu**. Testowanie hipotezy zerowej (ang. *Null Hypothesis Significance Testing*, NHST) jest probabilistyczną realizacją falsyfikacjonizmu w świecie niepewności.
+
+::: {.callout-tip}
+### Intuicja statystyczna: Białe łabędzie, błoto i wartość $p$
+Załóżmy, że nasza **hipoteza zerowa ($H_0$)** głosi: *„Na jeziorze żyją wyłącznie białe łabędzie”*, natomiast **hipoteza alternatywna ($H_1$)**: *„Na jeziorze występują czarne łabędzie”*. W świecie rzeczywistym występuje jednak szum: dokładnie $5\%$ białych łabędzi brudzi się ciemnym błotem i z daleka wygląda jak czarne ($P(\text{brud} \mid H_0) = 0{,}05$).
+
+- **Sytuacja A ($N = 100$ ptaków, $k = 0$ ciemnych):** nie zaobserwowaliśmy żadnego ciemnego osobnika. Zgodnie z logiką Poppera **nie udowodniliśmy** jednak, że czarne łabędzie nie istnieją — formułujemy jedynie wniosek: **brak podstaw do odrzucenia $H_0$** (nigdy: „udowodniliśmy prawdziwość $H_0$”).
+- **Sytuacja B ($N = 20$ ptaków, $k = 1$ ciemny):** w czystej logice jeden przypadek obaliłby $H_0$. W obecności szumu pytamy jednak: *jakie jest prawdopodobieństwo zaobserwowania co najmniej 1 zabrudzonego ptaka na 20, jeśli na jeziorze są same białe łabędzie?* Wynosi ono około $p = 0{,}64$ (a dokładnie jednego: $0{,}38$). Ponieważ taki wynik bez trudu zdarza się przypadkiem ($p > 0{,}05$), nie odrzucamy $H_0$.
+- **Sytuacja C ($N = 100$ ptaków, $k = 12$ ciemnych):** przy prawdziwości $H_0$ spodziewalibyśmy się średnio 5 zabrudzonych ptaków. Szansa, że czysty przypadek sprawi, iż zaobserwujemy aż 12 lub więcej ciemnych ptaków, wynosi zaledwie $p = P(X \ge 12 \mid N = 100;\; p_0 = 0{,}05) \approx 0{,}0036$ ($0{,}36\%$). Ponieważ wartość $p$ jest mniejsza od przyjętego progu $\alpha = 0{,}05$, uznajemy obserwowany wynik za zbyt mało prawdopodobny przy założeniu $H_0$ i **odrzucamy $H_0$ na rzecz $H_1$**.
+:::
+
+Jak pisał Popper, nauka nie spoczywa na litej skale, lecz wznosi się na palach wbijanych w grzęzawisko — zatrzymujemy się nie dlatego, że dotarliśmy do absolutnej prawdy, lecz dlatego, że pale są wystarczająco stabilne, by unieść konstrukcję na obecnym etapie wiedzy.
+
+---
+
+## Formułowanie hipotez badawczych
+
+**Hipoteza badawcza** (ang. *research hypothesis*) to sformułowane **przed rozpoczęciem badania** przewidywanie dotyczące relacji między zmiennymi (związku lub różnicy). Poprawna hipoteza musi być: **(1) osadzona w teorii**, **(2) testowalna empirycznie**, **(3) falsyfikowalna**, **(4) precyzyjna i jednoznaczna**, **(5) zwięzła** oraz **(6) możliwa do zweryfikowania w sposób etyczny**.
+
+### Rodzaje hipotez
+
+- **Hipoteza zerowa ($H_0$, ang. *null hypothesis*) a hipoteza alternatywna ($H_1$, ang. *alternative hypothesis*):**
+  - $H_0$ zakłada brak efektu, brak różnic między populacjami lub brak związku (np. *„Nie ma związku między samooceną a satysfakcją z życia”*).
+  - $H_1$ zakłada istnienie efektu (różnicy lub zależności).
+- **Hipoteza kierunkowa (ang. *directional hypothesis*) a hipoteza bezkierunkowa (ang. *non-directional hypothesis*):**
+  - *Kierunkowa:* precyzuje znak zależności lub kierunek różnicy na podstawie teorii (np. *„Im wyższa samoocena, tym wyższa satysfakcja z życia”* — testowana **testem jednostronnym**).
+  - *Bezkierunkowa:* przewiduje sam fakt wystąpienia związku lub różnicy bez przesądzania kierunku (np. *„Istnieje związek między samooceną a satysfakcją z życia”* — testowana **testem dwustronnym**).
+- **Hipoteza na poziomie teoretycznym a hipoteza operacyjna:**
+  - *Poziom teoretyczny:* *„Im wyższy lęk przed matematyką, tym niższa efektywność uczenia się statystyki”*.
+  - *Poziom operacyjny:* *„Im wyższy wynik w Skróconej Skali Lęku Matematycznego (AMAS), tym niższy wynik punktowy w końcowym teście ze statystyki”*.
+
+### Najczęstsze błędy przy formułowaniu hipotez
+
+| Rodzaj błędu | Przykład wadliwego sformułowania | Diagnoza problemu i sposób naprawy |
+| :--- | :--- | :--- |
+| **Hipoteza zbyt ogólna** | *„Stres jest powiązany ze zdrowiem psychicznym.”* | Brak określenia rodzaju stresu, wskaźnika zdrowia psychicznego oraz charakteru relacji. |
+| **Hipoteza tautologiczna** | *„Osoby dobrze radzące sobie w testach poznawczych mają wysoki poziom zdolności poznawczych.”* | Twierdzenie prawdziwe z samej definicji użytych słów („masło maślane”) — nie wnosi wiedzy empirycznej i nie da się go obalić. |
+| **Pojęcia nieostre / wartościujące** | *„Ludzie, którzy są szczęśliwi, lepiej się uczą.”* | Potoczne terminy wymagają doprecyzowania konstruktów (np. satysfakcja z życia wg SWLS a średnia ocen akademickich). |
+| **Hipoteza niefalsyfikowalna lub nieetyczna** | *„Każde zachowanie wynika z ukrytego poczucia niższości”* / *„Wielomiesięczna izolacja wywołuje trwałą depresję u ludzi”*. | Pierwszej nie sposób obalić żadnym wynikiem; drugiej nie wolno testować eksperymentalnie ze względów etycznych. |
+
+---
+
+## Studium przypadku pełnego cyklu badawczego: rozproszenie odpowiedzialności
+
+Klasyczny program badawczy Darleya i Latanégo (1968) nad **efektem widza** (ang. *bystander effect*) ilustruje przejście przez wszystkie ogniwa koła nauki:
+
+1. **Obserwacja wyjściowa:** doniesienia o zabójstwie Kitty Genovese w Nowym Jorku, podczas którego — mimo obecności świadków — pomoc wezwano ze znacznym opóźnieniem.
+2. **Indukcja $\rightarrow$ Teoria:** sformułowanie **teorii rozproszenia odpowiedzialności** (ang. *diffusion of responsibility*) — wraz ze wzrostem liczby obecnych świadków subiektywne poczucie osobistego obowiązku działania u pojedynczej osoby maleje.
+3. **Dedukcja $\rightarrow$ Hipoteza kierunkowa ($H_1$):** wzrost liczby rzekomych świadków zdarzenia kryzysowego spowoduje spadek prawdopodobieństwa udzielenia pomocy oraz wydłużenie czasu reakcji.
+4. **Operacjonalizacja i eksperyment:** uczestnik rozmawiał przez interkom i słyszał symulowany napad padaczkowy innego studenta, będąc losowo przydzielonym do przekonania, że w rozmowie uczestniczy: **(a)** tylko on i ofiara, **(b)** on, ofiara i 1 inna osoba, lub **(c)** on, ofiara i 4 inne osoby. Mierzono odsetek osób zgłaszających kryzys oraz czas (w sekundach) do wyjścia z kabiny.
+5. **Weryfikacja empiryczna:** w warunku dwuosobowym zareagowało $85\%$ badanych, a w sześcioosobowym jedynie $31\%$. Odrzucenie $H_0$ dostarczyło silnego wsparcia empirycznego dla modelu rozproszenia odpowiedzialności.
+
+👉 *Praktyczne zadania z diagnozowania i poprawiania hipotez znajdziesz w arkuszu [`cwiczenia/02-formulowanie-i-korekta-hipotez.md`](../cwiczenia/02-formulowanie-i-korekta-hipotez.md).*

@@ -1,0 +1,23 @@
+# Wprowadzenie i przewodnik po kursie {.unnumbered}
+
+Niniejszy skrypt stanowi zintegrowane kompendium dydaktyczne do przedmiotu **Metodologia badań psychologicznych i statystyka** prowadzonego na Uniwersytecie SWPS przez **dr. hab. Jakuba Traczyka, prof. USWPS** ([Centrum Badań nad Wspieraniem Podejmowania Decyzji — CRIDM](https://cridm.edu.pl)).
+
+Materiał łączy treści wykładowe, przykłady empiryczne z literatury psychologicznej, wytyczne raportowania wyników w standardzie APA 7 oraz odniesienia do **7 interaktywnych laboratoriów symulacyjnych** dostępnych w portalu kursu.
+
+---
+
+## Czynna i bierna znajomość metodologii
+
+W pracy psychologa — zarówno badacza, jak i praktyka (klinicysty, diagnosty, psychologa edukacji czy organizacji) — kompetencje metodologiczne i statystyczne pełnią podwójną funkcję:
+
+- **Znajomość czynna:** pozwala samodzielnie formułować pytania badawcze, projektować trafne i etyczne badania empiryczne, dobierać adekwatne metody analizy danych (np. w pakietach **jamovi**, **R** lub **Python**), tworzyć czytelne wizualizacje oraz rzetelnie raportować uzyskane rezultaty zgodnie ze standardami APA 7 (zob. [Ściągawkę APA 7](../zasoby/sciagawka-dobor-testu-i-apa7.md)).
+- **Znajomość bierna:** umożliwia krytyczną ocenę doniesień naukowych, odróżnianie praktyk opartych na dowodach (ang. *evidence-based practice*) od pseudonauki i chwytów marketingowych, a także prawidłową interpretację wskaźników psychometrycznych w testach diagnostycznych.
+
+---
+
+## Jak korzystać z tego repozytorium?
+
+1. **Czytaj moduły po kolei (`01`–`12`)** — układ rozdziałów odpowiada logice procesu badawczego: od epistemologii i teorii, przez operacjonalizację, statystykę opisową i rozkłady z próby, aż po wnioskowanie w eksperymentach, korelację, regresję wielokrotną, otwartą naukę i etykę.
+2. **Eksperymentuj w laboratoriach interaktywnych** — w modułach statystycznych (`04`, `05`, `08`, `09`, `10`, `11`) znajdziesz bezpośrednie odnośniki do symulatorów pozwalających samodzielnie badać zachowanie średnich, przedziałów ufności, mocy statystycznej czy płaszczyzny regresji 3D.
+3. **Sprawdzaj pojęcia w [Słowniku terminologicznym (`SLOWNIK.md`)](../SLOWNIK.md)** — wszystkie kluczowe terminy metodologiczne i statystyczne zostały tam ujednolicone wraz z ich angielskimi odpowiednikami, aby ułatwić czytanie oryginalnej literatury naukowej.
+4. **Rozwiązuj zadania w folderze [`cwiczenia/`](../cwiczenia/)** i testuj analizy na gotowych zbiorach w folderze [`dane/`](../dane/README.md).

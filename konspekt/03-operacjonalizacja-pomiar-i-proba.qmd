@@ -1,0 +1,89 @@
+# Operacjonalizacja zmiennych, teoria pomiaru i dobór próby
+
+Poprawne zaprojektowanie badania psychologicznego wymaga trzech powiązanych decyzji: **(1)** przełożenia konstruktów teoretycznych na mierzalne zmienne i określenia ich roli w planie badawczym, **(2)** rozpoznania poziomu pomiaru (skali pomiarowej), który determinuje dozwolone operacje matematyczne, oraz **(3)** doboru próby badawczej z populacji.
+
+---
+
+## Pojęcie i rodzaje zmiennych
+
+Zgodnie z klasyczną definicją Jerzego Brzezińskiego **zmienna** (ang. *variable*) to właściwość, która przyjmuje co najmniej dwie różne wartości dla obiektów z badanego zbioru (różnicuje obiekty), przy czym w danym momencie pomiaru każdy obiekt przyjmuje na niej dokładnie jedną wartość (kategorie są rozłączne i wyczerpujące).
+
+Ze względu na ciągłość dziedziny wartości wyróżniamy:
+- **Zmienne dyskretne (skokowe, ang. *discrete variables*):** przyjmują skończoną lub przeliczalną liczbę wyizolowanych wartości, między którymi nie istnieją stany pośrednie (np. liczba popełnionych błędów, liczba posiadanych dzieci).
+- **Zmienne ciągłe (ang. *continuous variables*):** między dowolnymi dwiema wartościami teoretycznie zawsze może wystąpić wartość pośrednia, a dokładność odczytu zależy wyłącznie od czułości aparatury pomiarowej (np. czas reakcji w milisekundach, stężenie kortyzolu).
+
+### Status metodologiczny zmiennych w modelu badawczym
+
+- **Zmienna niezależna (ZN, ang. *independent variable*, IV):** w modelu eksperymentalnym czynnik, którym badacz celowo manipuluje, pełniąc rolę przypuszczalnej **przyczyny** (np. przydział do warsztatu redukcji lęku vs grupy kontrolnej).
+  - *Uwaga terminologiczna:* w planach nieeksperymentalnych (korelacyjnych), gdzie badacz nie manipuluje zmienną, zamiast terminu „zmienna niezależna” precyzyjniej używać określenia **predyktor** (zmienna wyjaśniająca, $X$).
+- **Zmienna zależna (ZZ, ang. *dependent variable*, DV):** zmienna poddawana pomiarowi, której wartości — zgodnie z hipotezą — zależą od oddziaływania zmiennej niezależnej (pełni rolę **skutku**, np. wynik w teście ze statystyki). W badaniach korelacyjnych jej odpowiednikiem jest **zmienna kryterialna** (zmienna wyjaśniana, $Y$).
+- **Zmienna zakłócająca (ang. *confounding variable* / *confounder*):** niekontrolowana zmienna uboczna, która jest jednocześnie powiązana ze zmienną niezależną (różnicuje porównywane grupy) oraz wpływa na zmienną zależną, tworząc fałszywe lub alternatywne wyjaśnienie zaobserwowanego efektu.
+- **Współzmienna (kowariata, ang. *covariate*):** zmienna ilościowa towarzyszaca (np. wiek lub pomiar początkowy w preteście), którą badacz mierzy przed manipulacją, aby statystycznie skontrolować jej wariancję (np. w analizie kowariancji ANCOVA lub regresji wielokrotnej).
+
+---
+
+## Operacjonalizacja konstruktów psychologicznych
+
+**Operacjonalizacja** (ang. *operationalization*) to procedura przekładania abstrakcyjnego konstruktu teoretycznego na konkretne operacje pomiarowe lub zabiegi eksperymentalne (wskaźniki empiryczne). Jeden konstrukt można zoperacjonalizować na wielu komplementarnych poziomach:
+
+- **Wskaźniki behawioralne:** np. czas reakcji w zadaniu komputerowym, liczba naciśnięć klawisza, kwota przekazana partnerowi w grze ekonomicznej.
+- **Wskaźniki samoopisowe (kwestionariuszowe):** np. wynik w Skróconej Skali Lęku Matematycznego (AMAS) lub Skali Satysfakcji z Życia (SWLS).
+- **Wskaźniki fizjologiczne i neuroobrazowe:** np. częstość akcji serca, przewodnictwo skórne, aktywacja ciała migdałowatego w badaniu fMRI.
+
+Ta sama właściwość (np. ciśnienie tętnicze krwi lub lęk) może zostać zmierzona na różnych poziomach precyzji: jako kategoria **nominalna** (*w normie / poza normą*), **porządkowa** (*niskie / umiarkowane / wysokie*) lub **ilościowa** (*$120\text{ mmHg}$*). Z reguły pomiar ilościowy zachowuje najwięcej informacji statystycznej — kategoryzowanie zmiennych ciągłych przed analizą prowadzi do utraty mocy statystycznej.
+
+---
+
+## Taksonomia skal pomiarowych S. S. Stevensa
+
+Klasyfikacja zaproponowana przez Stanleya Smitha Stevensa (1946) porządkuje skale pomiarowe hierarchicznie — każda wyższa skala zachowuje własności niższych i dodaje nowe relacje matematyczne:
+
+| Skala pomiarowa | Relacje matematyczne | Dozwolone miary opisu i testy | Przykłady psychologiczne i ogólne |
+| :--- | :--- | :--- | :--- |
+| **1. Nominalna** *(ang. nominal)* | Równoważność ($A = B$ lub $A \neq B$). Liczby są jedynie etykietami kategorii. | Liczebności ($n$), procenty, **dominanta ($Mo$)**, test niezależności $\chi^2$. *Nie wolno liczyć mediany ani średniej.* | Kolor oczu, przydział do grupy badawczej, numer indeksu studenckiego, kategoria diagnostyczna ICD-11. |
+| **2. Porządkowa** *(ang. ordinal)* | Równoważność + porządkowanie ($A < B$). Odległości między rangami nie muszą być równe. | Dominanta, **mediana ($Me$)**, kwartyle, **centyle** (inaczej percentyle), rozstęp międzykwartylowy ($IQR$), $\rho$ Spearmana, $\tau$ Kendalla, test $U$ Manna-Whitneya. | Poziom wykształcenia, stopień zaawansowania objawów (*łagodny / umiarkowany / ciężki*), pojedyncza pozycja skali Likerta. |
+| **3. Interwałowa** *(ang. interval)* | Równe przedziały (stała jednostka miary: $A - B = C - D$), lecz **brak zera bezwzględnego** (zero jest umowne). | Dodawanie i odejmowanie, **średnia arytmetyczna ($M$)**, **odchylenie standardowe ($SD$)**, $r$ Pearsona, test $t$ Studenta, ANOVA, regresja. *Nie wolno tworzyć ilorazów („dwa razy więcej”).* | Wyniki wystandaryzowanych testów inteligencji (np. WAIS-R, gdzie różnica między IQ 100 a 115 odpowiada różnicy między 115 a 130, lecz IQ = 0 nie oznacza braku intelektu), temperatura w °C. |
+| **4. Ilorazowa** *(ang. ratio)* | Równe przedziały + **zero bezwzględne** oznaczające całkowity brak mierzonej cechy ($A / B$). | Pełen zakres operacji arytmetycznych (w tym mnożenie i dzielenie), średnia geometryczna, **współczynnik zmienności ($CV$)**. | Czas reakcji (ms), liczba poprawnych odpowiedzi, masa ciała (kg), dochód, temperatura w skali Kelvina. |
+
+::: {.callout-note}
+### Status psychometryczny skal typu Likerta
+Pojedyncze pytanie opatrzone 5-punktową kafeterią (*od „zdecydowanie nie” do „zdecydowanie tak”*) ma formalnie charakter **porządkowy**, gdyż nie mamy gwarancji, że psychologiczny dystans między *„raczej nie”* a *„trudno powiedzieć”* jest identyczny jak między *„raczej tak”* a *„zdecydowanie tak”*. W praktyce psychometrycznej **suma lub średnia z wielu spójnych pozycji kwestionariuszowych** (np. pełny wynik skali SES lub SWLS) jest jednak traktowana jako zmienna **quasi-interwałowa**, co pozwala na stosowanie metod parametrycznych pod warunkiem braku skrajnej asymetrii rozkładu.
+:::
+
+### Praktyczny algorytm rozpoznawania skali pomiarowej
+
+1. **Czy kategorie można sensownie ustawić w kolejności „od najmniejszej do największej”?**
+   - NIE $\rightarrow$ **Skala nominalna** (np. płeć, numer indeksu).
+   - TAK $\rightarrow$ przejdź do kroku 2.
+2. **Czy odległości między sąsiednimi wartościami są w całym zakresie równe?**
+   - NIE / NIE WIADOMO $\rightarrow$ **Skala porządkowa** (np. miejsce na mecie biegu, oceny szkolne).
+   - TAK $\rightarrow$ przejdź do kroku 3.
+3. **Czy punkt `0` oznacza fizyczny, całkowity brak mierzonej właściwości (dzięki czemu wynik `40` to dokładnie „dwa razy więcej” niż `20`)?**
+   - NIE $\rightarrow$ **Skala interwałowa** (np. wynik w skali IQ, rok kalendarzowy).
+   - TAK $\rightarrow$ **Skala ilorazowa** (np. czas odpowiedzi w sekundach, liczba wyuczonych słów).
+
+---
+
+## Metody doboru próby z populacji
+
+Ponieważ przebadanie całej **populacji** (ang. *population*, np. wszystkich dorosłych mieszkańców Polski) jest zazwyczaj niemożliwe organizacyjnie i finansowo, wnioski wyciągamy na podstawie **próby** (ang. *sample*). Sposób wyłonienia próby decyduje o **reprezentatywności** i prawie do uogólniania wyników (**trafności zewnętrznej**). Należy przy tym wyraźnie odróżniać **losowy dobór próby z populacji** od **randomizacji** (losowego przydziału już zrekrutowanych osób do warunków eksperymentalnych)!
+
+### 1. Dobór losowy (probabilistyczny, ang. *probability sampling*)
+
+Wymaga posiadania **operatu losowania** (pełnej listy jednostek populacji), a każda jednostka ma znane i niezerowe prawdopodobieństwo trafienia do próby:
+
+- **Losowanie proste (ang. *simple random sampling*):** każda jednostka losowana jest niezależnie ze stałym prawdopodobieństwem (jak w rzutach monetą Bernoulliego — w małych próbach faktyczna liczebność może się nieznacznie wahać) lub w wariancie **losowania pełnego** (ang. *complete random sampling*), gdzie losujemy dokładnie ustaloną liczbę $n$ elementów z $N$.
+- **Losowanie warstwowe (ang. *stratified sampling*):** populację dzielimy najpierw na jednorodne warstwy względem ważnej cechy (np. wiek, wielkość miejscowości), a następnie losujemy niezależnie wewnątrz każdej warstwy, gwarantując idealne odwzorowanie struktury populacji i mniejszy błąd standardowy.
+- **Losowanie systematyczne (ang. *systematic sampling*):** po wylosowaniu punktu startowego wybieramy co $k$-tą osobę z uporządkowanego operatu.
+- **Losowanie grupowe / zespołowe (klastrowe, ang. *cluster sampling*) oraz wielostopniowe (ang. *multistage sampling*):** zamiast pojedynczych osób losujemy naturalnie wyodrębnione grupy (np. całe szkoły lub oddziały klasowe), a w wariancie wielostopniowym w drugim kroku losujemy uczniów wewnątrz wylosowanych klas.
+
+### 2. Dobór nielosowy (nieprobabilistyczny, ang. *non-probability sampling*)
+
+Stosowany wtedy, gdy nie dysponujemy operatem losowania całej populacji — powszechny w badaniach laboratoryjnych, lecz ograniczający bezpośrednią generalizację estymacji punktowych:
+
+- **Dobór wygodny (dostępnościowy, ang. *convenience sampling*):** rekrutacja osób najłatwiej dostępnych dla badacza (np. studentów psychologii lub użytkowników panelu internetowego).
+- **Dobór kwotowy (ang. *quota sampling*):** nielosowy odpowiednik doboru warstwowego — badacz określa z góry liczebności podgrup (np. $50\%$ kobiet i $50\%$ mężczyzn w określonych przedziałach wieku), ale wewnątrz kwot rekrutuje osoby w sposób nielosowy (np. ochotników).
+- **Metoda kuli śnieżnej (ang. *snowball sampling*):** pierwsi zrekrutowani uczestnicy polecają badanie kolejnym osobom ze swojego środowiska; niezastąpiona w badaniu populacji trudno dostępnych lub wrażliwych (np. pacjentów z rzadką chorobą).
+- **Dobór celowy (kryterialny, ang. *purposive sampling*):** celowa selekcja osób spełniających ściśle zdefiniowane kryteria merytoryczne (np. ekspertów w danej dziedzinie, wyczynowych szachistów lub osób po określonym uszkodzeniu neurologicznym).
+
+👉 *Sprawdź umiejętność rozpoznawania skal pomiarowych w 10 zadaniach praktycznych w pliku [`cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md`](../cwiczenia/01-rozpoznawanie-zmiennych-i-skal.md).*

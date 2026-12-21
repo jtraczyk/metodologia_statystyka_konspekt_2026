@@ -1,0 +1,82 @@
+# Analiza wyników eksperymentu: test $t$ Studenta, założenia i błędy wnioskowania
+
+Gdy w badaniu eksperymentalnym (lub porównawczym) zmienna niezależna obejmuje **dwa warunki** (np. grupę terapeutyczną i aktywną grupę kontrolną), a zmienna zależna mierzona jest na **skali ilościowej** (np. wynik w skali lęku STAI, czas reakcji, poziom kortyzolu), podstawowym narzędziem weryfikacji hipotez o różnicy średnich w populacjach jest rodzina **testów $t$**.
+
+---
+
+## Logika testu $t$: stosunek sygnału do szumu
+
+Każdy wariant statystyki $t$ opiera się na intuicyjnej relacji ułamkowej porównującej wielkość zaobserwowanego efektu z jego niepewnością losową:
+
+$$t = \frac{\text{Sygnał (zaobserwowana różnica średnich)}}{\text{Szum (błąd standardowy różnicy średnich)}} = \frac{\bar{X}_1 - \bar{X}_2}{SE_{\bar{X}_1 - \bar{X}_2}}$$
+
+- **Licznik (sygnał):** różnica między średnimi w porównywanych próbach ($\bar{X}_1 - \bar{X}_2$). Im silniej zadziałała manipulacja eksperymentalna, tym większy licznik.
+- **Mianownik (szum):** błąd standardowy różnicy średnich, który rośnie wraz z wariancją wyników wewnątrz grup ($s_1^2, s_2^2$) i maleje wraz ze wzrostem liczebności grup ($n_1, n_2$).
+
+W klasycznym **teście $t$ Studenta dla prób niezależnych** (ang. *independent-samples t-test*) zakładamy wspólną wariancję populacyjną, szacując łączone odchylenie standardowe ($s_p$, ang. *pooled standard deviation*) z liczbą stopni swobody $df = n_1 + n_2 - 2$:
+$$s_p = \sqrt{\frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}}, \qquad SE_{\bar{X}_1 - \bar{X}_2} = s_p \sqrt{\frac{1}{n_1} + \frac{1}{n_2}}$$
+
+::: {.callout-note}
+### Dlaczego stosujemy rozkład $t$ Studenta zamiast rozkładu normalnego $z$?
+Gdyby prawdziwe odchylenie standardowe w populacji ($\sigma$) było znane (jak w wystandaryzowanych normach testu IQ o $\sigma = 15$), iloraz różnicy średnich i błędu standardowego miałby dokładny rozkład normalny $\mathcal{N}(0, 1)$ (**test $z$**). W praktyce badawczej $\sigma$ jest jednak nieznane i musimy je oszacować na podstawie odchylenia z próby ($s$), co wprowadza dodatkową niepewność w mianowniku. Dlatego statystyka podlega **rozkładowi $t$ Studenta**, który w małych próbach (mała liczba stopni swobody $df$) ma **grubsze ogony** niż rozkład normalny (wymaga wyższych wartości krytycznych, np. $|t_{\text{kryt}}| > 1{,}96$). Wraz ze wzrostem liczebności próby ($df \ge 30$, a zwłaszcza $df > 100$) rozkład $t$ Studenta zbiega do standardowego rozkładu normalnego $z$.
+:::
+
+---
+
+## Warianty testu $t$ oraz kierunkowość hipotez
+
+### Dobór wariantu testu $t$ do planu badawczego
+1. **Test $t$ dla jednej próby (ang. *one-sample t-test*):** porównuje średnią z jednej próby ($\bar{X}$) ze znaną wartością teoretyczną lub normą populacyjną ($\mu_0$), z $df = n - 1$.
+2. **Test $t$ dla prób niezależnych (ang. *independent-samples t-test*):** stosowany w **planach międzygrupowych**, gdy w warunku eksperymentalnym i kontrolnym uczestniczą różne, niezależne osoby ($df = n_1 + n_2 - 2$).
+3. **Test $t$ dla prób zależnych (ang. *paired-samples t-test*):** stosowany w **planach wewnątrzgrupowych** (np. pomiar u tych samych osób w preteście i postteście) lub w **doborze wiązanym** (parach dopasowanych). Analizie podlegają różnice wyników wewnątrz par ($d_i = X_{1i} - X_{2i}$, $df = n_{\text{par}} - 1$). Ponieważ każdy uczestnik stanowi własny punkt odniesienia, z mianownika znika zmienność stałych różnic indywidualnych między ludźmi, co zapewnia zazwyczaj **wyższą moc statystyczną** niż w planie grup niezależnych.
+
+### Test dwustronny a test jednostronny
+- **Test dwustronny (ang. *two-tailed test*):** stosowany dla hipotezy bezkierunkowej ($H_0\colon \mu_1 = \mu_2$ wobec $H_1\colon \mu_1 \neq \mu_2$). Poziom istotności $\alpha = 0{,}05$ dzielony jest równo na oba ogony rozkładu (po $2{,}5\%$ w każdym ogonie). Jest to bezpieczniejszy standard domyślny w badaniach psychologicznych.
+- **Test jednostronny (ang. *one-tailed test*):** stosowany wyłącznie wtedy, gdy przed zebraniem danych (najlepiej w prerejestracji!) istnieją mocne przesłanki teoretyczne określające kierunek różnicy ($H_1\colon \mu_1 > \mu_2$ lub $H_1\colon \mu_1 < \mu_2$). Cały obszar krytyczny $\alpha = 0{,}05$ lokowany jest w jednym ogonie, co obniża wartość krytyczną i zwiększa moc testu w przewidywanym kierunku, lecz całkowicie odbiera możliwość wykrycia efektu przeciwnego.
+
+---
+
+## Macierz decyzji statystycznych: błąd I i II rodzaju
+
+Ponieważ badacz podejmuje decyzję na podstawie niepełnej informacji z próby losowej, wnioskowanie w paradygmacie NHST wiąże się z dwoma asymetrycznymi rodzajami ryzyka:
+
+| Decyzja badacza na podstawie próby | Stan rzeczywisty w populacji: **$H_0$ jest prawdziwa** *(brak efektu, $d = 0$)* | Stan rzeczywisty w populacji: **$H_0$ jest fałszywa** *(efekt istnieje, $d \neq 0$)* |
+| :--- | :--- | :--- |
+| **Brak podstaw do odrzucenia $H_0$** ($p \ge \alpha$) | **Decyzja poprawna** ($1 - \alpha$)<br>*Prawdziwie ujemny wniosek (brak fałszywego alarmu)* | **Błąd II rodzaju ($\beta$, ang. *Type II error*)**<br>*Przeoczenie istniejącego w populacji efektu (wynik fałszywie ujemny)* |
+| **Odrzucenie $H_0$ na rzecz $H_1$** ($p < \alpha$) | **Błąd I rodzaju ($\alpha$, ang. *Type I error*)**<br>*Fałszywy alarm — uznanie szumu losowego za rzeczywisty efekt (wynik fałszywie dodatni)* | **Decyzja poprawna — moc statystyczna ($1 - \beta$)**<br>*Trafna detekcja rzeczywistego efektu w populacji* |
+
+*Konsekwencje praktyczne w psychologii klinicznej:* popełnienie **błędu I rodzaju** przy ocenie nowej terapii prowadzi do wdrożenia nieskutecznej metody leczenia (koszty społeczne, finansowe i utrata czasu pacjentów). Z kolei popełnienie **błędu II rodzaju** (częste w badaniach o zbyt małej próbie!) sprawia, że badacze przedwcześnie porzucają obiecującą interwencję, mimo że w rzeczywistości pomaga ona pacjentom.
+
+---
+
+## Założenia testu $t$ Studenta w ujęciu Ogólnego Modelu Liniowego i alternatywy
+
+Test $t$ dla grup niezależnych stanowi szczególny przypadek **Ogólnego Modelu Liniowego** (ang. *General Linear Model*, GLM), w którym ilościowa zmienna zależna jest przewidywana na podstawie dychotomicznego predyktora grupowego ($0$ vs $1$). Z perspektywy GLM poprawne działanie klasycznego testu $t$ Studenta opiera się na następujących założeniach:
+
+1. **Trafność operacjonalizacji i reprezentatywność / losowość przydziału:** miary odpowiadają pytaniu badawczemu, a przydział do warunków podlegał randomizacji.
+2. **Niezależność obserwacji (i błędów losowych):** wynik jednego uczestnika nie może w żaden sposób wpływać na wynik innego uczestnika. Naruszenie tego warunku (np. grupowe wypełnianie zadań z wzajemną interakcją badanych) prowadzi do autokorelacji błędów, sztucznego zaniżenia błędu standardowego i gwałtownego zawyżenia odsetka błędów I rodzaju.
+3. **Normalność rozkładu reszt modelu ($e_{ij} = Y_{ij} - \bar{Y}_j$):** założenie normalności dotyczy **błędów (reszt) wewnątrz każdej z porównywanych grup**, a nie łącznego rozkładu zmiennej zależnej po zmieszaniu obu grup (który przy dużym efekcie będzie naturalnie dwumodalny!).
+   - *Weryfikacja:* **test Shapira-Wilka** (wrażliwy w bardzo dużych próbach, dlatego zawsze łączymy go z oceną skośności i kurtozy oraz **wykresem kwantylowym Q–Q**).
+   - *Odporność:* dzięki centralnemu twierdzeniu granicznemu w umiarkowanych i dużych próbach ($n_1, n_2 \ge 30$) test $t$ jest stosunkowo odporny na umiarkowane odstępstwa od normalności.
+4. **Homogeniczność (równość) wariancji w grupach ($\sigma_1^2 = \sigma_2^2$):** weryfikowana **testem Levene’a** ($p < 0{,}05$ sygnalizuje naruszenie równości wariancji).
+   - *Dlaczego to groźne?* Gdy grupy są równoliczne ($n_1 = n_2$), klasyczny test $t$ Studenta jest dość odporny na różne wariancje. Jednak przy **nierównolicznych grupach ($n_1 \neq n_2$)** naruszenie homogeniczności wariancji silnie zniekształca wnioskowanie: jeśli większa grupa ma większą wariancję, test staje się nadmiernie konserwatywny (spadek mocy); jeśli większa grupa ma mniejszą wariancję, rzeczywisty odsetek **błędów I rodzaju** może wzrosnąć z nominalnych $5\%$ nawet do $20\text{–}30\%$!
+
+### Co zrobić, gdy założenia są naruszone?
+
+| Sytuacja diagnostyczna | Rekomendowana procedura alternatywna |
+| :--- | :--- |
+| **Nierówne wariancje w grupach** (istotny test Levene’a, zwłaszcza przy $n_1 \neq n_2$) | **Test $t$ Welcha** — nie zakłada równości wariancji i koryguje ułamkowo liczbę stopni swobody (współcześnie wielu metodologów, m.in. Delacre i in., 2017, zaleca stosowanie **testu $t$ Welcha jako wyboru domyślnego** w planie grup niezależnych!). |
+| **Silna asymetria rozkładu w małych próbach**, wartości odstające lub pomiar na **skali porządkowej** | **Test $U$ Manna-Whitneya** (dla prób niezależnych) lub **test znaków rangowanych Wilcoxona** (dla prób zależnych) — testy nieparametryczne bazujące na rangach obserwacji. |
+| **Niestandardowy kształt rozkładu** przy badaniu różnicy średnich lub median | **Metoda bootstrap** (wielokrotne losowanie ze zwracaniem z próby w celu skonstruowania przedziału ufności) oraz **testy permutacyjne** (dokładne losowe przetasowania etykiet grupowych). |
+
+---
+
+## Istotność statystyczna a znaczenie praktyczne
+
+Uzyskanie wyniku $p < 0{,}05$ informuje jedynie, że zaobserwowana różnica jest mało prawdopodobna przy założeniu prawdziwości $H_0$ — **nie mówi natomiast nic o tym, jak duża i ważna życiowo jest ta różnica**, ani nie jest prawdopodobieństwem prawdziwości hipotezy badawczej! Ponieważ w bardzo dużych próbach nawet trywialna różnica daje $p < 0{,}001$, wynik każdego testu $t$ należy obowiązkowo uzupełnić o:
+- **Wielkość efektu $d$ Cohena** ($d = \frac{\bar{X}_1 - \bar{X}_2}{s_p}$; w bardzo małych próbach $N < 20$ z poprawką nieobciążoności jako **$g$ Hedgesa**) wraz z 95% przedziałem ufności (szczegółowo omawiane w [Module 11](11-wielkosc-efektu-moc-i-otwarta-nauka.qmd)).
+
+::: {.callout-tip #lab-callout-5}
+### Laboratorium interaktywne #5: Porównanie dwóch średnich, błędy I i II rodzaju oraz moc testu
+Otwórz **Laboratorium 5 (Porównanie dwóch średnich)** w portalu kursu. Przełączaj widok osi między skalą statystyki testowej $t$ a skalą wielkości efektu $d$, zmieniaj liczebność grup $n$, wielkość efektu $d$ Cohena, poziom $\alpha$ oraz kierunkowość hipotezy, obserwując na żywo zachowanie obszarów błędu $\alpha$, błędu $\beta$, mocy statystycznej ($1 - \beta$) i losowanych prób empirycznych. Zadania do tego symulatora znajdziesz w pliku [`cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md`](../cwiczenia/03-symulacje-wnioskowania-i-raportowanie-apa.md).
+:::

@@ -1,0 +1,66 @@
+# Od próby do populacji: centralne twierdzenie graniczne, błąd standardowy i przedziały ufności
+
+W badaniach psychologicznych niemal nigdy nie interesuje nas wyłącznie grupa 40 czy 120 osób, które przyszły do laboratorium — chcemy wnioskować o **parametrze w całej populacji** ($\mu$), dysponując jedynie **statystyką z pojedynczej próby** ($M$ lub $\bar{x}$). Pomostem matematycznym łączącym opis próby z wnioskowaniem statystycznym są **prawo wielkich liczb**, **centralne twierdzenie graniczne (CTG)**, **błąd standardowy średniej ($SE$)** oraz **przedziały ufności ($CI$)**.
+
+---
+
+## Prawo wielkich liczb a centralne twierdzenie graniczne
+
+Choć oba twierdzenia opisują zachowanie prób losowych przy rosnącej liczebności, odpowiadają na odmienne pytania:
+
+1. **Prawo wielkich liczb (ang. *Law of Large Numbers*, LLN):** mówi, że wraz ze wzrostem liczebności pojedynczej próby ($n \to \infty$) średnia z próby ($\bar{x}$) dąży z prawdopodobieństwem bliskim jedności do prawdziwej średniej w populacji ($\mu$). Przykładowo w 10 rzutach symetryczną monetą łatwo uzyskać $70\%$ orłów, lecz w $10\,000$ rzutów częstość orłów ustabilizuje się bardzo blisko $50\%$.
+2. **Centralne twierdzenie graniczne (CTG, ang. *Central Limit Theorem*, CLT):** opisuje kształt **rozkładu z próby dla średniej** (ang. *sampling distribution of the mean*) — czyli rozkładu średnich uzyskanych z bardzo wielu niezależnych prób o tej samej liczebności $n$ losowanych z tej samej populacji.
+
+Zgodnie z CTG, jeżeli pobieramy niezależne próby losowe o liczebności $n$ z **dowolnej populacji** o skończonej średniej $\mu$ i odchyleniu standardowym $\sigma$, to przy dostatecznie dużym $n$ rozkład średnich z prób dąży do **rozkładu normalnego**:
+$$\bar{X} \sim \mathcal{N}\!\left(\mu,\; \frac{\sigma}{\sqrt{n}}\right)$$
+nawet wówczas, gdy rozkład badanej cechy w samej populacji jest silnie skośny, jednostajny lub dwumodalny!
+
+::: {.callout-note}
+### Przykład dydaktyczny: Populacja siedmiu krasnali
+Wyobraźmy sobie miniaturową populację krasnali o wzroście: $4, 5, 6, 7, 8, 9, 10\text{ cm}$. Rozkład w tej populacji jest całkowicie płaski (jednostajny — każda wartość występuje dokładnie raz), a prawdziwa średnia populacyjna wynosi $\mu = 7\text{ cm}$.
+
+Jeśli wylosujemy wszystkie możliwe kombinacje 4-osobowych prób bez zwracania ($\binom{7}{4} = 35$ prób) i dla każdej obliczymy średnią $\bar{x}$:
+- Najniższa możliwa średnia to $\frac{4+5+6+7}{4} = 5{,}50\text{ cm}$ (tylko 1 taka próba!), a najwyższa to $\frac{7+8+9+10}{4} = 8{,}50\text{ cm}$ (również tylko 1 próba!).
+- Tymczasem prób dających średnią dokładnie równą $7{,}00\text{ cm}$ lub bardzo jej bliską ($6{,}75\text{–}7{,}25\text{ cm}$) jest najwięcej, gdyż niskie i wysokie wartości wewnątrz próby wzajemnie się znoszą podczas uśredniania.
+- **Średnia ze wszystkich średnich próbowych** równa się dokładnie średniej populacji ($\mu_{\bar{x}} = \mu = 7\text{ cm}$ — średnia z próby jest **estymatorem nieobciążonym**), a wykres wszystkich 35 średnich przybiera wyraźny, symetryczny kształt dzwonu!
+
+W praktyce metodologicznej za **zasadę orientacyjną** (ang. *rule of thumb*) przyjmuje się często próg $n \ge 30$: dla większości rozkładów spotykanych w psychologii taka liczebność próby wystarcza, aby rozkład średniej był bardzo dobrze przybliżany rozkładem normalnym (przy skrajnej skośności wymagane jest większe $n$).
+:::
+
+---
+
+## Odchylenie standardowe ($SD$) a błąd standardowy średniej ($SE$)
+
+Jednym z najczęstszych błędów w raportach studenckich jest mylenie odchylenia standardowego z błędem standardowym:
+
+| Wskaźnik | Wzór (z próby) | Na jakie pytanie odpowiada? | Jak reaguje na zwiększanie liczebności próby ($n$)? |
+| :--- | :---: | :--- | :--- |
+| **Odchylenie standardowe ($SD$, $s$)** | $s = \sqrt{\frac{\sum(x_i - \bar{x})^2}{n - 1}}$ | Jak bardzo **pojedyncze osoby wewnątrz próby** różnią się między sobą wokół średniej? | **Nie maleje systematycznie** — stabilizuje się wokół prawdziwego zróżnicowania populacji ($\sigma$). |
+| **Błąd standardowy średniej ($SE$)** | $SE = \frac{s}{\sqrt{n}}$ | Z jaką precyzją średnia z próby ($\bar{x}$) oszacowuje nieznaną średnią populacji ($\mu$)? Jak bardzo średnie wahałyby się między kolejnymi badaniami z powodu **błędu losowania próby** (ang. *sampling error*)? | **Maleje odwrotnie proporcjonalnie do $\sqrt{n}$** ($SE \to 0$, gdy $n \to \infty$). |
+
+Ze wzoru $SE = \frac{\sigma}{\sqrt{n}}$ wynika **zależność pierwiastkowa (malejący przyrost precyzji)**: aby zmniejszyć błąd standardowy (i szerokość przedziału ufności) **dwukrotnie**, należy zwiększyć liczebność próby **czterokrotnie** ($\sqrt{4} = 2$).
+
+---
+
+## Estymacja przedziałowa: jak poprawnie rozumieć 95% przedział ufności?
+
+Ponieważ pojedyncze oszacowanie punktowe ($\bar{x}$) niemal nigdy nie trafia idealnie w $\mu$, współczesne standardy raportowania (APA 7) wymagają uzupełniania go o **przedział ufności** (ang. *confidence interval*, $CI$). Przy nieznanym odchyleniu standardowym populacji $(1 - \alpha)$ przedział ufności dla średniej wyznaczamy na podstawie rozkładu $t$ Studenta z $df = n - 1$ stopniami swobody:
+$$CI_{1-\alpha} = \left[\bar{x} - t_{\alpha/2,\, df} \cdot SE;\quad \bar{x} + t_{\alpha/2,\, df} \cdot SE\right]$$
+*(w dużych próbach wartość krytyczna $t_{0{,}025,\, df}$ dąży do wartości $z = 1{,}96$).*
+
+### Częstościowa interpretacja poziomu ufności i „taniec przedziałów ufności”
+
+Co dokładnie oznacza sformułowanie **„95% przedział ufności”**?
+- **Interpretacja poprawna (częstościowa):** poziom ufności $95\%$ opisuje niezawodność samej **procedury estymacji w długiej serii badań**. Gdybyśmy wielokrotnie pobierali niezależne próby losowe o tej samej liczebności $n$ z tej samej populacji i dla każdej z nich konstruowali przedział według powyższego wzoru, to w długim okresie **około $95\%$ tak wyznaczonych przedziałów pokryłoby prawdziwą wartość parametru $\mu$**, natomiast około **$5\%$ ($1$ na $20$ prób) chybiłoby $\mu$** wyłącznie wskutek zmienności próbkowania.
+- **Częsty błąd interpretacyjny:** po obliczeniu konkretnego przedziału z jednej próby — np. $[47{,}2;\; 53{,}8]$ — **nie można** w statystyce częstościowej mówić, że „parametr $\mu$ z prawdopodobieństwem $95\%$ wpada do tego przedziału”, ponieważ stały parametr populacji $\mu$ się nie losuje (albo w tym konkretnym przedziale jest, albo go w nim nie ma; losowe są granice kolejnych przedziałów!).
+
+### Związek przedziału ufności z wartością $p$ („taniec wartości $p$”)
+
+Jak pokazał Geoff Cumming (2014) w koncepcji *„tańca przedziałów ufności i wartości $p$”*:
+1. Dwustronny $95\%$ przedział ufności dla średniej (lub różnicy średnich) **nie zawiera** wartości testowanej w hipotezie zerowej ($\mu_0$, względnie $0$ dla różnicy grup) **wtedy i tylko wtedy**, gdy dwustronny test $t$ daje wynik istotny statystycznie na poziomie $\alpha = 0{,}05$ ($p < 0{,}05$).
+2. W kolejnych próbach losowanych z tej samej populacji **wartość $p$ wykazuje ogromną niestabilność** (gdy $H_0$ jest prawdziwa, wartości $p$ mają rozkład jednostajny na odcinku $[0, 1]$ — każda wartość między $0{,}00$ a $1{,}00$ jest równie prawdopodobna!). Przedział ufności niesie znacznie bogatszą informację niż sama dychotomia „istotne / nieistotne”, ponieważ od razu ujawnia **precyzję pomiaru** (szerokość przedziału) oraz zakres wartości parametru zgodnych z zebranymi danymi.
+
+::: {.callout-tip #lab-callout-2-4}
+### Laboratorium interaktywne #2 i #4: Centralne twierdzenie graniczne i taniec przedziałów ufności
+Przetestuj te własności własnoręcznie: w **Laboratorium 2 (Centralne twierdzenie graniczne)** wybierz silnie prawoskośną lub dwumodalną populację i obserwuj, jak losowane średnie dla $n = 30$ formują symetryczny dzwon rozkładu normalnego. Następnie otwórz **Laboratorium 4 (Przedziały ufności)**, uruchom serię losowań i zobacz, dlaczego około $5\%$ przedziałów zabarwia się na czerwono (błąd I rodzaju przy prawdziwej $H_0$) oraz jak zwiększenie $n$ zwęża przedziały przy zachowaniu nominalnego pokrycia $95\%$.
+:::

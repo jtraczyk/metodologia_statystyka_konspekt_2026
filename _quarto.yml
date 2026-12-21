@@ -1,0 +1,41 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Metodologia badań psychologicznych i statystyka"
+  subtitle: "Kompendium dydaktyczne dla studentów psychologii"
+  author:
+    - name: "dr hab. Jakub Traczyk, prof. USWPS"
+      affiliations:
+        - name: "Uniwersytet SWPS, Centrum Badań nad Wspieraniem Podejmowania Decyzji (CRIDM)"
+  date: today
+  chapters:
+    - konspekt/index.qmd
+    - konspekt/01-nauka-a-wiedza-potoczna.qmd
+    - konspekt/02-teoria-model-i-hipotezy.qmd
+    - konspekt/03-operacjonalizacja-pomiar-i-proba.qmd
+    - konspekt/04-statystyka-opisowa-i-wizualizacja.qmd
+    - konspekt/05-rozklad-z-proby-ctg-i-przedzialy-ufnosci.qmd
+    - konspekt/06-modele-badawcze-eksperyment-a-korelacja.qmd
+    - konspekt/07-trafnosc-rzetelnosc-i-kontrola.qmd
+    - konspekt/08-porownywanie-grup-test-t.qmd
+    - konspekt/09-korelacja-i-wspolzmiennosc.qmd
+    - konspekt/10-regresja-liniowa-i-diagnostyka.qmd
+    - konspekt/11-wielkosc-efektu-moc-i-otwarta-nauka.qmd
+    - konspekt/12-zrodla-danych-i-etyka-badan.qmd
+
+lang: pl
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-location: left
+    toc-title: "W module"
+    number-sections: true
+  pdf:
+    documentclass: scrreprt
+    toc: true
+    number-sections: true
+    colorlinks: true

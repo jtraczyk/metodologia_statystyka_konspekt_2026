@@ -1,0 +1,61 @@
+# Dwa nurty psychologii naukowej: plany eksperymentalne, quasi-eksperymentalne i korelacyjne
+
+W klasycznym eseju metodologicznym Lee J. Cronbach (1957/2006) wskazał, że psychologia naukowa rozwijała się historycznie w dwóch odmiennych tradycjach badawczych: **eksperymentalnej** oraz **korelacyjnej** (różnic indywidualnych). Wybór między tymi strategiami — a także formami pośrednimi, takimi jak plany quasi-eksperymentalne — determinuje zakres uprawnionego wnioskowania przyczynowo-skutkowego.
+
+---
+
+## Model eksperymentalny i kryteria przyczynowości
+
+**Badanie eksperymentalne** (ang. *experimental study*) polega na świadomym, zaplanowanym i celowym ingerowaniu we właściwości co najmniej jednej zmiennej niezależnej (ZN), pomiarze zmiennej zależnej (ZZ) oraz ścisłej kontroli pozostałych czynników w celu zidentyfikowania przyczyn zmian zachowania.
+
+Aby móc zasadnie orzekać, że zmienna $X$ jest **przyczyną** zmian w zmiennej $Y$, plan badawczy musi spełniać łącznie trzy warunki (wywodzące się z logiki Johna Stuarta Milla):
+1. **Współzmienność:** zmianom poziomów $X$ towarzyszą systematyczne zmiany $Y$.
+2. **Następstwo czasowe (asymetryczność w czasie):** manipulacja zmienną $X$ musi poprzedzać pomiar skutku $Y$.
+3. **Eliminacja alternatywnych wyjaśnień (kanon jednej różnicy):** porównywane warunki badawcze muszą być równoważne pod każdym istotnym względem z wyjątkiem samego działania zmiennej niezależnej (*ceteris paribus*).
+
+Realizację tych warunków zapewnia **triada eksperymentalna**:
+- **Manipulacja eksperymentalna:** badacz aktywnie wytwarza co najmniej dwa poziomy zmiennej niezależnej (np. przydzielając uczestników do interwencji redukującej lęk przed matematyką vs warunku kontrolnego).
+- **Randomizacja (losowy przydział do warunków badawczych):** rozkłada wszelkie różnice indywidualne między uczestnikami (inteligencję, wiek, wyjściowy lęk, zmęczenie) losowo pomiędzy grupy, zrównując je w wartości oczekiwanej przed wprowadzeniem manipulacji.
+- **Kontrola zmiennych ubocznych:** standaryzacja procedury, instrukcji, aparatury i warunków sytuacyjnych.
+
+### Eksperymenty laboratoryjne a eksperymenty terenowe
+
+- **Eksperyment laboratoryjny (ang. *laboratory experiment*):** prowadzony w sztucznie wyizolowanym, ściśle kontrolowanym środowisku; maksymalizuje **trafność wewnętrzną** (pewność co do przyczyny efektu), często kosztem naturalności sytuacji.
+- **Eksperyment terenowy (ang. *field experiment*; por. Grzyb, 2017):** zachowuje manipulację zmienną niezależną i losowy przydział badanych, lecz przenosi badanie do ich naturalnego środowiska (np. na ulicę, do szkoły lub sklepu), zwiększając realizm życiowy (**trafność ekologiczną**), choć kosztem trudniejszej kontroli zakłóceń zewnętrznych.
+
+---
+
+## Model korelacyjny (obserwacyjny)
+
+W **badaniach korelacyjnych** (nieeksperymentalnych, obserwacyjnych; ang. *correlational / observational studies*) badacz nie ingeruje w poziom badanych zmiennych ani nie przydziela losowo osób do warunków, lecz mierzy naturalnie występujące zróżnicowanie cech (np. związek między nierównościami dochodowymi w 34 państwach mierzonymi współczynnikiem Giniego a siłą relacji PKB–satysfakcja z życia w badaniu Oishiego i Kesebir, 2015).
+
+Model korelacyjny jest niezastąpiony wszędzie tam, gdzie manipulacja byłaby **etycznie niedopuszczalna** (np. ekspozycja na traumę wojenną, uzależnienie od nikotyny, wirus polio przed i po wprowadzeniu szczepień) lub **fizycznie niemożliwa** (wiek, cechy temperamentu, płeć, status społeczno-ekonomiczny). Jego fundamentalnym ograniczeniem pozostaje jednak brak podstaw do prostego wnioskowania przyczynowego z uwagi na **problem dwukierunkowości** ($X \to Y$ czy $Y \to X$?) oraz **problem trzeciej zmiennej** (**zmiennej zakłócającej** $Z$).
+
+---
+
+## Porównanie dwóch nurtów psychologii (ujęcie Cronbacha)
+
+| Wymiar porównania | Nurt eksperymentalny | Nurt korelacyjny |
+| :--- | :--- | :--- |
+| **Główny cel poznawczy** | Wyjaśnianie mechanizmów przyczynowo-skutkowych (*Czy ZN wpływa na ZZ?*) | Opis struktury współzmienności i predykcja (*Jak predyktory wiążą się ze zmienną kryterialną?*) |
+| **Rola badacza** | Aktywna ingerencja (manipulacja ZN, randomizacja, ścisła kontrola sytuacji) | Pomiar zastanego zróżnicowania bez manipulacji |
+| **Status różnic indywidualnych** | Traktowane jako **wariancja błędu (szum)**, który należy zminimalizować, by odsłonić czysty efekt manipulacji | Traktowane jako **główne źródło informacji** i przedmiot zainteresowania badacza |
+| **Liczba analizowanych zmiennych** | Zazwyczaj niewielka liczba starannie wyizolowanych czynników | Częste wykorzystanie rozbudowanych modeli wielozmiennowych |
+| **Dominujący atut trafnościowy** | Wysoka **trafność wewnętrzna** | Często wyższa **trafność ekologiczna** i możliwość badania cech niemanipulowalnych |
+
+---
+
+## Badania quasi-eksperymentalne i plany grup naturalnych
+
+Między czystym eksperymentem z randomizacją a badaniem korelacyjnym mieszczą się plany pośrednie, często wymuszane realiami terenowymi lub klinicznymi:
+
+1. **Plan quasi-eksperymentalny (ang. *quasi-experimental design*):** występuje interwencja lub oddziaływanie przypominające manipulację, lecz **brakuje losowego przydziału uczestników do warunków badawczych** (randomizacji).
+   - *Przykłady:* porównanie nowej metody dydaktycznej wprowadzonej w klasie I A z tradycyjną metodą w klasie I B; ocena wypalenia zawodowego u pracowników, którzy dobrowolnie zapisali się na warsztat redukcji stresu, względem osób, które z niego nie skorzystały; badanie zdrowia psychicznego mieszkańców terenów dotkniętych powodzią.
+   - *Konsekwencja:* grupy mogą różnić się już przed interwencją (błąd selekcji), dlatego wnioskowanie wymaga szczególnie ostrożnej kontroli współzmiennych i pomiaru początkowego (pretestu).
+2. **Plan grup naturalnych (porównawczy *ex post facto*, ang. *natural groups design*):** brakuje zarówno randomizacji, jak i manipulacji — badacz porównuje zastane populacje wyodrębnione ze względu na trwałą cechę lub historię życia (np. porównanie aktywności mózgu u wieloletnich mnichów buddyjskich praktykujących medytację i u osób początkujących w badaniach Richarda Davidsona; palacze vs osoby niepalące). Choć statystycznie analizujemy takie dane podobnie jak eksperyment (np. testem $t$), metodologicznie mają one status **nieeksperymentalny (korelacyjny)** i nie dowodzą jednoznacznie kierunku przyczynowości.
+
+---
+
+## Konwergencja metodologiczna
+
+Wniosek płynący z analizy Cronbacha brzmi: żaden z tych dwóch nurtów w pojedynkę nie wystarcza. Współczesna psychologia integruje oba podejścia — zarówno w **badaniach dwuetapowych** (identyfikacja zjawiska w dużych danych obserwacyjnych, a następnie weryfikacja mechanizmu przyczynowego w laboratorium), jak i w **planach mieszanych (interakcyjnych osoba $\times$ sytuacja)**, sprawdzających, jak różnice indywidualne moderują reakcję ludzi na manipulację eksperymentalną.

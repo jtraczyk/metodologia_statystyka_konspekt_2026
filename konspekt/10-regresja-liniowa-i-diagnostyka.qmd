@@ -1,0 +1,78 @@
+# Model regresji liniowej: regresja prosta, wielokrotna, hierarchiczna i diagnostyka założeń
+
+O ile współczynnik korelacji traktuje obie zmienne symetrycznie, o tyle **analiza regresji liniowej** (ang. *linear regression analysis*) służy do modelowania i **predykcji** wartości zmiennej wyjaśnianej (kryterialnej, $Y$) na podstawie jednego lub wielu predyktorów ($X_1, X_2, \dots, X_k$).
+
+Zgodnie z ogólną formułą każdego modelu statystycznego (Field, 2009):
+$$\text{Wynik zaobserwowany}_i = (\text{Model}_i) + \text{błąd}_i$$
+dobry model upraszcza rzeczywistość, przechwytując systematyczną zmienność wyników przy jak najmniejszym błędzie resztowym.
+
+---
+
+## Regresja liniowa prosta i metoda najmniejszych kwadratów
+
+W **regresji liniowej prostej** (z jednym predyktorem $X$) model przyjmuje postać równania prostej:
+$$Y_i = (b_0 + b_1 X_i) + \varepsilon_i, \qquad \hat{Y}_i = b_0 + b_1 X_i$$
+
+- **$b_0$ (wyraz wolny / stała, ang. *intercept*):** punkt przecięcia linii regresji z osią $Y$; oznacza przewidywaną wartość $\hat{Y}$, gdy predyktor przyjmuje wartość $X = 0$.
+- **$b_1$ (niestandaryzowany współczynnik regresji / nachylenie, ang. *unstandardized slope*, oznaczany też jako $B$):** informuje, **o ile jednostek (w oryginalnej skali pomiarowej) zmieni się przewidywana wartość $\hat{Y}$, gdy predyktor $X$ wzrośnie o $1$ jednostkę**.
+- **$\beta$ (standaryzowany współczynnik regresji, ang. *standardized regression weight*, w niektórych pakietach jak Statistica oznaczany jako $b^*$):** współczynnik wyrażony w jednostkach odchylenia standardowego ($\beta_1 = b_1 \cdot \frac{s_X}{s_Y}$; w regresji z jednym predyktorem $\beta_1 = r$). Umożliwia porównywanie relatywnej siły predyktorów mierzonych na różnych skalach.
+- **$e_i = y_i - \hat{y}_i$ (reszta modelu, ang. *residual*):** pionowa odległość między rzeczywistym wynikiem osoby badanej ($y_i$) a wartością przewidywaną przez model ($\hat{y}_i$). Parametry $b_0$ i $b_1$ wyznacza się **metodą najmniejszych kwadratów (MNK, ang. *ordinary least squares*, OLS)**, minimalizującą sumę kwadratów reszt $\sum e_i^2$.
+
+### Ocena dopasowania modelu: dekompozycja sum kwadratów
+
+Całkowitą zmienność zmiennej wyjaśnianej wokół jej średniej (**$SS_T$** — całkowita suma kwadratów, $\sum(y_i - \bar{y})^2$) dzielimy na dwie addytywne części:
+$$SS_T = SS_M + SS_R$$
+gdzie **$SS_M$** to suma kwadratów wyjaśniona przez model ($\sum(\hat{y}_i - \bar{y})^2$), a **$SS_R$** to suma kwadratów reszt ($\sum(y_i - \hat{y}_i)^2$). Stosunek $R^2 = \frac{SS_M}{SS_T}$ określa odsetek wyjaśnionej wariancji, a statystyka $F = \frac{MS_M}{MS_R}$ weryfikuje, czy model jako całość przewiduje $Y$ istotnie lepiej niż sama średnia arytmetyczna.
+
+---
+
+## Regresja wielokrotna i metody wprowadzania predyktorów
+
+Zjawiska psychologiczne mają niemal zawsze uwarunkowania wieloczynnikowe (np. w badaniu Farsidesa i Woodfield, 2003 sukces akademicki studentów przewidywano jednocześnie z inteligencji werbalnej, przestrzennej, pięciu cech osobowości i liczby nieobecności, uzyskując $F(5, 418) = 6{,}43$; $p < 0{,}001$; $R^2 = 0{,}16$). W **regresji wielokrotnej** (ang. *multiple regression*) równanie rozszerzamy o kolejne predyktory (geometrycznie przechodząc od prostej 2D do płaszczyzny w 3D lub hiperpłaszczyzny):
+
+$$Y_i = (b_0 + b_1 X_{1i} + b_2 X_{2i} + \dots + b_k X_{ki}) + \varepsilon_i$$
+
+**Kluczowa zmiana w interpretacji:** w regresji wielokrotnej współczynnik $b_1$ określa oczekiwaną zmianę $\hat{Y}$ przy wzroście $X_1$ o jedną jednostkę **pod warunkiem utrzymania wszystkich pozostałych predyktorów w modelu na stałym poziomie** (statystyczna kontrola pozostałych zmiennych). Ponieważ dodanie każdego kolejnego predyktora choćby przez przypadek lekko podnosi surowe $R^2$, w raportach wielozmiennowych podajemy także **skorygowane $R^2$** (ang. *adjusted $R^2$*), które nakłada poprawkę na liczbę predyktorów $k$ względem wielkości próby $N$.
+
+::: {.callout-note}
+### Przykład obliczeniowy z wykładu: Percepcja ryzyka Covid-19 a intencje profilaktyczne
+W zbiorze [`dane/covid-ryzyko-intencje.csv`](../dane/covid-ryzyko-intencje.csv) ($N = 245$) przewidujemy poziom intencji zachowań profilaktycznych ($Y$, skala 1–7):
+
+1. **Model 1 — regresja prosta ($X_1$ = Ocena ryzyka):**
+   $$b_0 = 4{,}24 \;(SE = 0{,}25;\; t = 16{,}94;\; p < 0{,}001), \qquad b_1 = 0{,}45 \;(SE = 0{,}07;\; \beta = 0{,}40;\; t = 6{,}81;\; p < 0{,}001)$$
+   *Predykcja:* dla osoby oceniającej ryzyko na $X_1 = 3$ przewidywany poziom intencji wynosi $\hat{Y} = 4{,}24 + 0{,}45 \cdot 3 = \mathbf{5{,}59}$.
+
+2. **Model 2 — regresja wielokrotna ($X_1$ = Ocena ryzyka, $X_2$ = Obawy przed restrykcjami):**
+   - Stała: $b_0 = 4{,}76 \;(SE = 0{,}27;\; t = 17{,}55;\; p < 0{,}001)$
+   - Ocena ryzyka: $b_1 = 0{,}49 \;(SE = 0{,}07;\; \beta = 0{,}42;\; t = 7{,}50;\; p < 0{,}001)$
+   - Obawy przed restrykcjami: $b_2 = -0{,}16 \;(SE = 0{,}04;\; \beta = -0{,}24;\; t = -4{,}25;\; p < 0{,}001)$
+
+   *Predykcja wielozmiennowa:* dla osoby oceniającej ryzyko na $X_1 = 3$ oraz obawy przed restrykcjami na $X_2 = 7$ przewidywany wynik wynosi:
+   $$\hat{Y} = 4{,}76 + 0{,}49 \cdot 3 + (-0{,}16) \cdot 7 = 4{,}76 + 1{,}47 - 1{,}12 = \mathbf{5{,}11}$$
+:::
+
+### Strategie wprowadzania predyktorów do modelu
+
+1. **Metoda jednoczesnego wprowadzania (ang. *enter* / *forced entry*):** wszystkie zaplanowane teoretycznie predyktory wprowadzane są do równania w jednym bloku i oceniane równocześnie.
+2. **Regresja hierarchiczna (blokowa, ang. *hierarchical regression*):** **badacz sam decyduje o kolejności bloków na podstawie teorii!** W Bloku 1 wprowadzamy np. zmienne kontrolne (wiek, wykształcenie) lub znane z literatury predyktory, a w Bloku 2 dokładamy nowy badany konstrukt, sprawdzając, czy **przyrost wyjaśnionej wariancji ($\Delta R^2$, testowany statystyką $\Delta F$)** jest istotny statystycznie. Przy dodaniu pojedynczego predyktora zachodzi ścisła równość $\Delta R^2 = sr^2$ (kwadrat korelacji semicząstkowej).
+3. **Metody krokowe (automatyczne, ang. *stepwise / forward / backward*):** komputer sam dobiera zmienne na podstawie czysto matematycznych kryteriów wartości $p$ lub $F$ w danej próbie. W badaniach testujących teorie psychologiczne **odradza się ich stosowanie**, ponieważ silnie kapitalizują losowy szum próby, zawyżają błąd I rodzaju i utrudniają replikację modelu.
+
+---
+
+## Diagnostyka modelu regresji i postępowanie przy naruszeniu założeń
+
+Zanim zinterpretujemy współczynniki $b$, błędy standardowe $SE$ i wartości $p$, musimy zweryfikować założenia diagnostyczne modelu:
+
+| Założenie modelu regresji | Narzędzie diagnostyczne | Skutki naruszenia i zalecane działania naprawcze |
+| :--- | :--- | :--- |
+| **1. Liniowość zależności** | Wykres reszt ($e_i$) względem wartości przewidywanych ($\hat{y}_i$) z krzywą wygładzaną LOESS; test RESET Ramseya. | Systematyczne wygięcie chmury reszt w kształt litery „U” oznacza błędną specyfikację — należy uwzględnić składniki nieliniowe (wielomianowe, np. $X^2$) lub transformację zmiennych. |
+| **2. Normalność rozkładu reszt** | Histogram i **wykres kwantylowy Q–Q reszt**; test Shapira-Wilka dla $e_i$. *(Założenie dotyczy reszt, nie surowych predyktorów!)* | W małych próbach skośność reszt zniekształca przedziały ufności i testy $t/F$ — można zastosować transformację zmiennej zależnej (np. logarytmizację dla czasów reakcji) lub przedziały ufności metodą **bootstrap**. |
+| **3. Homoskedastyczność** *(stałość wariancji reszt)* | Wykres reszt lub $\sqrt{|z_{e,i}|}$ względem $\hat{y}_i$; test Breuscha-Pagana. | Rozszerzanie się rozrzutu reszt na kształt „lejka” (**heteroskedastyczność**) zafałszowuje błędy standardowe $SE(b)$ i wartości $p$ — stosujemy odporne estymatory błędów standardowych (np. poprawkę HC3), transformację zmiennych lub ostrożną generalizację. |
+| **4. Brak silnej współliniowości predyktorów** | **Czynnik rozdęcia wariancji ($VIF = \frac{1}{1 - R_k^2}$)** oraz tolerancja ($1 - R_k^2$). Niepokojący próg: $VIF \ge 5$ (krytyczny $\ge 10$, tolerancja $< 0{,}20$). | Silna korelacja między predyktorami rozdyma błędy standardowe $SE(b)$, przez co poszczególne predyktory tracą istotność mimo wysokiego $R^2$ modelu — należy usunąć redundantny predyktor, połączyć skorelowane wskaźniki w jeden indeks kompozytowy lub zastosować regresję grzbietową (przy interakcjach: centrowanie zmiennych). |
+| **5. Brak obserwacji wpływowych** | Rozróżniamy **wartość odstającą** (duża reszta standaryzowana $|z_e| > 3$), **dźwignię ($h_i$)** (skrajny układ predyktorów) oraz **obserwację wpływową** mierzoną **odległością Cooka ($D_i$)** (próg ostrzegawczy $D_i > 0{,}5$, krytyczny $D_i > 1{,}0$, przesiewowy $4/(N - k - 1)$). | Pojedyncza obserwacja o dużej odległości Cooka potrafi przechylić całą płaszczyznę regresji — należy zweryfikować, czy nie wynika z błędu zapisu danych, przeprowadzić analizę wrażliwości (z punktem i bez niego) lub użyć regresji odpornej (ang. *robust regression*) — **nigdy nie usuwamy niewygodnych punktów po cichu!** |
+| **6. Niezależność błędów i odpowiednia skala $Y$** | Analiza struktury planu badawczego (np. uczniowie zagnieżdżeni w klasach; zmienna dychotomiczna $0/1$). | Dla obserwacji skupionych lub powtarzanych stosujemy **modele mieszane (wielopoziomowe)**; dla dychotomicznej zmiennej wyjaśnianej — **regresję logistyczną**; dbamy też o wystarczającą liczebność próby względem liczby predyktorów. |
+
+::: {.callout-tip #lab-callout-7}
+### Laboratorium interaktywne #7: Regresja liniowa prosta (2D) i wielokrotna (3D), tabela APA 7 oraz diagnostyka
+Otwórz **Laboratorium 7 (Regresja liniowa)** w portalu kursu. Obracaj interaktywną płaszczyznę MNK w przestrzeni 3D, sprawdź, jak wzrost korelacji między predyktorami ($r_{X_1, X_2}$) podnosi $VIF$ i destabilizuje nachylenie płaszczyzny, prześledź animację układania się reszt w rozkład normalny, dodaj własną obserwację wpływową o wysokiej odległości Cooka ($D_i$) oraz wygeneruj gotową tabelę wyników w standardzie APA 7!
+:::

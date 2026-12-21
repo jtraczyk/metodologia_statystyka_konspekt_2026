@@ -1,0 +1,99 @@
+# Statystyka opisowa, rozkłady zmiennych i wizualizacja danych
+
+**Statystyka opisowa** (ang. *descriptive statistics*) stanowi pierwszy, obowiązkowy etap każdej ilościowej analizy danych. Jej zadaniem jest syntetyczne podsumowanie informacji zawartej w surowym zbiorze obserwacji (ang. *raw data*) za pomocą miar liczbowych i wykresów charakteryzujących badaną **próbę**. W odróżnieniu od statystyki indukcyjnej (wnioskowania), statystyka opisowa nie orzeka jeszcze o niepewności uogólnienia na populację, lecz pozwala zrozumieć położenie, zróżnicowanie i kształt badanego rozkładu oraz wychwycić błędy w danych.
+
+---
+
+## Miary tendencji centralnej (położenia)
+
+Miary tendencji centralnej (ang. *measures of central tendency*) wskazują jedną wartość reprezentującą „typowy” wynik w badanej grupie. Ich dobór zależy bezpośrednio od skali pomiarowej oraz symetrii rozkładu:
+
+1. **Dominanta ($Mo$, inaczej moda, ang. *mode*):** wartość występująca w zbiorze danych z największą częstością.
+   - *Zastosowanie:* **jedyna** miara tendencji centralnej uprawniona dla zmiennych na **skali nominalnej** (można ją wyznaczać także na wszystkich wyższych skalach).
+   - *Wielomodalność:* rozkład może mieć jeden wyraźny szczyt (**rozkład jednomodalny / unimodalny**) lub dwa odrębne wierzchołki (**rozkład dwumodalny / bimodalny**, ang. *bimodal distribution*), co często sygnalizuje obecność dwóch odmiennych podpopulacji w badanej próbie (np. łączenie w jednym zbiorze osób początkujących i ekspertów).
+2. **Mediana ($Me$, ang. *median*):** wartość środkowa (50. **centyl**, inaczej 50. percentyl, $Q_2$), powyżej i poniżej której znajduje się dokładnie po $50\%$ uporządkowanych obserwacji.
+   - *Właściwości:* miara pozycyjna, **odporna** (ang. *robust*) na **wartości odstające** (ang. *outliers*). Pojedynczy skrajny pomiar nie zmienia położenia środkowej obserwacji.
+   - *Zastosowanie:* zmienne na **skali porządkowej** oraz zmienne ilościowe o rozkładzie silnie asymetrycznym (skośnym), takie jak dochody czy czasy reakcji.
+3. **Średnia arytmetyczna ($M$ lub $\bar{x}$ w próbie, $\mu$ w populacji; ang. *arithmetic mean*):** suma wszystkich wartości podzielona przez liczebność próby ($N$):
+   $$M = \frac{1}{N}\sum_{i=1}^{N} x_i$$
+   - *Zastosowanie:* zmienne ilościowe (**skala interwałowa i ilorazowa**) o rozkładzie zbliżonym do symetrycznego.
+   - *Ograniczenie:* wysoka wrażliwość na wartości odstające. W badaniu czasu reakcji pojedyncza osoba, która zamyśliła się na $5000\text{ ms}$ przy typowym wyniku grupy rzędu $400\text{ ms}$, sztucznie zawyży średnią arytmetyczną.
+
+| Poziom pomiaru zmiennej | Dominanta ($Mo$) | Mediana ($Me$) | Średnia arytmetyczna ($M$) |
+| :--- | :---: | :---: | :---: |
+| **Skala nominalna** | ✔ | — | — |
+| **Skala porządkowa** | ✔ | ✔ | — |
+| **Skala ilościowa (interwałowa / ilorazowa)** | ✔ | ✔ | ✔ |
+
+---
+
+## Miary dyspersji (zróżnicowania, rozproszenia)
+
+Dwie grupy mogą charakteryzować się identyczną średnią ($M = 50$), a jednocześnie skrajnie odmienną strukturą wewnętrzną (jednorodną wobec silnie zróżnicowanej). Stopień rozrzutu wyników opisują **miary dyspersji** (ang. *measures of dispersion*):
+
+1. **Rozstęp międzykwartylowy ($IQR$, ang. *interquartile range*):** różnica między kwartylem trzecim ($Q_3$, 75. centyl) a kwartylem pierwszym ($Q_1$, 25. centyl):
+   $$IQR = Q_3 - Q_1$$
+   Wyznacza rozpiętość środkowych $50\%$ wyników w próbie. Jako miara odporna na wartości odstające powinien być zawsze raportowany w parze z medianą ($Me$). *(Uwaga terminologiczna: nie należy mylić rozstępu międzykwartylowego $IQR$ z klasycznym odchyleniem ćwiartkowym $Q = \frac{Q_3 - Q_1}{2}$, równym połowie $IQR$).*
+2. **Wariancja ($s^2$ w próbie, $\sigma^2$ w populacji; ang. *variance*):** średnia kwadratów odchyleń poszczególnych obserwacji od średniej (w próbie dzielona przez $N - 1$, czyli z poprawką Bessela zapewniającą nieobciążoność estymatora):
+   $$s^2 = \frac{\sum_{i=1}^{N}(x_i - M)^2}{N - 1}$$
+   Wyrażona jest w kwadratach jednostki pomiarowej (np. $\text{punkty}^2$, $\text{sekundy}^2$), przez co trudno ją interpretować bezpośrednio w opisie klinicznym.
+3. **Odchylenie standardowe ($SD$ lub $s$ w próbie, $\sigma$ w populacji; ang. *standard deviation*):** pierwiastek kwadratowy z wariancji ($SD = \sqrt{s^2}$). Wyrażone jest w **tych samych jednostkach** co badana zmienna i informuje, o ile przeciętnie wyniki badanych osób odchylają się od średniej grupowej. Niskie $SD$ oznacza grupę homogeniczną, wysokie — heterogeniczną.
+4. **Współczynnik zmienności ($CV$, ang. *coefficient of variation*):** względna, niemianowana miara zróżnicowania dla zmiennych na **skali ilorazowej** (o dodatniej średniej):
+   $$CV = \frac{SD}{M} \times 100\%$$
+   Pozwala porównywać rozproszenie cech mierzonych w różnych jednostkach (np. centymetrach i złotych) lub przy różnych rzędach wielkości średnich. Orientacyjnie przyjmuje się, że $CV < 20\%$ oznacza małe zróżnicowanie, $20\%\text{–}45\%$ umiarkowane, a $CV > 45\%$ duże zróżnicowanie próby.
+
+::: {.callout-tip}
+### Intuicja matematyczna: Dlaczego w modelach statystycznych używamy wariancji, skoro odchylenie standardowe jest czytelniejsze?
+Skoro w raportach APA podajemy niemal zawsze $SD$ (bo wraca ono do naturalnych jednostek skali), po co w ogóle posługujemy się wariancją? Wynika to z dwóch fundamentalnych własności matematycznych:
+
+1. **Addytywność dla zmiennych niezależnych:** wariancje niezależnych składników można bezpośrednio sumować:
+   $$\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y)$$
+   Odchyleń standardowych **nie wolno** w ten sposób dodawać ($SD_{X+Y} \neq SD_X + SD_Y$). Dzięki addytywności w analizie wariancji (ANOVA) oraz regresji liniowej możemy rozłożyć całkowitą zmienność wyników na **wariancję wyjaśnioną przez czynnik / model** oraz **wariancję błędu losowego**.
+2. **Gładkość funkcji kwadratowej (brak pierwiastka):** funkcja kwadratowa jest łatwo różniczkowalna w każdym punkcie, co pozwala analitycznie wyprowadzać estymatory w metodzie najmniejszych kwadratów (MNK).
+
+*Skrót myślowy:* **wariancja** jest naturalnym językiem równań i algorytmów statystycznych, a **odchylenie standardowe** — językiem komunikacji wyników człowiekowi.
+:::
+
+---
+
+## Kształt rozkładu: rozkład normalny, skośność i kurtoza
+
+### Rozkład normalny (krzywa Gaussa) i standaryzacja $z$
+
+**Rozkład normalny** (ang. *normal distribution*) to symetryczny, jednomodalny rozkład ciągły o kształcie dzwonu, w pełni określony przez dwa parametry: średnią ($\mu$ — położenie środka) i odchylenie standardowe ($\sigma$ — szerokość dzwonu). W rozkładzie normalnym wszystkie trzy miary tendencji centralnej pokrywają się w jednym punkcie ($M = Me = Mo$), a udział obserwacji opisuje **reguła trzech sigm (68–95–99,7)**:
+- w przedziale $\mu \pm 1\sigma$ mieści się około **$68{,}3\%$** obserwacji,
+- w przedziale $\mu \pm 2\sigma$ mieści się około **$95{,}4\%$** obserwacji (dokładnie $95\%$ leży w granicach $\mu \pm 1{,}96\sigma$),
+- w przedziale $\mu \pm 3\sigma$ mieści się około **$99{,}7\%$** obserwacji.
+
+Przekształcenie surowego wyniku $X$ na **wynik standaryzowany $z$** (ang. *z-score*):
+$$z = \frac{X - \mu}{\sigma}$$
+informuje, o ile odchyleń standardowych dany wynik leży powyżej ($z > 0$) lub poniżej ($z < 0$) średniej, sprowadzając dowolny rozkład normalny do **standardowego rozkładu normalnego** $\mathcal{N}(0, 1)$.
+
+*Przykład diagnostyczny:* Jan uzyskał wynik $X = 129$ w teście inteligencji o rozkładzie zbliżonym do normalnego ($\mu = 100$, $\sigma = 15$). Jego wynik standaryzowany wynosi $z = \frac{129 - 100}{15} = +1{,}93$. Odczytując pole prawego ogona rozkładu $\mathcal{N}(0, 1)$ powyżej $z = 1{,}93$, ustalamy, że prawdopodobieństwo wylosowania osoby z wynikiem wyższym od Jana wynosi zaledwie $p \approx 0{,}027$ ($2{,}7\%$; Jan plasuje się na 97. centylu).
+
+### Skośność i kurtoza
+
+- **Skośność ($\gamma_1$ w populacji, $g_1$ w próbie; ang. *skewness*):** miara asymetrii rozkładu.
+  - **Skośność zerowa ($\gamma_1 = 0$):** rozkład symetryczny ($Mo = Me = M$).
+  - **Skośność dodatnia / prawostronna ($\gamma_1 > 0$, rozkład prawoskośny):** długi prawy ogon wysokich wyników „ciągnie” średnią w górę, układając miary w porządku **$Mo < Me < M$** (np. czasy reakcji, dochody).
+  - **Skośność ujemna / lewostronna ($\gamma_1 < 0$, rozkład lewoskośny):** długi lewy ogon niskich wyników obniża średnią, dając układ **$M < Me < Mo$** (np. wyniki bardzo łatwego testu z efektem sufitowym).
+- **Kurtoza nadwyżkowa ($\gamma_2$ w populacji, $g_2$ w próbie; ang. *excess kurtosis*):** miara koncentracji obserwacji wokół centrum oraz **grubości (ciężkości) ogonów rozkładu** — a więc skłonności do generowania wartości odstających — odniesiona do rozkładu normalnego ($\gamma_2 = 0$, **rozkład mezokurtyczny**).
+  - **Rozkład leptokurtyczny ($\gamma_2 > 0$):** smukły, wysoki wierzchołek i **grube ogony** (częstsze wartości skrajne niż w rozkładzie Gaussa).
+  - **Rozkład platykurtyczny ($\gamma_2 < 0$):** spłaszczony grzbiet i lekkie, cienkie ogony.
+  - *Ważna uwaga:* dwa rozkłady mogą mieć **identyczną wariancję**, lecz zupełnie różną kurtozę!
+
+---
+
+## Techniki wizualizacji danych ilościowych
+
+Przed przystąpieniem do jakiegokolwiek testu statystycznego dane należy zawsze zwizualizować:
+
+- **Histogram:** prezentuje empiryczny rozkład częstości (lub gęstości prawdopodobieństwa) w kolejnych przedziałach klasowych.
+- **Wykres skrzynkowy (ang. *box plot*):** wizualizuje pięć liczb podsumowujących Tukeya: medianę ($Q_2$), skrzynkę rozstępu międzykwartylowego ($[Q_1, Q_3]$) oraz **wąsy Tukeya** sięgające do najdalszych obserwacji mieszczących się w granicach $[Q_1 - 1{,}5 \cdot IQR,\; Q_3 + 1{,}5 \cdot IQR]$. Punkty leżące poza tym zakresem są oznaczane indywidualnie jako **wartości odstające**.
+- **Wykres wiolinowy (ang. *violin plot*) i punkty z losowym rozproszeniem (ang. *jitter*):** sam wykres skrzynkowy ukrywa liczebność próby oraz wielomodalność (rozkład dwumodalny i jednostajny mogą mieć identyczną skrzynkę!). Zestawienie skrzynki z jądrowym estymatorem gęstości (wykres wiolinowy) oraz chmurą surowych punktów (tzw. wykres chmurowo-deszczowy, ang. *raincloud plot*) stanowi współczesny standard wizualizacji w czasopismach psychologicznych.
+- **Wykres kwantylowy (Q–Q, ang. *quantile-quantile plot*):** zestawia uporządkowane kwantyle empiryczne z próby z teoretycznymi kwantylami rozkładu normalnego. Gdy dane pochodzą z rozkładu normalnego, punkty układają się wzdłuż przekątnej $y = x$; skośność wygina punkty w łuk (kształt litery „U”), a kurtoza odbiegająca od zera tworzy kształt litery „S”.
+
+::: {.callout-tip #lab-callout-1-3}
+### Laboratorium interaktywne #1 i #3: Eksploruj wykresy skrzynkowe, wiolinowe, rozkłady i wykres Q–Q
+W portalu kursu otwórz **Laboratorium 1 (Statystyki opisowe i wykres skrzynkowy)**, aby nałożyć na siebie warstwę skrzynki, wykresu wiolinowego oraz punktów z losowym rozproszeniem i przekonać się, jak wykres skrzynkowy maskuje dwumodalność. Następnie przejdź do **Laboratorium 3 (Rozkłady zmiennych)**, aby zbadać regułę $3\sigma$, standaryzację $z$, relację $Mo\text{–}Me\text{–}M$ przy zmianie skośności oraz kształt **wykresu kwantylowego Q–Q**.
+:::
