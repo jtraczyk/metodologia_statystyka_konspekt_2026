@@ -72,9 +72,15 @@ export const CourseHomeView: React.FC<CourseHomeViewProps> = ({
         </p>
 
         <p className="mt-5 text-[15px] sm:text-base text-[#253640] leading-relaxed max-w-3xl">
-          Kompendium i pracownia symulacyjna do kursu uniwersyteckiego. Materiały prowadzą krok po
-          kroku przez cały proces badawczy w psychologii — od postawienia falsyfikowalnej hipotezy i
-          doboru próby po analizę statystyczną oraz rzetelne raportowanie wyników.
+          Materiały dodatkowo i pracownia symulacyjna do kursu Podstawy metodologii i statystyki, prowadzonego na Uniwersytecie SWPS (Wydział Psychologii we Wrocławiu ).
+          <br />
+          <span className="inline-block my-2 rounded-md border border-[#d99b42] bg-[#fff3db] px-3 py-1 text-sm font-bold text-[#7a3e00]">
+            Wersja robocza
+          </span>
+          <br />
+          Materiały prowadzą krok po kroku przez cały proces badawczy w psychologii — od postawienia
+          falsyfikowalnej hipotezy i doboru próby po analizę statystyczną oraz rzetelne raportowanie
+          wyników.
         </p>
 
         {/* Czego się nauczysz — 3 filary */}
