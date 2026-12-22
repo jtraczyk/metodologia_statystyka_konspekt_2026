@@ -150,7 +150,7 @@ export const COURSE_DATASETS: CourseDataset[] = [
   },
   {
     "file": "lek-matematyczny-amas.csv",
-    "title": "Lęk matematyczny (AMAS), warsztat redukcji lęku a wynik kolokwium ze statystyki",
+    "title": "Lęk przed matematyką (AMAS), warsztat redukcji lęku a wynik kolokwium ze statystyki",
     "relatedModules": [
       {
         "slug": "03-operacjonalizacja-pomiar-i-proba",
@@ -185,7 +185,7 @@ export const COURSE_DATASETS: CourseDataset[] = [
       },
       {
         "name": "lek_amas",
-        "desc": "Wynik w Skróconej Skali Lęku Matematycznego AMAS (9–45)",
+        "desc": "Wynik w Skróconej Skali Lęku przed Matematyką AMAS (9–45)",
         "scale": "Quasi-interwałowa"
       },
       {

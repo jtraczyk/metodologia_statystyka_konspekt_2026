@@ -278,6 +278,9 @@ function resolveLinkHtml(labelHtml, rawHref) {
 }
 
 function renderInline(raw) {
+  // 0. Unwrap LaTeX math mistakenly wrapped in code backticks (e.g. `$r(N - 2)$`)
+  raw = raw.replace(/`(\$\$[\s\S]+?\$\$|\$[^`\n]+\$)`/g, '$1');
+
   const placeholders = [];
   const stash = (html) => {
     const token = `\x00PH${placeholders.length}\x00`;
@@ -954,7 +957,7 @@ function syncPublicDatasets() {
     },
     {
       file: 'lek-matematyczny-amas.csv',
-      title: 'Lęk matematyczny (AMAS), warsztat redukcji lęku a wynik kolokwium ze statystyki',
+      title: 'Lęk przed matematyką (AMAS), warsztat redukcji lęku a wynik kolokwium ze statystyki',
       relatedModules: [
         { slug: '03-operacjonalizacja-pomiar-i-proba', label: 'Moduł 03' },
         { slug: '04-statystyka-opisowa-i-wizualizacja', label: 'Moduł 04' },
@@ -967,7 +970,7 @@ function syncPublicDatasets() {
         { name: 'id', desc: 'Identyfikator osoby badanej (1–100)', scale: 'Nominalna' },
         { name: 'warunek_eksperymentalny', desc: 'interwencja_redukcji_leku (n=50) vs grupa_kontrolna (n=50)', scale: 'Nominalna' },
         { name: 'rok_studiow', desc: 'Rok studiów psychologicznych (1, 2, 3)', scale: 'Porządkowa' },
-        { name: 'lek_amas', desc: 'Wynik w Skróconej Skali Lęku Matematycznego AMAS (9–45)', scale: 'Quasi-interwałowa' },
+        { name: 'lek_amas', desc: 'Wynik w Skróconej Skali Lęku przed Matematyką AMAS (9–45)', scale: 'Quasi-interwałowa' },
         { name: 'czas_nauki_tygodniowo_h', desc: 'Tygodniowy czas nauki własnej (godziny)', scale: 'Ilorazowa' },
         { name: 'samoocena_ses', desc: 'Skala Samooceny Rosenberga SES (10–40)', scale: 'Quasi-interwałowa' },
         { name: 'satysfakcja_swls', desc: 'Skala Satysfakcji z Życia SWLS (5–35)', scale: 'Quasi-interwałowa' },

@@ -20,12 +20,28 @@ interface TutorialVisualStageProps {
  */
 function bellPath(cx: number, sd: number, peakY: number, baseY: number, skew = 0): string {
   const pts: string[] = [];
+  let maxVal = 1.0;
+  if (skew !== 0) {
+    maxVal = 0.0;
+    for (let xi = 20; xi <= 300; xi += 2) {
+      const z = (xi - cx) / sd;
+      const cdf = 1.0 / (1.0 + Math.exp(-1.702 * skew * z));
+      const v = Math.exp(-0.5 * z * z) * 2.0 * cdf;
+      if (v > maxVal) maxVal = v;
+    }
+    if (maxVal === 0) maxVal = 1.0;
+  }
+
   for (let x = 20; x <= 300; x += 4) {
     const z = (x - cx) / sd;
-    const adjZ = skew !== 0 ? z - skew * 0.18 * (z * z - 1) : z;
-    const density = Math.exp(-0.5 * adjZ * adjZ);
-    const asym = skew !== 0 ? 1 + 0.35 * Math.tanh(skew * z * 0.7) : 1;
-    const y = baseY - Math.max(0, Math.min(1.15, density * asym)) * (baseY - peakY);
+    let normV: number;
+    if (skew !== 0) {
+      const cdf = 1.0 / (1.0 + Math.exp(-1.702 * skew * z));
+      normV = (Math.exp(-0.5 * z * z) * 2.0 * cdf) / maxVal;
+    } else {
+      normV = Math.exp(-0.5 * z * z);
+    }
+    const y = baseY - Math.max(0.0, Math.min(1.0, normV)) * (baseY - peakY);
     pts.push(`${x === 20 ? 'M' : 'L'}${x.toFixed(1)},${y.toFixed(1)}`);
   }
   return pts.join(' ');
@@ -274,14 +290,14 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
       case 'clt-medium-n10':
       case 'clt-bimodal-magic': {
         const isBimodal = kind === 'clt-bimodal-magic';
-        const isSkewed = kind === 'clt-medium-n10';
+        const isSkewed = kind === 'clt-skewed-pop';
         const isWide = kind === 'clt-small-n2';
         const bottomSd = isWide ? 34 : kind === 'clt-skewed-pop' ? 22 : 13;
         return (
           <g>
             {/* Top population */}
             <text x="26" y="22" fill="#94a3b8" fontSize="9.5" fontWeight="700">
-              Populacja (σ = 10)
+              {isSkewed ? 'Populacja: Rozkład skośny (σ = 10)' : 'Populacja (σ = 10)'}
             </text>
             {isBimodal ? (
               <path
@@ -292,7 +308,7 @@ export const TutorialVisualStage: React.FC<TutorialVisualStageProps> = ({
               />
             ) : (
               <path
-                d={bellPath(isSkewed ? 110 : 160, 42, 28, 78, isSkewed ? 1.5 : 0)}
+                d={bellPath(isSkewed ? 95 : 160, isSkewed ? 36 : 42, 28, 78, isSkewed ? 2.5 : 0)}
                 fill="rgba(56,189,248,0.22)"
                 stroke="#38bdf8"
                 strokeWidth="2"

@@ -83,7 +83,7 @@ Jak pisał Popper, nauka nie spoczywa na litej skale, lecz wznosi się na palach
   - *Bezkierunkowa:* przewiduje sam fakt wystąpienia związku lub różnicy bez przesądzania kierunku (np. *„Istnieje związek między samooceną a satysfakcją z życia”* — testowana **testem dwustronnym**).
 - **Hipoteza na poziomie teoretycznym a hipoteza operacyjna:**
   - *Poziom teoretyczny:* *„Im wyższy lęk przed matematyką, tym niższa efektywność uczenia się statystyki”*.
-  - *Poziom operacyjny:* *„Im wyższy wynik w Skróconej Skali Lęku Matematycznego (AMAS), tym niższy wynik punktowy w końcowym teście ze statystyki”*.
+  - *Poziom operacyjny:* *„Im wyższy wynik w Skróconej Skali Lęku przed Matematyką (AMAS), tym niższy wynik punktowy w końcowym teście ze statystyki”*.
 
 ### Najczęstsze błędy przy formułowaniu hipotez
 

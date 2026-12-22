@@ -66,10 +66,10 @@ export const PRESET_SCENARIOS: PresetScenario[] = [
   },
   {
     id: 'skewed-n30',
-    title: '5. Populacja skośna (asymetryczna) -> normalny rozkład średnich',
+    title: '5. Rozkład skośny (asymetryczny) -> normalny rozkład średnich',
     subtitle: 'n = 30 z rozkładu z silnym ogonem (np. zarobki, czas reakcji)',
     description:
-      'Populacja wyjściowa jest silnie asymetryczna z długim prawym ogonem. Mimo to średnie z prób n = 30 układają się w symetryczny dzwon Gaussa! To sedno twierdzenia granicznego.',
+      'Rozkład cechy w populacji jest silnie asymetryczny z długim prawym ogonem. Mimo to średnie z prób n = 30 układają się w symetryczny dzwon Gaussa! To sedno twierdzenia granicznego.',
     sampleN: 30,
     populationType: 'skewed',
     populationMean: 50,
@@ -88,10 +88,10 @@ export const PRESET_SCENARIOS: PresetScenario[] = [
   },
   {
     id: 'bimodal-n30',
-    title: '7. Populacja dwumodalna (bimodalna) -> jeden dzwon średnich',
-    subtitle: 'n = 30 z populacji o dwóch oddzielnych szczytach',
+    title: '7. Rozkład dwumodalny (bimodalny) -> jeden dzwon średnich',
+    subtitle: 'n = 30 z rozkładu o dwóch oddzielnych szczytach',
     description:
-      'Populacja składa się z dwóch odrębnych skupisk, w środku prawie nie ma obserwacji! Mimo to średnie z prób koncentrują się właśnie pośrodku, tworząc pojedynczy unimodalny rozkład normalny.',
+      'Rozkład cechy składa się z dwóch odrębnych skupisk, w środku prawie nie ma obserwacji! Mimo to średnie z prób koncentrują się właśnie pośrodku, tworząc pojedynczy unimodalny rozkład normalny.',
     sampleN: 30,
     populationType: 'bimodal',
     populationMean: 50,

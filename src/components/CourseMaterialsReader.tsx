@@ -711,7 +711,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                     </p>
                     {[
                       { file: 'interwencja-wyobrazeniowa-fit.csv', label: '1. Trening wyobrażeń FIT (N = 120)' },
-                      { file: 'lek-matematyczny-amas.csv', label: '2. Lęk matematyczny AMAS (N = 100)' },
+                      { file: 'lek-matematyczny-amas.csv', label: '2. Lęk przed matematyką AMAS (N = 100)' },
                       { file: 'sen-stres-koncentracja.csv', label: '3. Sen, stres i koncentracja (N = 150)' },
                       { file: 'covid-ryzyko-intencje.csv', label: '4. Ryzyko i intencje Covid-19 (N = 245)' },
                     ].map((d) => (
@@ -991,7 +991,7 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
                     <div className="mt-8 p-4 rounded-2xl bg-[#f4f6f7] border border-[#dfe5e8] flex flex-wrap items-center justify-between gap-3">
                       <div className="text-xs text-[#344b57]">
                         <span className="font-bold">Śledzenie postępu nauki:</span> oznacz moduł
-                        jako ukończony po zapoznaniu się z treścią i pytaniami samokontrolnymi.
+                        jako ukończony po zapoznaniu się z treścią i pytaniami dotyczącymi zagadnień z modułu (Quiz).
                       </div>
                       <button
                         type="button"

@@ -34,11 +34,15 @@ export const RichTutorialText: React.FC<{ text: string }> = ({ text }) => {
   return (
     <>
       {lines.map((line, lineIdx) => {
-        const mathTokens = line.split(/(\$[^$]+\$)/g);
+        // Split by $$...$$ (display) or $...$ (inline)
+        const mathTokens = line.split(/(\$\$[^\$]+\$\$|\$[^$\n]+\$)/g);
         return (
           <React.Fragment key={lineIdx}>
             {lineIdx > 0 && <br />}
             {mathTokens.map((tok, idx) => {
+              if (tok.startsWith('$$') && tok.endsWith('$$') && tok.length > 4) {
+                return <MathFormula key={idx} displayMode={true} math={tok.slice(2, -2)} />;
+              }
               if (tok.startsWith('$') && tok.endsWith('$') && tok.length > 2) {
                 return <MathFormula key={idx} math={tok.slice(1, -1)} />;
               }
@@ -258,7 +262,7 @@ export const InteractiveLabTutorialDeck: React.FC<InteractiveLabTutorialDeckProp
               <strong className="text-[#9a5508] block mb-0.5">
                 Instrukcja wykonania w symulatorze:
               </strong>
-              <span>{step.userAction}</span>
+              <RichTutorialText text={step.userAction} />
             </div>
           </div>
 
@@ -268,13 +272,15 @@ export const InteractiveLabTutorialDeck: React.FC<InteractiveLabTutorialDeckProp
           </div>
 
           {/* Key Takeaway ("Wniosek / Efekt Aha!") */}
-          <div className="p-3 rounded-xl bg-[#ecf7f4]/85 border border-[#84c5ba] text-xs sm:text-[13px] text-[#15453d] leading-relaxed flex items-start gap-2.5">
-            <Lightbulb className="w-4 h-4 text-[#2a7b6f] shrink-0 mt-0.5" />
-            <div>
-              <strong className="font-bold">Co warto zapamiętać: </strong>
-              <RichTutorialText text={step.observation} />
+          {Boolean(step.observation?.trim()) && (
+            <div className="p-3 rounded-xl bg-[#ecf7f4]/85 border border-[#84c5ba] text-xs sm:text-[13px] text-[#15453d] leading-relaxed flex items-start gap-2.5">
+              <Lightbulb className="w-4 h-4 text-[#2a7b6f] shrink-0 mt-0.5" />
+              <div>
+                <strong className="font-bold">Co warto zapamiętać: </strong>
+                <RichTutorialText text={step.observation!} />
+              </div>
             </div>
-          </div>
+          )}
 
           {/* Optional Interactive Prediction Checkpoint on key slides */}
           {step.checkpoint && (

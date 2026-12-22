@@ -80,7 +80,7 @@ export const ModuleQuizCard: React.FC<ModuleQuizCardProps> = ({
   return (
     <section
       id="module-quiz-section"
-      aria-label="Pytania samokontrolne do modułu"
+      aria-label="Quiz – Pytania dotyczące zagadnień z modułu"
       className="mt-10 scroll-mt-28 rounded-2xl border-2 border-[#dfe5e8] bg-[#fafbfc] overflow-hidden"
     >
       {/* Header */}
@@ -91,11 +91,8 @@ export const ModuleQuizCard: React.FC<ModuleQuizCardProps> = ({
           </div>
           <div>
             <h3 className="font-bold text-[#1f2d35] text-sm sm:text-base">
-              Pytania samokontrolne do modułu
+              Quiz – Pytania dotyczące zagadnień z modułu
             </h3>
-            <p className="text-[11px] text-[#5a6c77]">
-              Aktywne przypominanie (efekt testowania) utrwala pojęcia skuteczniej niż ponowne czytanie
-            </p>
           </div>
         </div>
 

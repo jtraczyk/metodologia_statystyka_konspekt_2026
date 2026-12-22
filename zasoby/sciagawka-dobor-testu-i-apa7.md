@@ -52,7 +52,7 @@ Niniejsze zestawienie stanowi podręczny przewodnik do samodzielnego prowadzenia
 > Porównanie grupy poddanej treningowi wyobrażeń funkcjonalnych ($M = 4{,}50\text{ kg}$; $SD = 5{,}80$) z aktywną grupą kontrolną prowadzącą rozmowę motywacyjną ($M = 4{,}00\text{ kg}$; $SD = 6{,}90$) nie wykazało istotnej statystycznie różnicy w redukcji masy ciała po 6 miesiącach, $t(78) = 0{,}35$; $p = 0{,}727$; $d = 0{,}08$; 95% CI $[-0{,}36;\; 0{,}52]$.
 
 ### Korelacja liniowa $r$ Pearsona
-> Analiza korelacji $r$ Pearsona wykazała silny, ujemny i istotny statystycznie związek między lękiem matematycznym mierzonym skalą AMAS ($M = 22{,}47$; $SD = 6{,}99$) a wynikiem kolokwium ze statystyki ($M = 26{,}58$; $SD = 6{,}31$), $r(98) = -0{,}65$; $p < 0{,}001$; 95% CI $[-0{,}75;\; -0{,}52]$. Lęk matematyczny dzielił z wynikiem testu około $42\%$ wspólnej wariancji ($R^2 = 0{,}42$).
+> Analiza korelacji $r$ Pearsona wykazała silny, ujemny i istotny statystycznie związek między lękiem przed matematyką mierzonym skalą AMAS ($M = 22{,}47$; $SD = 6{,}99$) a wynikiem kolokwium ze statystyki ($M = 26{,}58$; $SD = 6{,}31$), $r(98) = -0{,}65$; $p < 0{,}001$; 95% CI $[-0{,}75;\; -0{,}52]$. Lęk przed matematyką dzielił z wynikiem testu około $42\%$ wspólnej wariancji ($R^2 = 0{,}42$).
 
 ### Test niezależności $\chi^2$
 > Test niezależności $\chi^2$ ujawnił istotny związek między rodzajem bodźca afektywnego (pocałunek vs gotówka) a wyborem opcji przy niskim prawdopodobieństwie ($1\%$ vs $100\%$), $\chi^2(1, N = 40) = 4{,}91$; $p = 0{,}027$; $V = 0{,}35$.
@@ -78,5 +78,5 @@ Predyktor: b = X,XX; SE = 0,XX; β = 0,XX; t = X,XX; p = 0,XXX; sr² = 0,XX
 2. **Podanie samej wartości $p$ bez statystyki testowej i stopni swobody:** zapis *(p < 0,05)* bez wartości $t(df)$, $F(df_1, df_2)$ lub $r(df)$ jest w standardzie APA 7 niekompletny.
 3. **Brak statystyk opisowych grup ($M$ i $SD$ lub $Me$ i $IQR$):** czytelnik musi wiedzieć, w którą stronę i o ile różniły się grupy w naturalnych jednostkach skali, a nie tylko że „różnica była istotna”.
 4. **Pominięcie wielkości efektu ($d$ Cohena, $R^2$, $V$ Craméra) i $95\%$ przedziału ufności:** istotność statystyczna nie oznacza automatycznie dużego efektu praktycznego.
-5. **Mieszanie kropek i przecinków dziesiętnych w jednym tekście:** w raporcie pisanym po polsku konsekwentnie stosujemy przecinek dziesiętny i średnik jako separator kolejnych statystyk (np. `$M = 27{,}53$; $SD = 6{,}26$`).
+5. **Mieszanie kropek i przecinków dziesiętnych w jednym tekście:** w raporcie pisanym po polsku konsekwentnie stosujemy przecinek dziesiętny i średnik jako separator kolejnych statystyk (np. $M = 27{,}53$; $SD = 6{,}26$).
 6. **Sformułowanie „potwierdziliśmy hipotezę zerową” przy $p \ge 0{,}05$:** poprawny wniosek brzmi *„nie stwierdzono istotnej statystycznie różnicy / brak podstaw do odrzucenia hipotezy zerowej”*.

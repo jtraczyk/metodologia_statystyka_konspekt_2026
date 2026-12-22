@@ -2,7 +2,7 @@
 
 **Autor:** dr hab. Jakub Traczyk, prof. USWPS · [Centrum Badań nad Wspieraniem Podejmowania Decyzji (CRIDM)](https://cridm.edu.pl) · Uniwersytet SWPS
 
-Zunifikowane repozytorium dydaktyczne dla studentów psychologii łączące **12-modułowy podręcznikowy konspekt kursu** (z przykładami obliczeniowymi, ścieżkami analizy w **jamovi** i **R**, pytaniami samokontrolnymi oraz **8 interaktywnymi samouczkami krok po kroku**), **7 interaktywnych laboratoriów symulacyjnych online**, **zestawy ćwiczeń z rozwiązaniami**, **pobieralne zbiory danych CSV**, **slajdy wykładowe** oraz **ujednolicony słownik terminologiczny PL–EN (80 pojęć)**.
+Zunifikowane repozytorium dydaktyczne dla studentów psychologii łączące **12-modułowy podręcznikowy konspekt kursu** (z przykładami obliczeniowymi, ścieżkami analizy w **jamovi** i **R**, pytaniami dotyczącymi zagadnień z modułu (Quiz) oraz **8 interaktywnymi samouczkami krok po kroku**), **7 interaktywnych laboratoriów symulacyjnych online**, **zestawy ćwiczeń z rozwiązaniami**, **pobieralne zbiory danych CSV**, **slajdy wykładowe** oraz **ujednolicony słownik terminologiczny PL–EN (80 pojęć)**.
 
 🌐 **Portal interaktywny online (Konspekt + Słownik + 7 Laboratoriów):** [https://jtraczyk.github.io/metodologia_statystyka_2026/](https://jtraczyk.github.io/metodologia_statystyka_2026/)
 

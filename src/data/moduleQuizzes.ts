@@ -65,7 +65,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
       options: [
         'Studenci śpiący poniżej 6 godzin przed egzaminem uzyskają niższy średni wynik niż studenci śpiący 8 godzin.',
         'Osoby o wysokiej sprawności pamięci roboczej uzyskują wyższe wyniki w zadaniach mierzących sprawność pamięci roboczej.',
-        'Im wyższy wynik w skali lęku matematycznego AMAS, tym niższy wynik w teście ze statystyki.',
+        'Im wyższy wynik w skali lęku przed matematyką AMAS, tym niższy wynik w teście ze statystyki.',
         'Wprowadzenie presji czasu zwiększy liczbę błędów w zadaniu sylogistycznym.',
       ],
       correctIndex: 1,
@@ -292,7 +292,7 @@ export const MODULE_QUIZZES: Record<string, QuizQuestion[]> = {
     {
       id: 'q-09-1',
       question:
-        'W badaniu uzyskano współczynnik korelacji liniowej $r$ Pearsona między lękiem matematycznym a wynikiem egzaminu równy $r = -0{,}50$ ($p < 0{,}001$). Jaki odsetek wariancji wyników egzaminu jest wspólny z lękiem matematycznym?',
+        'W badaniu uzyskano współczynnik korelacji liniowej $r$ Pearsona między lękiem przed matematyką a wynikiem egzaminu równy $r = -0{,}50$ ($p < 0{,}001$). Jaki odsetek wariancji wyników egzaminu jest wspólny z lękiem przed matematyką?',
       options: [
         '$50\\%$ wariancji',
         '$-50\\%$ wariancji',

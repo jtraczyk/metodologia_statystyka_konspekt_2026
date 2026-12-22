@@ -72,7 +72,7 @@ Przejdź przez poniższy **interaktywny samouczek** ilustrujący serię niezale�
 
 ::: {.callout-note}
 ### Przykład obliczeniowy krok po kroku: Błąd standardowy ($SE$) i $95\%$ przedział ufności dla średniej
-W grupie $n = 25$ studentów pierwszego roku psychologii zmierzono lęk matematyczny skalą AMAS, uzyskując średnią z próby $\bar{x} = 23{,}00$ pkt oraz odchylenie standardowe $s = 7{,}50$ pkt. Chcemy oszacować średnią w populacji ($\mu$) wraz z $95\%$ przedziałem ufności:
+W grupie $n = 25$ studentów pierwszego roku psychologii zmierzono lęk przed matematyką skalą AMAS, uzyskując średnią z próby $\bar{x} = 23{,}00$ pkt oraz odchylenie standardowe $s = 7{,}50$ pkt. Chcemy oszacować średnią w populacji ($\mu$) wraz z $95\%$ przedziałem ufności:
 
 1. **Liczba stopni swobody:** $df = n - 1 = 25 - 1 = 24$.
 2. **Błąd standardowy średniej ($SE$):**

@@ -133,7 +133,7 @@ Pobierz zbiór [`dane/lek-matematyczny-amas.csv`](../dane/lek-matematyczny-amas.
 ```r
 dane <- read.csv("dane/lek-matematyczny-amas.csv")
 
-# Podstawowe miary tendencji centralnej i dyspersji dla lęku matematycznego (AMAS)
+# Podstawowe miary tendencji centralnej i dyspersji dla lęku przed matematyką (AMAS)
 mean(dane$lek_amas)     # średnia arytmetyczna (M = 22,47)
 sd(dane$lek_amas)       # odchylenie standardowe (SD = 6,99)
 median(dane$lek_amas)   # mediana (Me = 23,00)

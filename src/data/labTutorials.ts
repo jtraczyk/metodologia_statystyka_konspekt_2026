@@ -62,7 +62,7 @@ export interface TutorialStep {
   visualKind: TutorialVisualKind;
   userAction: string;
   caseNarrative: string;
-  observation: string;
+  observation?: string;
   presetId?: string;
   checkpoint?: TutorialCheckpoint;
 }
@@ -282,7 +282,7 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
     labNumber: 2,
     labBadge: 'Laboratorium 2',
     labTitle: 'Centralne twierdzenie graniczne (CTG)',
-    caseTitle: 'Studium przypadku: Kształtowanie się rozkładu średnich z populacji skośnej i dwumodalnej',
+    caseTitle: 'Studium przypadku: Kształtowanie się rozkładu średnich z rozkładu skośnego i dwumodalnego',
     caseContext:
       'Rozkład czasu reakcji pojedynczych osób w zadaniach poznawczych jest zazwyczaj wyraźnie prawoskośny (μ = 50, σ = 10). Prześledźmy krok po kroku, dlaczego mimo asymetrii populacji rozkład średnich z niezależnych prób losowych dąży do rozkładu normalnego oraz jak zmienia się błąd standardowy SE.',
     estimatedMinutes: 3,
@@ -293,7 +293,7 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
         title: 'Losowanie pojedynczej próby: od obserwacji indywidualnych do średniej x̄',
         hudControlBadge: 'Przycisk: Losuj 1 próbę (lub klawisz Spacja)',
         kpiReadout: 'Populacja (góra): σ = 10  →  1 średnia z próby x̄ na dolnej osi',
-        visualKind: 'clt-skewed-pop',
+        visualKind: 'clt-medium-n10',
         presetId: 'normal-n10',
         userAction:
           'Kliknij przycisk „Losuj 1 próbę” (lub naciśnij klawisz Spacja) i zaobserwuj animację obliczania średniej z wylosowanych obserwacji.',
@@ -345,14 +345,14 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
       },
       {
         stepNumber: 4,
-        shortTabLabel: '4. Populacja skośna',
-        title: 'Istota CTG: rozkład normalny średnich z silnie skośnej populacji',
-        hudControlBadge: 'Scenariusz 5: Populacja skośna (n = 30)  →  „+1000 prób”',
+        shortTabLabel: '4. Rozkład skośny',
+        title: 'Istota CTG: rozkład normalny średnich z rozkładu skośnego',
+        hudControlBadge: 'Scenariusz 5: Rozkład skośny (n = 30)  →  „+1000 prób”',
         kpiReadout: 'Populacja: silnie prawoskośna  |  Rozkład średnich: przybliżenie N(50; 1,83)',
-        visualKind: 'clt-medium-n10',
+        visualKind: 'clt-skewed-pop',
         presetId: 'skewed-n30',
         userAction:
-          'Wczytaj scenariusz „5. Populacja skośna (asymetryczna) -> normalny rozkład średnich” i wylosuj „+1000 prób”.',
+          'Wczytaj scenariusz „5. Rozkład skośny (asymetryczny) -> normalny rozkład średnich” i wylosuj „+1000 prób”.',
         caseNarrative:
           'Mimo wyraźnej asymetrii prawostronnej cechy w populacji (górny wykres), rozkład średnich obliczonych dla 30-osobowych prób (dolny wykres) bardzo dokładnie przybliża symetryczną krzywą Gaussa. Wartości skrajne wewnątrz większych prób zostają zrównoważone przez pozostałe obserwacje podczas uśredniania.',
         observation:
@@ -360,14 +360,14 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
       },
       {
         stepNumber: 5,
-        shortTabLabel: '5. Populacja dwumodalna',
-        title: 'Populacja dwumodalna: dwa skupiska obserwacji a jeden wierzchołek średnich',
-        hudControlBadge: 'Scenariusz 7: Populacja dwumodalna (n = 30)  →  „+1000 prób”',
+        shortTabLabel: '5. Rozkład dwumodalny',
+        title: 'Rozkład dwumodalny: dwa skupiska obserwacji a jeden wierzchołek średnich',
+        hudControlBadge: 'Scenariusz 7: Rozkład dwumodalny (n = 30)  →  „+1000 prób”',
         kpiReadout: 'Populacja: minimum gęstości przy 50  |  Średnie: maksimum dokładnie w μ = 50',
         visualKind: 'clt-bimodal-magic',
         presetId: 'bimodal-n30',
         userAction:
-          'Wybierz scenariusz „7. Populacja dwumodalna (bimodalna) -> jeden dzwon średnich” i kliknij „+1000 prób”.',
+          'Wybierz scenariusz „7. Rozkład dwumodalny (bimodalny) -> jeden dzwon średnich” i kliknij „+1000 prób”.',
         caseNarrative:
           'W populacji przedstawionej na górnym wykresie obserwacje wokół wartości $50$ niemal nie występują (rozkład ma dwa skrajne skupiska). Mimo to średnie z 30-osobowych prób losowych tworzą **jeden symetryczny, jednomodalny rozkład skupiony wokół $\\mu = 50$**.',
         observation:
@@ -668,7 +668,7 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
         userAction:
           'Wybierz scenariusz „3. Silna korelacja ujemna (r = -0,75, n = 35)” i włącz w lewym panelu opcję „Pokaż odcinki reszt (błędów)”.',
         caseNarrative:
-          'Analogicznie do relacji między lękiem matematycznym ($X$) a wynikiem testu ze statystyki ($Y$), wyższym wartościom zmiennej na osi poziomej towarzyszą przeciętnie niższe wartości na osi pionowej ($r < 0$). Pionowe odcinki reszt obrazują odchylenie każdej obserwacji od prostej regresji.',
+          'Analogicznie do relacji między lękiem przed matematyką ($X$) a wynikiem testu ze statystyki ($Y$), wyższym wartościom zmiennej na osi poziomej towarzyszą przeciętnie niższe wartości na osi pionowej ($r < 0$). Pionowe odcinki reszt obrazują odchylenie każdej obserwacji od prostej regresji.',
         observation:
           'Znak współczynnika korelacji ($+$ lub $-$) określa wyłącznie kierunek zależności, natomiast o jej sile decyduje wartość bezwzględna $|r|$ — zatem korelacja $r = -0{,}75$ jest silniejsza niż $r = +0{,}60$.',
       },
@@ -684,8 +684,6 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
           'Wczytaj scenariusz „1. Silna korelacja dodatnia (r = 0,70)” i ustaw suwak „Docelowa korelacja r” na 0,50, obserwując pole części wspólnej na diagramie Venna.',
         caseNarrative:
           'Bezpośrednie utożsamianie wartości $r$ z odsetkiem wspólnej zmienności stanowi częsty błąd interpretacyjny. Przy korelacji $r = 0{,}50$ **współczynnik determinacji ($R^2 = r^2$)** wynosi zaledwie **$25\\%$** — pozostałe $75\\%$ wariancji zmiennej $Y$ pozostaje niewyjaśnione przez liniową relację z $X$.',
-        observation:
-          'W raportach zgodnych ze standardem APA 7 interpretację współczynnika $r$ warto uzupełniać o wartość $R^2$ wyrażoną w procentach wspólnej wariancji.',
       },
       {
         stepNumber: 3,
@@ -714,8 +712,6 @@ export const LAB_TUTORIALS: Record<string, LabTutorialDeck> = {
           'Kliknij w prawy górny róg wykresu rozrzutu (lub wybierz „Scenariusz 5: Pozorna korelacja wywołana wartością odstającą”), a następnie przeciągnij dodany punkt do prawego dolnego rogu.',
         caseNarrative:
           'Mimo braku jakiejkolwiek zależności w głównej grupie $25$ obserwacji ($r = 0$), pojedynczy punkt skrajny o współrzędnych $(92, 92)$ silnie oddziałuje na równanie najmniejszych kwadratów, generując pozornie wysoce istotną korelację dodatnią. Przesunięcie tego samego punktu do współrzędnych $(92, 8)$ natychmiast odwraca znak współczynnika $r$ na ujemny.',
-        observation:
-          'Zjawisko to ilustruje czwarty zbiór Kwartetu Anscombe’a i uzasadnia bezwzględną konieczność inspekcji wykresu rozrzutu przed interpretacją współczynnika $r$ Pearsona.',
         checkpoint: {
           prompt:
             'Jak należy postąpić, gdy na wykresie rozrzutu zidentyfikujemy pojedynczą obserwację odstającą, która nie wynika z błędu rejestracji danych?',

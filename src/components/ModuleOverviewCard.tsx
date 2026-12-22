@@ -164,9 +164,10 @@ export const ModuleOverviewCard: React.FC<ModuleOverviewCardProps> = ({
                 type="button"
                 onClick={() => onScrollToId('module-quiz-section')}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-[#ecf7f4] text-[#15453d] border border-[#84c5ba] text-[11px] font-semibold transition-colors cursor-pointer"
+                title="Quiz – Pytania dotyczące zagadnień z modułu"
               >
                 <HelpCircle className="w-3 h-3 text-[#2a7b6f]" />
-                <span>Pytania samokontrolne</span>
+                <span>Quiz</span>
               </button>
             )}
           </div>

@@ -27,7 +27,7 @@ Ze względu na ciągłość dziedziny wartości wyróżniamy:
 **Operacjonalizacja** (ang. *operationalization*) to procedura przekładania abstrakcyjnego konstruktu teoretycznego na konkretne operacje pomiarowe lub zabiegi eksperymentalne (wskaźniki empiryczne). Jeden konstrukt można zoperacjonalizować na wielu komplementarnych poziomach:
 
 - **Wskaźniki behawioralne:** np. czas reakcji w zadaniu komputerowym, liczba naciśnięć klawisza, kwota przekazana partnerowi w grze ekonomicznej.
-- **Wskaźniki samoopisowe (kwestionariuszowe):** np. wynik w Skróconej Skali Lęku Matematycznego (AMAS) lub Skali Satysfakcji z Życia (SWLS).
+- **Wskaźniki samoopisowe (kwestionariuszowe):** np. wynik w Skróconej Skali Lęku przed Matematyką (AMAS) lub Skali Satysfakcji z Życia (SWLS).
 - **Wskaźniki fizjologiczne i neuroobrazowe:** np. częstość akcji serca, przewodnictwo skórne, aktywacja ciała migdałowatego w badaniu fMRI.
 
 Ta sama właściwość (np. ciśnienie tętnicze krwi lub lęk) może zostać zmierzona na różnych poziomach precyzji: jako kategoria **nominalna** (*w normie / poza normą*), **porządkowa** (*niskie / umiarkowane / wysokie*) lub **ilościowa** (*$120\text{ mmHg}$*). Z reguły pomiar ilościowy zachowuje najwięcej informacji statystycznej — sztuczna dychotomizacja zmiennych ciągłych przed analizą (np. podział skali lęku według mediany na grupy „niski lęk” i „wysoki lęk”) istotnie obniża moc statystyczną i zaciera zróżnicowanie wewnątrz grup.

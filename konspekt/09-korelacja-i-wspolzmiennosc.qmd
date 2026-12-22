@@ -1,6 +1,6 @@
 # Analiza współzmienności: współczynniki korelacji, procedura krok po kroku i kontrola trzeciej zmiennej
 
-W wielu problemach psychologicznych badacz nie dzieli uczestników na sztuczne grupy (jak miałoby to miejsce, gdybyśmy chcieli porównać tylko „0 godzin nauki” z „30 godzinami nauki”), lecz bada naturalną ciągłość obu cech — np. czy nasilenie lęku matematycznego lub liczba godzin poświęconych na naukę wiąże się z wyższym wynikiem na egzaminie ze statystyki. Podstawowym narzędziem oceny siły i kierunku współzmienności dwóch zmiennych jest **analiza korelacji**.
+W wielu problemach psychologicznych badacz nie dzieli uczestników na sztuczne grupy (jak miałoby to miejsce, gdybyśmy chcieli porównać tylko „0 godzin nauki” z „30 godzinami nauki”), lecz bada naturalną ciągłość obu cech — np. czy nasilenie lęku przed matematyką lub liczba godzin poświęconych na naukę wiąże się z wyższym wynikiem na egzaminie ze statystyki. Podstawowym narzędziem oceny siły i kierunku współzmienności dwóch zmiennych jest **analiza korelacji**.
 
 ---
 
@@ -13,7 +13,7 @@ $$r = \frac{\sum_{i=1}^{N}(x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^{N}(x
 - **Zakres wartości:** przedział domknięty $[-1;\; +1]$.
 - **Znak współczynnika (kierunek relacji):**
   - $r > 0$ (**korelacja dodatnia**): wyższym wartościom zmiennej $X$ towarzyszą przeciętnie wyższe wartości zmiennej $Y$.
-  - $r < 0$ (**korelacja ujemna**): wyższym wartościom zmiennej $X$ towarzyszą przeciętnie niższe wartości zmiennej $Y$ (np. wyższy lęk matematyczny wiąże się z niższym wynikiem testu).
+  - $r < 0$ (**korelacja ujemna**): wyższym wartościom zmiennej $X$ towarzyszą przeciętnie niższe wartości zmiennej $Y$ (np. wyższy lęk przed matematyką wiąże się z niższym wynikiem testu).
   - $r \approx 0$: brak związku **liniowego**.
 - **Wartość bezwzględna $|r|$ (siła efektu):** w orientacyjnej konwencji Cohena wartości $|r| = 0{,}10$ interpretuje się jako efekt mały (słaby), $|r| = 0{,}30$ jako umiarkowany (średni), a $|r| \ge 0{,}50$ jako duży (silny).
 - **Współczynnik determinacji ($R^2 = r^2$, ang. *coefficient of determination*):** kwadrat korelacji pomnożony przez $100\%$ informuje, **jaki odsetek wariancji (zmienności) jednej zmiennej jest wspólny z drugą zmienną** (wyjaśniany liniowo przez nią). Przykładowo przy korelacji $r = 0{,}50$ wspólna wariancja wynosi $R^2 = 0{,}25$ ($25\%$), a nie $50\%$, natomiast przy $r = 0{,}81$ wynosi $R^2 \approx 65{,}6\%$.
@@ -79,12 +79,12 @@ Prześledźmy teraz kompletny, 5-etapowy protokół badania związku zmiennych i
 
 ### Krok 1. Sformułowanie problemu badawczego i hipotez statystycznych
 
-- **Pytanie badawcze:** Czy wyższe nasilenie lęku matematycznego u studentów psychologii wiąże się z niższym wynikiem w końcowym teście ze statystyki?
+- **Pytanie badawcze:** Czy wyższe nasilenie lęku przed matematyką u studentów psychologii wiąże się z niższym wynikiem w końcowym teście ze statystyki?
 - **Zmienne** *(w planie korelacyjnym bez manipulacji nie nazywamy ich ZN i ZZ!)*:
-  - Zmienna $X$ (predyktor): wynik w Skróconej Skali Lęku Matematycznego (`lek_amas`, zakres 9–45 pkt, skala quasi-interwałowa).
+  - Zmienna $X$ (predyktor): wynik w Skróconej Skali Lęku przed Matematyką (`lek_amas`, zakres 9–45 pkt, skala quasi-interwałowa).
   - Zmienna $Y$ (zmienna kryterialna): wynik końcowego kolokwium ze statystyki (`wynik_testu_statystyka`, zakres 0–40 pkt, skala ilorazowa).
 - **Hipotezy statystyczne** ($\alpha = 0{,}05$, test dwustronny):
-  - $H_0\colon \rho = 0$ *(w populacji studentów nie występuje związek liniowy między lękiem matematycznym a wynikiem testu)*.
+  - $H_0\colon \rho = 0$ *(w populacji studentów nie występuje związek liniowy między lękiem przed matematyką a wynikiem testu)*.
   - $H_1\colon \rho \neq 0$ *(w populacji istnieje istotny związek liniowy; teoretycznie oczekujemy kierunku ujemnego $\rho < 0$)*.
 
 ---
@@ -95,7 +95,7 @@ Przed obliczeniem współczynnika korelacji sprawdzamy rozkłady brzegowe obu zm
 
 | Zmienna | $N$ | $M$ | $SD$ | $Me$ | $IQR$ | Skośność ($g_1$) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Lęk matematyczny (`lek_amas`)** | $100$ | $22{,}47$ | $6{,}99$ | $23{,}00$ | $11{,}00$ | $0{,}01$ |
+| **Lęk przed matematyką (`lek_amas`)** | $100$ | $22{,}47$ | $6{,}99$ | $23{,}00$ | $11{,}00$ | $0{,}01$ |
 | **Wynik testu (`wynik_testu_statystyka`)** | $100$ | $26{,}58$ | $6{,}31$ | $27{,}25$ | $8{,}40$ | $-0{,}10$ |
 
 **Lista kontrolna inspekcji wykresu rozrzutu (4 pytania diagnostyczne):**
@@ -120,19 +120,19 @@ Ponieważ wszystkie założenia są spełnione, wybieramy **współczynnik korel
 2. **Stopnie swobody $df = 98$:** w analizie korelacji dwuzmiennowej zawsze obowiązują stopnie swobody **$df = N - 2$** ($100 - 2 = 98$). W zapisie APA 7 to właśnie tę liczbę umieszczamy w nawiasie po literze $r$: **`r(98) = -0,65`** *(częstym błędem w raportach jest wpisywanie `r(100)`)*.
 3. **Statystyka $t = -8{,}49$ oraz $p < 0{,}001$:** podstawienie do wzoru $t = -0{,}651 \cdot \sqrt{98 / (1 - 0{,}651^2)} = -8{,}49$ daje wartość $p < 0{,}001$ — odrzucamy hipotezę zerową o braku korelacji w populacji.
 4. **Asymetryczny $95\%$ przedział ufności $[-0{,}75;\; -0{,}52]$:** zwróć uwagę, że dolna granica leży o $0{,}10$ poniżej $-0{,}65$, a górna o $0{,}13$ powyżej $-0{,}65$. Wynika to z **transformacji $z$ Fishera**, która uwzględnia naturalną granicę $[-1, +1]$. Cały przedział leży w obszarze umiarkowanych i silnych korelacji ujemnych.
-5. **Współczynnik determinacji $R^2 = (-0{,}651)^2 = 0{,}424$:** nasilenie lęku matematycznego i wynik kolokwium ze statystyki dzielą ze sobą około **$42\%$ wspólnej wariancji** (pozostałe $58\%$ zmienności wyników kolokwium wynika z innych czynników, takich jak systematyczność nauki, wiedza wyjściowa czy dyspozycja dnia).
+5. **Współczynnik determinacji $R^2 = (-0{,}651)^2 = 0{,}424$:** nasilenie lęku przed matematyką i wynik kolokwium ze statystyki dzielą ze sobą około **$42\%$ wspólnej wariancji** (pozostałe $58\%$ zmienności wyników kolokwium wynika z innych czynników, takich jak systematyczność nauki, wiedza wyjściowa czy dyspozycja dnia).
 
 ---
 
 ### Krok 4. Wzorcowe raportowanie korelacji w standardzie APA 7 (opis w tekście + macierz korelacji)
 
 #### A. Opis pojedynczej korelacji $r$ Pearsona w tekście
-> W celu sprawdzenia związku między nasileniem lęku matematycznego a wynikiem końcowego testu ze statystyki przeprowadzono analizę korelacji liniowej $r$ Pearsona. Wykazano silny, ujemny i istotny statystycznie związek między badanymi zmiennymi, $r(98) = -0{,}65$; $p < 0{,}001$; 95% CI $[-0{,}75;\; -0{,}52]$. Studenci charakteryzujący się wyższym poziomem lęku matematycznego ($M = 22{,}47$; $SD = 6{,}99$) uzyskiwali przeciętnie niższe wyniki punktowe na kolokwium ze statystyki ($M = 26{,}58$; $SD = 6{,}31$). Lęk matematyczny dzielił z wynikiem testu około $42\%$ wspólnej wariancji ($R^2 = 0{,}42$).
+> W celu sprawdzenia związku między nasileniem lęku przed matematyką a wynikiem końcowego testu ze statystyki przeprowadzono analizę korelacji liniowej $r$ Pearsona. Wykazano silny, ujemny i istotny statystycznie związek między badanymi zmiennymi, $r(98) = -0{,}65$; $p < 0{,}001$; 95% CI $[-0{,}75;\; -0{,}52]$. Studenci charakteryzujący się wyższym poziomem lęku przed matematyką ($M = 22{,}47$; $SD = 6{,}99$) uzyskiwali przeciętnie niższe wyniki punktowe na kolokwium ze statystyki ($M = 26{,}58$; $SD = 6{,}31$). Lęk przed matematyką dzielił z wynikiem testu około $42\%$ wspólnej wariancji ($R^2 = 0{,}42$).
 
 #### B. Opis korelacji rangowej $\rho$ Spearmana (gdyby dane były porządkowe lub silnie skośne)
-> Z uwagi na porządkowy charakter pomiaru (lub asymetrię rozkładu) współzmienność zmiennych oceniono za pomocą współczynnika korelacji rangowej $\rho$ Spearmana. Stwierdzono silny, ujemny związek między lękiem matematycznym ($Me = 23{,}00$; $IQR = 11{,}00$) a wynikiem testu ze statystyki ($Me = 27{,}25$; $IQR = 8{,}40$), $r_s(98) = -0{,}65$; $p < 0{,}001$.
+> Z uwagi na porządkowy charakter pomiaru (lub asymetrię rozkładu) współzmienność zmiennych oceniono za pomocą współczynnika korelacji rangowej $\rho$ Spearmana. Stwierdzono silny, ujemny związek między lękiem przed matematyką ($Me = 23{,}00$; $IQR = 11{,}00$) a wynikiem testu ze statystyki ($Me = 27{,}25$; $IQR = 8{,}40$), $r_s(98) = -0{,}65$; $p < 0{,}001$.
 
-#### C. Wzorcowa trójkątna tabela (macierz) korelacji w standardzie APA 7
+#### C. Macierz korelacji w standardach APA7
 
 Gdy w badaniu analizujemy powiązania między **trzema lub więcej zmiennymi** jednocześnie, zamiast powtarzać w tekście dziesiątki nawiasów, prezentujemy **trójkątną macierz korelacji połączoną ze statystykami opisowymi** (poniżej pełne wyniki dla 4 zmiennych ze zbioru `lek-matematyczny-amas.csv`, $N = 100$):
 
@@ -140,7 +140,7 @@ Gdy w badaniu analizujemy powiązania między **trzema lub więcej zmiennymi** j
 
 | Zmienna | $M$ | $SD$ | 1 | 2 | 3 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| 1. Lęk matematyczny (AMAS) | $22{,}47$ | $6{,}99$ | — | | |
+| 1. Lęk przed matematyką (AMAS) | $22{,}47$ | $6{,}99$ | — | | |
 | 2. Tygodniowy czas nauki (h) | $4{,}89$ | $1{,}75$ | $-0{,}62^{***}$ | — | |
 | 3. Samoocena (SES) | $28{,}63$ | $4{,}29$ | $-0{,}42^{***}$ | $0{,}37^{***}$ | — |
 | 4. Wynik testu ze statystyki | $26{,}58$ | $6{,}31$ | $-0{,}65^{***}$ | $0{,}36^{***}$ | $0{,}31^{**}$ |
@@ -206,7 +206,7 @@ dane_amas <- read.csv("dane/lek-matematyczny-amas.csv")
 
 # 1. Wykres rozrzutu z prostą regresji przed interpretacją współczynnika r
 plot(dane_amas$lek_amas, dane_amas$wynik_testu_statystyka,
-     xlab = "Lęk matematyczny (AMAS)", ylab = "Wynik testu ze statystyki",
+     xlab = "Lęk przed matematyką (AMAS)", ylab = "Wynik testu ze statystyki",
      pch = 19, col = "#344b57")
 abline(lm(wynik_testu_statystyka ~ lek_amas, data = dane_amas), col = "#e28b1f", lwd = 2)
 
@@ -232,7 +232,7 @@ c(sr = sr, sr2_delta_R2 = sr^2)                # sr² = 0,0484 (4,8%)
 
 ::: {.callout-tip #lab-callout-6}
 ### Laboratorium interaktywne #6: Korelacja $r$ Pearsona, diagram Venna $R^2$ i wartości odstające (z samouczkiem krok po kroku)
-Prześledź w poniższej **interaktywnej prezentacji** przypadek lęku matematycznego AMAS ($r = -0{,}65$), relację między $r$ a odsetkiem wspólnej wariancji $R^2$ oraz zniekształcenie współczynnika $r$ Pearsona pod wpływem pojedynczej wartości odstającej — a następnie zweryfikuj każdy etap na żywo w **Laboratorium 6 (Korelacja)**.
+Prześledź w poniższej **interaktywnej prezentacji** przypadek lęku przed matematyką AMAS ($r = -0{,}65$), relację między $r$ a odsetkiem wspólnej wariancji $R^2$ oraz zniekształcenie współczynnika $r$ Pearsona pod wpływem pojedynczej wartości odstającej — a następnie zweryfikuj każdy etap na żywo w **Laboratorium 6 (Korelacja)**.
 :::
 
 ---
@@ -240,6 +240,6 @@ Prześledź w poniższej **interaktywnej prezentacji** przypadek lęku matematyc
 ## Podsumowanie: lista kontrolna przed przygotowaniem raportu z korelacji
 
 - **Najpierw wykres rozrzutu, potem tabela:** pojedyncza wartość odstająca lub zależność krzywoliniowa potrafi całkowicie zafałszować $r$ Pearsona.
-- **Poprawne stopnie swobody w APA 7:** dla korelacji dwuzmiennowej zapisujemy `$r(N - 2)$` (np. dla $N = 100$ osób piszemy `$r(98) = -0{,}65$`), a dla korelacji cząstkowej z jedną zmienną kontrolną `$r(N - 3)$`.
-- **Nie używaj języka przyczynowego w badaniu korelacyjnym:** zamiast pisać *„lęk matematyczny obniżył wynik egzaminu”*, pisz precyzyjnie: *„wyższy lęk matematyczny wiązał się z niższym wynikiem egzaminu / współwystępował z niższym wynikiem”*.
+- **Poprawne stopnie swobody w APA 7:** dla korelacji dwuzmiennowej zapisujemy $r(N - 2)$ (np. dla $N = 100$ osób piszemy $r(98) = -0{,}65$), a dla korelacji cząstkowej z jedną zmienną kontrolną $r(N - 3)$.
+- **Nie używaj języka przyczynowego w badaniu korelacyjnym:** zamiast pisać *„lęk przed matematyką obniżył wynik egzaminu”*, pisz precyzyjnie: *„wyższy lęk przed matematyką wiązał się z niższym wynikiem egzaminu / współwystępował z niższym wynikiem”*.
 - **Odróżniaj $r$ od $R^2$ oraz korelację cząstkową od semicząstkowej ($sr$):** odsetek wspólnej wariancji to zawsze $r^2$, a unikalny przyrost wariancji wyjaśnionej w całej zmiennej $Y$ to kwadrat korelacji semicząstkowej ($sr^2 = \Delta R^2$).

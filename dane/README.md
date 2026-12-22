@@ -34,7 +34,7 @@ Zbiór danych ilustrujący konceptualizację i operacjonalizację zmiennych w ba
 | `id` | Identyfikator osoby badanej | Nominalna (etykieta) | `1`–`100` |
 | `warunek_eksperymentalny` | Przydział losowy do warsztatu redukcji lęku przed statystyką | Nominalna (dychotomiczna) | `interwencja_redukcji_leku` ($n = 50$), `grupa_kontrolna` ($n = 50$) |
 | `rok_studiow` | Rok studiów psychologicznych | Porządkowa | `1`, `2`, `3` |
-| `lek_amas` | Wynik w Skróconej Skali Lęku Matematycznego (AMAS) | Interwałowa (quasi-interwałowa) | suma punktów `9`–`45` |
+| `lek_amas` | Wynik w Skróconej Skali Lęku przed Matematyką (AMAS) | Interwałowa (quasi-interwałowa) | suma punktów `9`–`45` |
 | `czas_nauki_tygodniowo_h` | Średni tygodniowy czas nauki własnej | Ilorazowa | godziny |
 | `samoocena_ses` | Wynik w Skali Samooceny Rosenberga (SES) | Interwałowa (quasi-interwałowa) | suma punktów `10`–`40` |
 | `satysfakcja_swls` | Wynik w Skali Satysfakcji z Życia (SWLS) | Interwałowa (quasi-interwałowa) | suma punktów `5`–`35` |
