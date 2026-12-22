@@ -72,7 +72,7 @@ export const CourseHomeView: React.FC<CourseHomeViewProps> = ({
         </p>
 
         <p className="mt-5 text-[15px] sm:text-base text-[#253640] leading-relaxed max-w-3xl">
-          Materiały dodatkowo i pracownia symulacyjna do kursu Podstawy metodologii i statystyki, prowadzonego na Uniwersytecie SWPS (Wydział Psychologii we Wrocławiu ).
+          Materiały dydaktyczne i pracownia symulacyjna do kursu Podstawy metodologii i statystyki, prowadzonego na Uniwersytecie SWPS (Wydział Psychologii we Wrocławiu).
           <br />
           <span className="inline-block my-2 rounded-md border border-[#d99b42] bg-[#fff3db] px-3 py-1 text-sm font-bold text-[#7a3e00]">
             Wersja robocza
