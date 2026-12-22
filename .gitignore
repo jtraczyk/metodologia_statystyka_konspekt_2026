@@ -3,6 +3,9 @@ node_modules/
 dist/
 .quarto/
 _book/
+scratch/
+public/wyklady/
+public/zasoby/konspekt-metodologia-i-statystyka.pdf
 
 # Local raw working slides with speaker notes (excluded from student repo)
 materiały/

@@ -5,8 +5,8 @@
 
 import { AppTab } from '../types/appTab';
 
-const REPO_URL = 'https://github.com/jtraczyk/metodologia_statystyka_2026';
-const LIVE_URL = 'https://jtraczyk.github.io/metodologia_statystyka_2026/';
+const REPO_URL = 'https://github.com/jtraczyk/metodologia-i-statystyka';
+const LIVE_URL = 'https://jtraczyk.github.io/metodologia-i-statystyka/';
 const AUTHOR = 'dr hab. Jakub Traczyk, prof. USWPS';
 
 export const APPS_DATA: AppTab[] = [

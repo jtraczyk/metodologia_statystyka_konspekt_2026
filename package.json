@@ -1,15 +1,16 @@
 {
-  "name": "metodologia_statystyka_2026",
+  "name": "metodologia-i-statystyka",
   "private": true,
-  "version": "2.0.0",
-  "description": "Metodologia badań psychologicznych i statystyka – zintegrowany konspekt, słownik terminologiczny i 7 laboratoriów symulacyjnych (Uniwersytet SWPS / CRIDM)",
+  "version": "2.1.0",
+  "description": "Metodologia badań psychologicznych i statystyka – konspekt kursu, słownik terminologiczny i 7 laboratoriów symulacyjnych (Uniwersytet SWPS / CRIDM)",
   "type": "module",
   "scripts": {
     "sync-content": "node scripts/build-content.mjs",
-    "dev": "node scripts/build-content.mjs && vite --port=3000 --host=0.0.0.0",
-    "build": "node scripts/build-content.mjs && vite build",
-    "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "build:pdf": "node scripts/generate-pdf.mjs",
+    "dev": "node scripts/build-content.mjs && node ./node_modules/vite/bin/vite.js --port=3000 --host=0.0.0.0",
+    "build": "node scripts/build-content.mjs && node ./node_modules/vite/bin/vite.js build",
+    "preview": "node ./node_modules/vite/bin/vite.js preview",
+    "lint": "node ./node_modules/typescript/bin/tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

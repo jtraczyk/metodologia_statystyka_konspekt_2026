@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { COURSE_DATASETS, CourseDataset } from '../data/courseDatasets';
 import { PortalTabNumber } from '../types/appTab';
+import { assetUrl } from '../utils/assetUrl';
 
 interface DatasetsExplorerPanelProps {
   highlightedDatasetFile: string | null;
@@ -94,9 +95,9 @@ export const DatasetsExplorerPanel: React.FC<DatasetsExplorerPanelProps> = ({
                 </div>
 
                 <a
-                  href={`./dane/${ds.file}`}
+                  href={assetUrl(`dane/${ds.file}`)}
                   download={ds.file}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#2a7b6f] hover:bg-[#1f5e54] text-white font-semibold text-xs shadow-2xs transition-colors shrink-0 cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#253640] hover:bg-[#1a262d] text-white font-semibold text-xs transition-colors shrink-0 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Pobierz CSV</span>

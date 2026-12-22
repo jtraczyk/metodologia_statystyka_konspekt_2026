@@ -19,7 +19,65 @@ import {
 } from 'lucide-react';
 import { LAB_TUTORIALS, LabTutorialDeck } from '../data/labTutorials';
 import { usePortalNavigation } from '../context/PortalNavigationContext';
-import { RichTutorialText } from './InteractiveLabTutorialDeck';
+import { MathFormula } from './MathFormula';
+
+const RichTutorialText: React.FC<{ text: string }> = ({ text }) => {
+  const lines = text.split('\n');
+  return (
+    <>
+      {lines.map((line, lineIdx) => {
+        const mathTokens = line.split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g);
+        return (
+          <React.Fragment key={lineIdx}>
+            {lineIdx > 0 && <br />}
+            {mathTokens.map((tok, idx) => {
+              if (tok.startsWith('$$') && tok.endsWith('$$') && tok.length > 4) {
+                return <MathFormula key={idx} displayMode={true} math={tok.slice(2, -2)} />;
+              }
+              if (tok.startsWith('$') && tok.endsWith('$') && tok.length > 2) {
+                return <MathFormula key={idx} math={tok.slice(1, -1)} />;
+              }
+              const boldParts = tok.split(/(\*\*[^*]+\*\*)/g);
+              return (
+                <React.Fragment key={idx}>
+                  {boldParts.map((bp, bIdx) => {
+                    if (bp.startsWith('**') && bp.endsWith('**') && bp.length > 4) {
+                      const inner = bp.slice(2, -2);
+                      const italicParts = inner.split(/(\*[^*]+\*)/g);
+                      return (
+                        <strong key={bIdx} className="font-bold text-[#1f2d35]">
+                          {italicParts.map((ip, iIdx) =>
+                            ip.startsWith('*') && ip.endsWith('*') && ip.length > 2 ? (
+                              <em key={iIdx}>{ip.slice(1, -1)}</em>
+                            ) : (
+                              ip
+                            )
+                          )}
+                        </strong>
+                      );
+                    }
+                    const italicParts = bp.split(/(\*[^*]+\*)/g);
+                    return (
+                      <React.Fragment key={bIdx}>
+                        {italicParts.map((ip, iIdx) =>
+                          ip.startsWith('*') && ip.endsWith('*') && ip.length > 2 ? (
+                            <em key={iIdx}>{ip.slice(1, -1)}</em>
+                          ) : (
+                            ip
+                          )
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </React.Fragment>
+              );
+            })}
+          </React.Fragment>
+        );
+      })}
+    </>
+  );
+};
 
 interface LabTutorialHudProps {
   badge: string;
@@ -230,7 +288,7 @@ export const LabTutorialHud: React.FC<LabTutorialHudProps> = ({
                   <span>Kluczowa obserwacja na wykresie</span>
                 </div>
                 <p className="text-xs text-[#15453d] leading-relaxed">
-                  <RichTutorialText text={currentStep.observation} />
+                  <RichTutorialText text={currentStep.observation || ''} />
                 </p>
               </div>
               <div className="text-[10px] font-mono font-semibold text-[#1f5e54] bg-white/70 px-2 py-1 rounded border border-[#b5ded7] truncate">

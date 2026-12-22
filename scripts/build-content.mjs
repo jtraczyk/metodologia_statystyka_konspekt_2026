@@ -25,7 +25,7 @@ const OUT_CHAPTERS = path.join(ROOT, 'src', 'data', 'courseChapters.ts');
 const OUT_GLOSSARY = path.join(ROOT, 'src', 'data', 'glossaryTerms.ts');
 const OUT_DATASETS = path.join(ROOT, 'src', 'data', 'courseDatasets.ts');
 
-const GITHUB_BLOB_BASE = 'https://github.com/jtraczyk/metodologia_statystyka_2026/blob/main/';
+const GITHUB_BLOB_BASE = 'https://github.com/jtraczyk/metodologia-i-statystyka/blob/main/';
 
 const CONTENT_ENTRIES = [
   // Core Textbook Modules (00 - 12)
@@ -265,8 +265,11 @@ function resolveLinkHtml(labelHtml, rawHref) {
   }
 
   // Local PDF
-  if (cleanHref.endsWith('zasoby/konspekt-kursu-2026.pdf')) {
-    return `<a href="./zasoby/konspekt-kursu-2026.pdf" target="_blank" rel="noopener noreferrer" class="text-[#9a5508] font-semibold underline hover:text-[#e28b1f]">${labelHtml}</a>`;
+  if (
+    cleanHref.endsWith('zasoby/konspekt-kursu-2026.pdf') ||
+    cleanHref.endsWith('zasoby/konspekt-metodologia-i-statystyka.pdf')
+  ) {
+    return `<a href="./zasoby/konspekt-metodologia-i-statystyka.pdf" target="_blank" rel="noopener noreferrer" class="text-[#9a5508] font-semibold underline hover:text-[#e28b1f]">${labelHtml}</a>`;
   }
 
   if (cleanHref.startsWith('../')) {
@@ -470,39 +473,36 @@ function renderBlocks(lines, subsectionsOut) {
       }[calloutType];
 
       const labButtons = LAB_BUTTONS_BY_CALLOUT_ID[calloutId] || [];
+      const tutorialMeta = TUTORIAL_DECK_BY_CALLOUT_ID[calloutId];
+      const primaryTab = labButtons.length > 0 ? labButtons[0].tab : null;
+
+      const actionItems = [
+        ...labButtons.map(
+          (b) =>
+            `<button type="button" data-switch-tab="${b.tab}" class="px-3.5 py-2 bg-[#253640] hover:bg-[#1a262d] text-white font-semibold text-xs rounded-lg transition-colors cursor-pointer">${escapeHtml(b.label)}</button>`
+        ),
+        ...(tutorialMeta && primaryTab
+          ? [
+              `<button type="button" data-launch-tutorial="${tutorialMeta.id}" data-tutorial-tab="${primaryTab}" class="px-3.5 py-2 bg-white hover:bg-[#fef5e7] text-[#9a5508] border border-[#e6b979] font-semibold text-xs rounded-lg transition-colors cursor-pointer">Uruchom z samouczkiem krok po kroku →</button>`,
+            ]
+          : []),
+      ];
+
       const buttonsHtml =
-        labButtons.length > 0
-          ? `<div class="mt-3 pt-3 border-t border-[#f4cc92]/70 flex flex-wrap gap-2">` +
-            labButtons
-              .map(
-                (b) =>
-                  `<button type="button" data-switch-tab="${b.tab}" class="px-3.5 py-2 bg-[#344b57] hover:bg-[#253640] text-white font-semibold text-xs rounded-xl shadow-2xs transition-colors cursor-pointer">${escapeHtml(b.label)}</button>`
-              )
-              .join('') +
-            `</div>`
+        actionItems.length > 0
+          ? `<div class="mt-3.5 pt-3 border-t border-[#e5d5bc]/70 flex flex-wrap gap-2">${actionItems.join('')}</div>`
           : '';
 
       html.push(
-        `<div class="my-5 p-4 sm:p-5 rounded-2xl border-l-4 border ${styles}">` +
+        `<div class="my-5 p-4 sm:p-5 rounded-xl border-l-4 border ${styles}">` +
           `<div class="text-[11px] font-bold uppercase tracking-wider opacity-75 mb-1">${badgeLabel}</div>` +
           (calloutTitle
             ? `<div class="font-bold text-sm sm:text-base mb-2">${renderInline(calloutTitle)}</div>`
             : '') +
-          `<div class="space-y-2 text-xs sm:text-sm leading-relaxed">${bodyHtml}</div>` +
+          `<div class="space-y-2 text-sm leading-relaxed">${bodyHtml}</div>` +
           buttonsHtml +
           `</div>`
       );
-
-      const tutorialMeta = TUTORIAL_DECK_BY_CALLOUT_ID[calloutId];
-      if (tutorialMeta) {
-        if (subsectionsOut) {
-          subsectionsOut.push({
-            id: `samouczek-${tutorialMeta.id}`,
-            title: tutorialMeta.tocLabel,
-          });
-        }
-        html.push(`<!-- TUTORIAL_DECK:${tutorialMeta.id} -->`);
-      }
       continue;
     }
 
@@ -545,8 +545,6 @@ function renderBlocks(lines, subsectionsOut) {
 
       if (level === 2 && subsectionsOut) {
         subsectionsOut.push({ id, title: plainTitle });
-      } else if (level === 3 && stepMatch && subsectionsOut) {
-        subsectionsOut.push({ id, title: `↳ Krok ${stepMatch[1]}: ${plainTitle.replace(/^Krok\s+\d+\.\s+/i, '')}` });
       }
 
       if (level === 3 && stepMatch) {
@@ -1047,6 +1045,37 @@ function syncPublicDatasets() {
   console.log(`Synced ${csvFiles.length} CSV datasets to ${PUBLIC_DANE_DIR} and ${OUT_DATASETS}`);
 }
 
+function syncStaticDownloads() {
+  const publicZasoby = path.join(ROOT, 'public', 'zasoby');
+  const publicObrazy = path.join(publicZasoby, 'obrazy');
+  const publicWyklady = path.join(ROOT, 'public', 'wyklady');
+  fs.mkdirSync(publicObrazy, { recursive: true });
+  fs.mkdirSync(publicWyklady, { recursive: true });
+
+  const logoSrc = path.join(ZASOBY_DIR, 'obrazy', 'logo-cridm.png');
+  if (fs.existsSync(logoSrc)) {
+    fs.copyFileSync(logoSrc, path.join(publicObrazy, 'logo-cridm.png'));
+  }
+
+  const konspektPdfSrc = path.join(ZASOBY_DIR, 'konspekt-metodologia-i-statystyka.pdf');
+  if (fs.existsSync(konspektPdfSrc)) {
+    fs.copyFileSync(konspektPdfSrc, path.join(publicZasoby, 'konspekt-metodologia-i-statystyka.pdf'));
+  }
+
+  const slidesPdfSrc = path.join(
+    ROOT,
+    'wyklady',
+    'podstawy-metodologii-i-statystyki-2026-prezentacja.pdf'
+  );
+  if (fs.existsSync(slidesPdfSrc)) {
+    fs.copyFileSync(
+      slidesPdfSrc,
+      path.join(publicWyklady, 'podstawy-metodologii-i-statystyki-2026-prezentacja.pdf')
+    );
+  }
+}
+
 buildChapters();
 buildGlossary();
 syncPublicDatasets();
+syncStaticDownloads();

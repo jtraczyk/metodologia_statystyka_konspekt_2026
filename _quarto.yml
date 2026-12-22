@@ -4,7 +4,9 @@ project:
 
 book:
   title: "Metodologia badań psychologicznych i statystyka"
-  subtitle: "Kompendium dydaktyczne dla studentów psychologii"
+  subtitle: "Kompendium dydaktyczne dla studentek i studentów psychologii"
+  repo-url: "https://github.com/jtraczyk/metodologia-i-statystyka"
+  site-url: "https://jtraczyk.github.io/metodologia-i-statystyka/"
   author:
     - name: "dr hab. Jakub Traczyk, prof. USWPS"
       affiliations:
@@ -24,6 +26,9 @@ book:
     - konspekt/10-regresja-liniowa-i-diagnostyka.qmd
     - konspekt/11-wielkosc-efektu-moc-i-otwarta-nauka.qmd
     - konspekt/12-zrodla-danych-i-etyka-badan.qmd
+  appendices:
+    - zasoby/sciagawka-dobor-testu-i-apa7.md
+    - SLOWNIK.md
 
 lang: pl
 
