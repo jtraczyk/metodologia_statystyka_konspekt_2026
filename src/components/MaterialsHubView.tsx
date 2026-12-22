@@ -139,7 +139,7 @@ export const MaterialsHubView: React.FC<MaterialsHubViewProps> = ({
 
   const navPills: { id: MaterialsSubTab; label: string }[] = [
     { id: 'overview', label: 'Pliki do pobrania i przegląd' },
-    { id: 'exercises', label: 'Ćwiczenia (1–4)' },
+    { id: 'exercises', label: `Ćwiczenia (1–${exercises.length})` },
     { id: 'apa7', label: 'Kompendium APA 7' },
     { id: 'datasets', label: 'Zbiory danych CSV' },
   ];
@@ -253,10 +253,12 @@ export const MaterialsHubView: React.FC<MaterialsHubViewProps> = ({
                 className="text-left bg-white hover:bg-[#f8fafb] rounded-xl border border-[#dfe5e8] p-4 transition-colors cursor-pointer"
               >
                 <ClipboardList className="w-5 h-5 text-[#253640] mb-2" />
-                <h3 className="text-sm font-bold text-[#1a262d]">Zestawy ćwiczeń (1–4)</h3>
+                <h3 className="text-sm font-bold text-[#1a262d]">
+                  Zestawy ćwiczeń (1–{exercises.length})
+                </h3>
                 <p className="text-xs text-[#5a6c77] leading-relaxed mt-1">
-                  Zadania z ukrytymi rozwiązaniami wzorcowymi do samodzielnej pracy przed zajęciami
-                  i kolokwium.
+                  Scenariusze badawcze, diagnoza błędów metodologicznych, symulacje i raportowanie
+                  APA 7 z ukrytymi rozwiązaniami wzorcowymi.
                 </p>
               </button>
 
@@ -316,7 +318,7 @@ export const MaterialsHubView: React.FC<MaterialsHubViewProps> = ({
       {(subTab === 'exercises' || subTab === 'apa7') && activeDoc && (
         <div className="space-y-4">
           {subTab === 'exercises' && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
               {exercises.map((ex) => {
                 const isSelected = ex.slug === activeDoc.slug;
                 return (

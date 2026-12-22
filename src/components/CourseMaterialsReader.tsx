@@ -22,6 +22,7 @@ import { MODULE_QUIZZES } from '../data/moduleQuizzes';
 import { PortalTabNumber } from '../types/appTab';
 import { ModuleQuizCard } from './ModuleQuizCard';
 import { ModuleOverviewCard } from './ModuleOverviewCard';
+import { InlineKonspektMiniSim, KonspektMiniSimId } from './InlineKonspektMiniSim';
 
 interface CourseMaterialsReaderProps {
   activeSlug: string;
@@ -85,6 +86,24 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
 
   const activeChapter: CourseChapter = coreModules[activeModuleIndex] || coreModules[0];
   const activeModuleMeta = MODULE_STUDY_META[activeChapter.slug];
+
+  const contentSegments = useMemo(() => {
+    const parts = activeChapter.htmlContent.split(/<!--MINI_SIM:([a-z0-9-]+)-->/g);
+    const segments: (
+      | { kind: 'html'; html: string }
+      | { kind: 'sim'; simId: KonspektMiniSimId }
+    )[] = [];
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 0) {
+        if (parts[i].trim()) {
+          segments.push({ kind: 'html', html: parts[i] });
+        }
+      } else {
+        segments.push({ kind: 'sim', simId: parts[i] as KonspektMiniSimId });
+      }
+    }
+    return segments;
+  }, [activeChapter.htmlContent]);
 
   // Subtle scroll-spy for active H2 subsection in left sidebar
   useEffect(() => {
@@ -447,23 +466,36 @@ export const CourseMaterialsReader: React.FC<CourseMaterialsReaderProps> = ({
             </header>
 
             {/* Body */}
-            <div
-              onClick={handleContentClick}
-              className="konspekt-body max-w-none text-[#1e293b] text-[15.5px] sm:text-base leading-[1.75] space-y-4
-                [&_p]:max-w-[74ch] [&_li]:max-w-[72ch]
-                [&_h2]:text-lg sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#1a262d] [&_h2]:mt-9 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-[#e5eaed] [&_h2]:scroll-mt-24
-                [&_h3]:text-base sm:[&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:text-[#253640] [&_h3]:mt-6 [&_h3]:scroll-mt-24
-                [&_h4]:text-sm sm:[&_h4]:text-[15px] [&_h4]:font-bold [&_h4]:text-[#253640] [&_h4]:mt-4
-                [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
-                [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5
-                [&_blockquote]:border-l-4 [&_blockquote]:border-[#ef9421] [&_blockquote]:bg-[#fef5e7]/50 [&_blockquote]:py-2.5 [&_blockquote]:px-4 [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-[#253640]
-                [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_table]:my-4
-                [&_th]:bg-[#f4f6f7] [&_th]:text-[#1a262d] [&_th]:font-bold [&_th]:p-2.5 [&_th]:border [&_th]:border-[#cfd8dd] [&_th]:text-left
-                [&_td]:p-2.5 [&_td]:border [&_td]:border-[#dfe5e8] [&_td]:align-top
-                [&_code]:font-mono [&_code]:text-xs [&_code]:bg-[#f4f6f7] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[#1a262d]
-                [&_hr]:border-[#e5eaed] [&_hr]:my-7"
-              dangerouslySetInnerHTML={{ __html: activeChapter.htmlContent }}
-            />
+            <div onClick={handleContentClick}>
+              {contentSegments.map((seg, idx) =>
+                seg.kind === 'sim' ? (
+                  <InlineKonspektMiniSim
+                    key={`sim-${seg.simId}-${idx}`}
+                    simId={seg.simId}
+                    onSelectTab={onSelectTab}
+                    onLaunchLabTutorial={onLaunchLabTutorial}
+                  />
+                ) : (
+                  <div
+                    key={`${activeChapter.slug}-html-${idx}`}
+                    className="konspekt-body max-w-none text-[#1e293b] text-[15.5px] sm:text-base leading-[1.75] space-y-4
+                      [&_p]:max-w-[74ch] [&_li]:max-w-[72ch]
+                      [&_h2]:text-lg sm:[&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-[#1a262d] [&_h2]:mt-9 [&_h2]:pb-2 [&_h2]:border-b [&_h2]:border-[#e5eaed] [&_h2]:scroll-mt-24
+                      [&_h3]:text-base sm:[&_h3]:text-[17px] [&_h3]:font-bold [&_h3]:text-[#253640] [&_h3]:mt-6 [&_h3]:scroll-mt-24
+                      [&_h4]:text-sm sm:[&_h4]:text-[15px] [&_h4]:font-bold [&_h4]:text-[#253640] [&_h4]:mt-4
+                      [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5
+                      [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-1.5
+                      [&_blockquote]:border-l-4 [&_blockquote]:border-[#ef9421] [&_blockquote]:bg-[#fef5e7]/50 [&_blockquote]:py-2.5 [&_blockquote]:px-4 [&_blockquote]:rounded-r-xl [&_blockquote]:italic [&_blockquote]:text-[#253640]
+                      [&_table]:w-full [&_table]:border-collapse [&_table]:text-xs sm:[&_table]:text-sm [&_table]:my-4
+                      [&_th]:bg-[#f4f6f7] [&_th]:text-[#1a262d] [&_th]:font-bold [&_th]:p-2.5 [&_th]:border [&_th]:border-[#cfd8dd] [&_th]:text-left
+                      [&_td]:p-2.5 [&_td]:border [&_td]:border-[#dfe5e8] [&_td]:align-top
+                      [&_code]:font-mono [&_code]:text-xs [&_code]:bg-[#f4f6f7] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[#1a262d]
+                      [&_hr]:border-[#e5eaed] [&_hr]:my-7"
+                    dangerouslySetInnerHTML={{ __html: seg.html }}
+                  />
+                )
+              )}
+            </div>
 
             {/* Self-check Quiz */}
             {currentQuizQuestions.length > 0 && (

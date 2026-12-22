@@ -544,13 +544,17 @@ export default function App() {
         {/* Minimalist Academic Footer */}
         <footer className="bg-white border-t border-[#dfe5e8] py-4 text-xs text-[#64748b] mt-auto">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <div>
+            <div className="text-center sm:text-left">
               <strong className="font-semibold text-[#1a262d]">
                 Metodologia badań psychologicznych i statystyka
               </strong>{' '}
               · dr hab. Jakub Traczyk, prof. USWPS · Uniwersytet SWPS
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <span className="text-[#64748b]" title="Data automatycznie wygenerowana podczas budowania aplikacji">
+                Ostatnia aktualizacja: <time className="font-mono text-[#475569]">{__APP_LAST_UPDATED__}</time>
+              </span>
+              <span aria-hidden="true" className="hidden sm:inline">·</span>
               <a
                 href={assetUrl('zasoby/konspekt-metodologia-i-statystyka.pdf')}
                 target="_blank"

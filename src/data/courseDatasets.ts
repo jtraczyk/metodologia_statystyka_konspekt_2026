@@ -36,6 +36,10 @@ export const COURSE_DATASETS: CourseDataset[] = [
       {
         "slug": "08-porownywanie-grup-test-t",
         "label": "Moduł 08"
+      },
+      {
+        "slug": "cwiczenie-08",
+        "label": "Ćwiczenie 8"
       }
     ],
     "relatedLabTab": 5,
@@ -282,6 +286,10 @@ export const COURSE_DATASETS: CourseDataset[] = [
       {
         "slug": "09-korelacja-i-wspolzmiennosc",
         "label": "Moduł 09"
+      },
+      {
+        "slug": "cwiczenie-07",
+        "label": "Ćwiczenie 7"
       }
     ],
     "relatedLabTab": 6,

@@ -264,11 +264,11 @@ export const CourseHomeView: React.FC<CourseHomeViewProps> = ({
             </div>
             <div>
               <h3 className="text-sm font-bold text-[#1a262d]">
-                4 zestawy ćwiczeń z rozwiązaniami
+                10 zestawów ćwiczeń z rozwiązaniami
               </h3>
               <p className="text-xs text-[#5a6c77] leading-relaxed mt-0.5">
-                Skale pomiarowe Stevensa, korekta hipotez, symulacje mocy testu oraz etyka i
-                parafraza naukowa.
+                Skale Stevensa, korekta hipotez, detektyw trafności, mity o wartości p i 95% CI,
+                zmienne zakłócające, recenzja testu t, p-hacking i etyka badań.
               </p>
             </div>
           </button>

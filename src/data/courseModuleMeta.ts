@@ -81,6 +81,10 @@ export const MODULE_STUDY_META: Record<string, ModuleStudyMeta> = {
       file: 'interwencja-wyobrazeniowa-fit.csv',
       label: 'interwencja-wyobrazeniowa-fit.csv (N = 120)',
     },
+    relatedExercise: {
+      slug: 'cwiczenie-05',
+      label: 'Ćwiczenie 5: Plany badawcze i zagrożenia dla trafności',
+    },
   },
 
   '02-teoria-model-i-hipotezy': {
@@ -134,6 +138,10 @@ export const MODULE_STUDY_META: Record<string, ModuleStudyMeta> = {
       file: 'lek-matematyczny-amas.csv',
       label: 'lek-matematyczny-amas.csv (N = 100)',
     },
+    relatedExercise: {
+      slug: 'cwiczenie-06',
+      label: 'Ćwiczenie 6: Mity o p, SE i rozrzucie danych',
+    },
   },
 
   '05-rozklad-z-proby-ctg-i-przedzialy-ufnosci': {
@@ -149,6 +157,10 @@ export const MODULE_STUDY_META: Record<string, ModuleStudyMeta> = {
       { id: 'samouczek-lab-2', label: 'Samouczek Lab 2: Twierdzenie graniczne' },
       { id: 'samouczek-lab-4', label: 'Samouczek Lab 4: Przedziały ufności' },
     ],
+    relatedExercise: {
+      slug: 'cwiczenie-06',
+      label: 'Ćwiczenie 6: Pięć mitów o wartości p, SE i 95% CI',
+    },
   },
 
   '06-modele-badawcze-eksperyment-a-korelacja': {
@@ -161,8 +173,8 @@ export const MODULE_STUDY_META: Record<string, ModuleStudyMeta> = {
       'Odróżniać prawdziwy eksperyment (laboratoryjny i terenowy) od planu quasi-eksperymentalnego i grup naturalnych.',
     ],
     relatedExercise: {
-      slug: 'cwiczenie-02',
-      label: 'Ćwiczenie 2 (Część B): Hipotezy w dwóch modelach',
+      slug: 'cwiczenie-05',
+      label: 'Ćwiczenie 5: Detektyw planów badawczych i trafności',
     },
   },
 
@@ -175,6 +187,10 @@ export const MODULE_STUDY_META: Record<string, ModuleStudyMeta> = {
       'Diagnozować zagrożenia dla trafności teoretycznej, wewnętrznej, zewnętrznej i ekologicznej (w tym regresję do średniej).',
       'Dobierać warianty randomizacji (prosta, blokowa, dobór wiązany) oraz procedury zaślepienia i kontrbalansowania.',
     ],
+    relatedExercise: {
+      slug: 'cwiczenie-10',
+      label: 'Ćwiczenie 10: Pułapki psychometryczne i kontrola eksperymentalna',
+    },
   },
 
   '08-porownywanie-grup-test-t': {
@@ -193,8 +209,8 @@ export const MODULE_STUDY_META: Record<string, ModuleStudyMeta> = {
       label: 'interwencja-wyobrazeniowa-fit.csv (N = 120)',
     },
     relatedExercise: {
-      slug: 'cwiczenie-03',
-      label: 'Ćwiczenie 3 (Część A): Symulacje testu t',
+      slug: 'cwiczenie-08',
+      label: 'Ćwiczenie 8: Recenzja wadliwego raportu z testu t (APA 7)',
     },
   },
 
@@ -212,6 +228,10 @@ export const MODULE_STUDY_META: Record<string, ModuleStudyMeta> = {
     relatedDataset: {
       file: 'sen-stres-koncentracja.csv',
       label: 'sen-stres-koncentracja.csv (N = 150)',
+    },
+    relatedExercise: {
+      slug: 'cwiczenie-07',
+      label: 'Ćwiczenie 7: Zmienna zakłócająca i korelacja cząstkowa',
     },
   },
 
@@ -247,8 +267,8 @@ export const MODULE_STUDY_META: Record<string, ModuleStudyMeta> = {
     ],
     tutorialAnchors: [{ id: 'samouczek-lab-5-power', label: 'Samouczek Lab 5: Analiza mocy i wielkość próby' }],
     relatedExercise: {
-      slug: 'apa7-sciagawka',
-      label: 'Kompendium doboru testu i raportowania APA 7',
+      slug: 'cwiczenie-09',
+      label: 'Ćwiczenie 9: Kryzys replikacyjny, QRP i prerejestracja',
     },
   },
 

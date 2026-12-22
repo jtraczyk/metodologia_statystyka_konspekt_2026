@@ -150,6 +150,63 @@ const CONTENT_ENTRIES = [
     category: 'practice',
     relatedLabs: [],
   },
+  {
+    dir: CWICZENIA_DIR,
+    file: '05-trafnosc-plany-badawcze-i-bledy.md',
+    slug: 'cwiczenie-05',
+    number: 18,
+    badge: 'ĆW 5',
+    category: 'practice',
+    relatedLabs: [],
+  },
+  {
+    dir: CWICZENIA_DIR,
+    file: '06-interpretacja-p-se-i-przedzialow-ufnosci.md',
+    slug: 'cwiczenie-06',
+    number: 19,
+    badge: 'ĆW 6',
+    category: 'practice',
+    relatedLabs: [
+      { tab: 2, label: 'Lab 2: Twierdzenie graniczne (CTG)' },
+      { tab: 4, label: 'Lab 4: Przedziały ufności' },
+    ],
+  },
+  {
+    dir: CWICZENIA_DIR,
+    file: '07-kiedy-korelacja-klamie-zmienna-zaklocajaca.md',
+    slug: 'cwiczenie-07',
+    number: 20,
+    badge: 'ĆW 7',
+    category: 'practice',
+    relatedLabs: [{ tab: 6, label: 'Lab 6: Korelacja' }],
+  },
+  {
+    dir: CWICZENIA_DIR,
+    file: '08-recenzja-raportu-test-t-i-apa7.md',
+    slug: 'cwiczenie-08',
+    number: 21,
+    badge: 'ĆW 8',
+    category: 'practice',
+    relatedLabs: [{ tab: 5, label: 'Lab 5: Test t i moc' }],
+  },
+  {
+    dir: CWICZENIA_DIR,
+    file: '09-kryzys-replikacyjny-qrp-i-prerejestracja.md',
+    slug: 'cwiczenie-09',
+    number: 22,
+    badge: 'ĆW 9',
+    category: 'practice',
+    relatedLabs: [{ tab: 5, label: 'Lab 5: Analiza mocy' }],
+  },
+  {
+    dir: CWICZENIA_DIR,
+    file: '10-pulapki-psychometryczne-i-kontrola-eksperymentalna.md',
+    slug: 'cwiczenie-10',
+    number: 23,
+    badge: 'ĆW 10',
+    category: 'practice',
+    relatedLabs: [],
+  },
 ];
 
 const EXERCISE_FILE_TO_SLUG = {
@@ -157,6 +214,12 @@ const EXERCISE_FILE_TO_SLUG = {
   '02-formulowanie-i-korekta-hipotez.md': 'cwiczenie-02',
   '03-symulacje-wnioskowania-i-raportowanie-apa.md': 'cwiczenie-03',
   '04-etyka-badan-i-parafrazowanie-naukowe.md': 'cwiczenie-04',
+  '05-trafnosc-plany-badawcze-i-bledy.md': 'cwiczenie-05',
+  '06-interpretacja-p-se-i-przedzialow-ufnosci.md': 'cwiczenie-06',
+  '07-kiedy-korelacja-klamie-zmienna-zaklocajaca.md': 'cwiczenie-07',
+  '08-recenzja-raportu-test-t-i-apa7.md': 'cwiczenie-08',
+  '09-kryzys-replikacyjny-qrp-i-prerejestracja.md': 'cwiczenie-09',
+  '10-pulapki-psychometryczne-i-kontrola-eksperymentalna.md': 'cwiczenie-10',
 };
 
 const LAB_BUTTONS_BY_CALLOUT_ID = {
@@ -475,6 +538,12 @@ function renderBlocks(lines, subsectionsOut) {
       const labButtons = LAB_BUTTONS_BY_CALLOUT_ID[calloutId] || [];
       const tutorialMeta = TUTORIAL_DECK_BY_CALLOUT_ID[calloutId];
       const primaryTab = labButtons.length > 0 ? labButtons[0].tab : null;
+
+      if (tutorialMeta) {
+        // Render interactive lightweight basic-mode simulation directly in the konspekt reader
+        html.push(`<!--MINI_SIM:${tutorialMeta.id}-->`);
+        continue;
+      }
 
       const actionItems = [
         ...labButtons.map(
@@ -936,6 +1005,7 @@ function syncPublicDatasets() {
       relatedModules: [
         { slug: '01-nauka-a-wiedza-potoczna', label: 'Moduł 01' },
         { slug: '08-porownywanie-grup-test-t', label: 'Moduł 08' },
+        { slug: 'cwiczenie-08', label: 'Ćwiczenie 8' },
       ],
       relatedLabTab: 5,
       description:
@@ -982,6 +1052,7 @@ function syncPublicDatasets() {
       title: 'Długość snu, stres (zmienna zakłócająca) a koncentracja uwagi',
       relatedModules: [
         { slug: '09-korelacja-i-wspolzmiennosc', label: 'Moduł 09' },
+        { slug: 'cwiczenie-07', label: 'Ćwiczenie 7' },
       ],
       relatedLabTab: 6,
       description:
