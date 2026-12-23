@@ -1,8 +1,8 @@
 # Epistemologiczne podstawy psychologii: nauka a wiedza potoczna
 
-Psychologia akademicka konstytuuje się jako **nauka empiryczna i probabilistyczna**, której przedmiotem badań jest zachowanie człowieka oraz leżące u jego podłoża procesy psychiczne, poznawcze i neurofizjologiczne. W odróżnieniu od podejść intuicyjnych psychologia naukowa opiera się na rygorze metodologicznym — systematycznym procesie gromadzenia danych i logicznym wnioskowaniu — dążąc do obiektywnego **opisu** (deskrypcji), **wyjaśniania** (eksplanacji) oraz **przewidywania** (predykcji) w postaci sprawdzalnych twierdzeń.
+Psychologia naukowa jest **dyscypliną empiryczną i probabilistyczną**, której przedmiotem badań są zachowanie człowieka oraz leżące u jego podłoża procesy psychiczne (poznawcze, emocjonalne i motywacyjne) i neurofizjologiczne. W odróżnieniu od wiedzy potocznej i podejść intuicyjnych opiera się na rygorze metodologicznym — systematycznym gromadzeniu danych oraz logicznym wnioskowaniu. Jej celem jest obiektywny **opis** (deskrypcja), **wyjaśnianie** (eksplanacja) i **przewidywanie** (predykcja) zjawisk w formie twierdzeń, które można empirycznie zweryfikować.
 
-Jak ujmował to Kazimierz Ajdukiewicz (1965), naukę można rozumieć dwojako: jako **proces dochodzenia do wiedzy** („ogół czynności wykonywanych przez uczonych”, czyli metodę naukową) oraz jako **wytwór tych czynności** (uporządkowany zbiór rezultatów badań).
+Jak ujmował to Kazimierz Ajdukiewicz (1965), naukę można rozumieć dwojako: **czynnościowo** — jako badawcze rzemiosło i zespół działań podejmowanych przez uczonych w ramach pracy naukowej (czyli metodę naukową) — oraz **wytworowo**, jako rezultat tych działań w postaci uporządkowanego systemu uznanych twierdzeń.
 
 ---
 
